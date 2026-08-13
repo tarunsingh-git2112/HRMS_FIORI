@@ -1,0 +1,143 @@
+<mvc:View
+    controllerName="PFWithdraw.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+>
+    <Shell id="shell">
+        <App id="app">
+            <pages>
+                <Page id="page"  title="PF Withdraw Request Details" >
+                 <uxap:ObjectPageLayout id="objectlayout" upperCaseAnchorBar="false"  navigate="onNavigate" useIconTabBar="true" showTitleInHeaderContent="true">
+                         <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle id="_IDGenObjectPageDynamicHeaderTitle1" >
+                                <uxap:expandedHeading>
+                                    <Title id="idname" text ="Name: {PFLocalMDL>/Name}" class="sapMTextBold" />
+                                </uxap:expandedHeading>
+                                <uxap:expandedContent>
+                                    <HBox id="id" >
+                                        <Text id="idpernr" text ="PF Number: {PFLocalMDL>/Pernr}" />
+                                        
+                                    </HBox>
+                                </uxap:expandedContent>
+                                <uxap:snappedContent>
+                                    <Text id="idpernrsnapped" text = "PF Number: {PFLocalMDL>/Pernr}" class="sapMTextBold" />
+                            
+                                </uxap:snappedContent>
+                                <uxap:actions>
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser"></Button>
+                                </uxap:actions>
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle> 
+                          <uxap:headerContent>
+                            <FlexBox id="_IDGenFlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="_IDGenObjectStatus1" text="Designation: {PFLocalMDL>/Designation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <!-- <ObjectStatus id="_IDGenObjectStatus2" text="Zone: {PFLocalMDL>/ZoneText} ({PFLocalMDL>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/> -->
+                                
+                            </FlexBox>
+
+                            <FlexBox id="_IDGenFlexBox3" justifyContent="SpaceBetween">
+                             <ObjectStatus id="_IDGenObjectStatus4" text="Cadre Code: {PFLocalMDL>/Code}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <!-- <ObjectStatus id="_IDGenObjectStatus3" text="Account No: {PFLocalMDL>/AccountNo} ({PFLocalMDL>/AccountType})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/> -->
+                               
+                            </FlexBox>
+                        </uxap:headerContent>
+                        <uxap:sections>
+                            <uxap:ObjectPageSection id="_IDGenObjectPageSection1" title = "CREATE REQUEST" titleUppercase="true">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection id="_IDGenObjectPageSubSection1">
+                                        <uxap:blocks>
+                                            <VBox id="_IDGenVBox2">
+
+                                                <f:SimpleForm editable="true" id="pfform" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                                    <f:content>
+
+
+                                                        <Label id="_IDGenLabel1" text="Date of Joining" />
+                                                        <DatePicker id="idstartdate" valueFormat="yyyy-MM-dd" value="{PFLocalMDL>/Doj}" displayFormat="yyyy-MM-dd" editable="false"/>
+                                                        <Label id="_IDGenLabel2" text="Retirement Date" />
+                                                        <DatePicker id="idretdate" valueFormat="yyyy-MM-dd" value="{PFLocalMDL>/RetirementDate}" displayFormat="dd-MM-yyyy" editable="false"/>
+                                                        <Label id="_IDGenLabel3" text="Mobile Number"/>
+                                                        <Input id="idmobnum" value="{PFLocalMDL>/MobileNo}" maxLength="10" editable="false" liveChange="onchangemob" />
+
+                                                        <Label id="_IDGenLabel4" text="Salary Account Number" />
+                                                        <Input id="idaccnum" value="{PFLocalMDL>/AccountNo}" maxLength="20" editable="false"/>
+                                                        <Label id="_IDGenLabel5" text="Reason of PF Withdrawal" />
+                                                        <ComboBox id="reason" required="true" selectedKey="{PFLocalMDL>/Reason}" valueState="{PFLocalMDL>/reason}" enabled="false">
+                                                            <core:Item id="_IDGenItem1" key="Housing Loan" text="Housing Loan" />
+                                                            <core:Item id="_IDGenItem2" key="Purchase of Flat" text="Purchase of Flat" />
+                                                        </ComboBox>
+                                                        <Label id="_IDGenLabel6" text="Name of Nominee" />
+                                                        <Input id="idnominee" editable="false" value="{PFLocalMDL>/Nominee}"/>
+                                                        <Label id="_IDGenLabel7" text="Attempt of PF Withdrawal" />
+                                                        <Input id="idattempt" value="{PFLocalMDL>/AttemptOfWithdrawal}" editable="false"/>
+                                                    </f:content>
+                                                </f:SimpleForm>
+
+                                                <f:SimpleForm editable="true" id="SalAdvForm" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false" class="sapUiSizeCompact">
+                                                    <f:content>
+
+                                                        <Label id="_IDGenLabel9" text="Balance on last March - CPF" />
+                                                        <Input id="idbalc" value="{PFLocalMDL>/BalanceCpf}" editable="false" />
+                                                        <Label id="_IDGenLabel10" text="Withdrawal Limit  - CPF" />
+                                                        <Input id="idlimitc" value="{PFLocalMDL>/WithdrawalLimitCpf}" editable="false"/>
+
+                                                        <Label id="_IDGenLabel11" text="Requested amount  - CPF" />
+                                                        <Input id="idreqamountc" required="true" value="{PFLocalMDL>/RequestedAmountCpf}" enabled="false" liveChange="onchangeamountc" maxLength="20"/>
+                                                        <Label id="_IDGenLabel12" text="VPF" />
+                                                        <Input id="idbalv" value="{PFLocalMDL>/BalanceVpf}" editable="false"/>
+
+                                                        <Label id="_IDGenLabel13" text="VPF" />
+                                                        <Input id="idlimitv" value="{PFLocalMDL>/WithdrawalLimitVpf}" editable="false"/>
+                                                        <Label id="_IDGenLabel14" text="VPF"/>
+                                                        <Input id="idreqamountv"  required="true" value="{PFLocalMDL>/RequestedAmountVpf}" maxLength="20" liveChange="onchangeamountv" enabled="false"/>
+
+                                                    </f:content>
+
+                                                </f:SimpleForm>
+
+                                                <f:SimpleForm editable="true" id="pfform2" layout="ColumnLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                                    <f:content>
+
+                                                         <Label id="_IDGenLabel15" text="Processing Amount"/> 
+                                                  <Input id="idprocamt" value="{PFLocalMDL>/ProcessingAmount}" maxLength="20" liveChange="onchangeprocamt" />                                                   
+                                                                                                     
+                                                    </f:content>
+                                                </f:SimpleForm>                                               
+                                                <Panel id="idAttachpanel" visible="{VisibleModel>/visible}">
+                                                    <UploadCollection id="UploadCollection" maximumFilenameLength="55" maximumFileSize="10" multiple="true" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload" change="onChange" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" items="{PFOData>/AttachmentSet}" uploadUrl="/sap/opu/odata/sap/ZPY_GW_PF_WITHDRAWAL_SRV/AttachmentSet" uploadEnabled="true">
+                                                        <items>
+                                                            <UploadCollectionItem id="idUploadAttach" documentId="" fileName="" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false"/>
+                                                        </items>
+                                                    </UploadCollection>
+                                                </Panel>
+                                            </VBox>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+                           
+                        </uxap:sections>
+                    </uxap:ObjectPageLayout>
+                    <footer>
+                        <Bar id="bar" design="Auto">
+                            <contentMiddle />
+                            <contentRight>
+                                <Button visible="true" id="idBtnSubmit" type="Accept" text="Approve" press="onPressSubmit" class="sapUiSizeCompact"/>
+                                <Button visible="true" id="idBtnCancel" type="Reject" text="Reject" press="onPressCancel" class="sapUiSizeCompact"/>
+                            </contentRight>
+                        </Bar>
+                    </footer>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

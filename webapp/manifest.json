@@ -1,0 +1,380 @@
+{
+    "_version": "1.32.0",
+  "sap.app": {
+    "id": "zpensionapprover",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_APPR_LIST_TERM_BENIFITS_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "PFGraModel": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_PFG_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "FPoData": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_FAM_PENSION_APPR_SRV",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "DPoData": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_DECEASED_PENSION_APPR_SRV",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "InvalidPensionModel": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_INVALID_PENSION_APROVAL_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "CRSModel": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_PENSION_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "LifeModel": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_LIFE_CERTIFICATE_APPROV_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "RetireeComData": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_COMMU_RETIREE_SRV",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "ValueHelpData": {
+                "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "BranchHelpData": {
+                "uri": "/sap/opu/odata/sap/ZTB_GW_PENSION_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "PLEncashModel": {
+                "uri": "/sap/opu/odata/sap/ZTB_PL_ENCASH_EXIT_APPROVER_SRV",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+        "flexEnabled": false,
+    "dependencies": {
+            "minUI5Version": "1.71.2",
+      "libs": {
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpensionapprover.i18n.i18n"
+        }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            },
+            "PFGraModel": {
+                "dataSource": "PFGraModel",
+                "preload": true
+            },
+            "InvalidPensionModel": {
+                "dataSource": "InvalidPensionModel",
+                "preload": true
+            },
+            "FPoData": {
+                "dataSource": "FPoData",
+                "preload": true
+            },
+            "DPoData": {
+                "dataSource": "DPoData",
+                "preload": true
+            },
+            "oGlobalModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "CRSModel": {
+                "dataSource": "CRSModel",
+                "preload": true
+            },
+            "LifeModel": {
+                "dataSource": "LifeModel",
+                "preload": true
+            },
+            "RetireeComData": {
+                "dataSource": "RetireeComData",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT"
+                }
+            },
+            "ValueHelpData": {
+                "dataSource": "ValueHelpData",
+                "preload": true
+            },
+            "BranchHelpData": {
+                "dataSource": "BranchHelpData",
+                "preload": true
+            },
+            "PLEncashModel": {
+                "dataSource": "PLEncashModel",
+                "preload": true
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "zpensionapprover.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+                "clearControlAggregation": false
+      },
+      "routes": [
+        {
+                    "name": "View1",
+                    "pattern": "",
+          "target": [
+                        "View1"
+                    ]
+                },
+                {
+                    "name": "PF",
+                    "pattern": "PF/{RequestId}/{PfNo}",
+                    "target": [
+                        "PF"
+                    ]
+                },
+                {
+                    "name": "crsPension",
+                    "pattern": "crsPension/{RequestId}/{PfNo}",
+                    "target": [
+                        "crsPension"
+                    ]
+                },
+                {
+                    "name": "FamilyPension",
+                    "pattern": "FamilyPension/{RequestId}/{PfNo}",
+                    "target": [
+                        "FamilyPension"
+                    ]
+                },
+                {
+                    "name": "invalidPension",
+                    "pattern": "invalidPension/{RequestId}/{PfNo}",
+                    "target": [
+                        "invalidPension"
+                    ]
+                },
+                {
+                    "name": "DeceasedPension",
+                    "pattern": "DeceasedPension/{RequestId}/{PfNo}",
+                    "target": [
+                        "DeceasedPension"
+                    ]
+                },
+                {
+                    "name": "LifeCertificate",
+                    "pattern": "LifeCertificate/{RequestId}/{PfNo}",
+                    "target": [
+                        "LifeCertificate"
+                    ]
+                },
+                {
+                    "name": "PFWithdraw",
+                    "pattern": "PFWithdraw/{RequestId}/{PfNo}",
+                    "target": [
+                        "PFWithdraw"
+                    ]
+                },
+                {
+                    "name": "RetireeCom",
+                    "pattern": "RetireeCom/{RequestId}/{PfNo}",
+                    "target": [
+                        "RetireeCom"
+                    ]
+                },
+                {
+                    "name": "pleExit",
+                    "pattern": "pleExit/{RequestId}/{PfNo}",
+                    "target": [
+                        "pleExit"
+          ]
+        }
+      ],
+      "targets": {
+                "View1": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "View1",
+                    "viewName": "View1"
+                },
+                "PF": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "PF",
+                    "viewLevel": 2,
+                    "viewName": "PF"
+                },
+                "crsPension": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "crsPension",
+                    "viewLevel": 2,
+                    "viewName": "crsPension"
+                },
+                "FamilyPension": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "FamilyPension",
+                    "viewLevel": 2,
+                    "viewName": "FamilyPension"
+                },
+                "invalidPension": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "invalidPension",
+                    "viewLevel": 4,
+                    "viewName": "invalidPension"
+                },
+                "DeceasedPension": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "DeceasedPension",
+                    "viewLevel": 2,
+                    "viewName": "DeceasedPension"
+                },
+                "LifeCertificate": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "LifeCertificate",
+                    "viewLevel": 4,
+                    "viewName": "LifeCertificate"
+                },
+                "PFWithdraw": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "PFWithdraw",
+                    "viewLevel": 4,
+                    "viewName": "PFWithdraw"
+                },
+                "RetireeCom": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "RetireeCom",
+                    "viewLevel": 2,
+                    "viewName": "RetireeCom"
+                },
+                "pleExit": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "pleExit",
+                    "viewLevel": 2,
+                    "viewName": "pleExit"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zpensionapprover.view.App",
+      "type": "XML",
+            "async": true,
+            "id": "app"
+    }
+  }
+}

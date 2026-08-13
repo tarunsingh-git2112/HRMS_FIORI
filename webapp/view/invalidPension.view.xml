@@ -1,0 +1,370 @@
+<mvc:View controllerName="zpensionapprover.controller.invalidPension"
+
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="mainpg" showHeader="true" title="{i18n>titleInvPension}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <!-- <Panel id="main" height="100%" visible="true"> -->
+          <Page id="pgInvPension" visible="true" showHeader="true" title="" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+          
+            <uxap:ObjectPageLayout useIconTabBar="true" id="oplInvPen" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+              <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle id="opdInvheader">
+                
+                  <uxap:expandedHeading>
+                    <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                      <Title text="{i18n>tName}{invalidPensionLocalMDL>/Name}"/>
+                    </FlexBox>
+                  </uxap:expandedHeading>
+                  <uxap:snappedHeading>
+                    <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                      <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                        <Title text="{i18n>tName}{invalidPensionLocalMDL>/Name}" class="color"/>
+                      </FlexBox>
+                    </FlexBox>
+                  </uxap:snappedHeading>
+                  <uxap:expandedContent>
+                    <Title text="{i18n>tPFNo}{invalidPensionLocalMDL>/Pernr}" wrapping="true"/>
+                  </uxap:expandedContent>
+                  <uxap:snappedContent>
+                    <Title text="{i18n>tPFNo}{invalidPensionLocalMDL>/Pernr}" wrapping="true"/>
+                  </uxap:snappedContent>
+                  <uxap:actions>
+                  </uxap:actions>
+                </uxap:ObjectPageDynamicHeaderTitle>
+              </uxap:headerTitle>
+              <uxap:headerContent>
+                <HBox justifyContent="SpaceBetween">
+                  <FlexBox justifyContent="SpaceBetween">
+                    <VBox>
+                      <HBox>
+                        <Text text="{i18n>tCadre}{invalidPensionLocalMDL>/Cadre}" />
+                      </HBox>
+                      <HBox>
+                        <Text text="{i18n>tDob}" />
+                        <Text id="dpdob" text="{invalidPensionLocalMDL>/Dob}" />
+                      </HBox>
+                    </VBox>
+                  </FlexBox>
+                  <FlexBox justifyContent="End" alignItems="End">
+                    <VBox>
+                      <HBox>
+                        <Text text="{i18n>tZone}{invalidPensionLocalMDL>/Zone}" />
+                      </HBox>
+                      <HBox >
+                        <Text text="{i18n>tBranch}{invalidPensionLocalMDL>/Branch}" />
+                      </HBox>
+                    </VBox>
+                  </FlexBox>
+                </HBox>
+              </uxap:headerContent>
+              <uxap:sections>
+                <uxap:ObjectPageSection id="opsSecton1" title="{i18n>CreateRequest}" showTitle="true">
+                  <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="obsSubSec1">
+                      <VBox>
+                        <VBox alignItems="Center">
+                          <Text text="{i18n>ApplicationText}" textAlign="Center" class="bold" wrapping="true"/>
+                          <Text text="{i18n>ApplicationText2}" textAlign="Center" class="bold" wrapping="true"/>
+                        </VBox >
+                        <HBox>
+                          <f:SimpleForm id="sfHeaderForm1" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="false" class="formHiddenTitle">
+                            <f:content>
+                              <VBox >
+                                <Text text="{i18n>tlettAdd1}"/>
+                                <Text text="{i18n>tlettAdd2}"/>
+                                <Text text="{i18n>tlettAdd3}"/>
+                                <Text text="{i18n>tlettAdd4}"/>
+                                <Text text="{i18n>tlettAdd5}"/>
+                              </VBox>
+                            </f:content>
+                          </f:SimpleForm>
+                          <f:SimpleForm id="sfHeaderform2" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="false" class="formHiddenTitle">
+                            <f:content>
+                              <VBox >
+                                <Text text="{i18n>tlettAdd6}"/>
+                                <Text text="{i18n>tlettAdd7}"/>
+                                <Text text="{i18n>tlettAdd8}"/>
+                                <Text text="{i18n>tlettAdd9}"/>
+                              </VBox>
+                            </f:content>
+                          </f:SimpleForm>
+                        </HBox>
+                        <Text text="{i18n>Salutation}" />
+                        <Text text="{i18n>tDecl1}"/>
+
+                        <f:SimpleForm id="sfDetailsform1" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                          <f:content>
+                            <Label text="{i18n>FullName}" wrapping="true" />
+                            <Input id="iFmnam" value="{invalidPensionLocalMDL>/Pension/ApplicantName}" editable="false"/>
+                            <Label text="{i18n>Designation}" wrapping="true" />
+                            <Input id="iAppDs" value="{invalidPensionLocalMDL>/Pension/ApplicantDesgn}" editable="false"/>
+                            <Label text="{i18n>Department}" wrapping="true"/>
+                            <Input id="iAppDt" value="{invalidPensionLocalMDL>/Pension/ApplicantDept}" editable="false"/>
+                            <Label text="{i18n>tDobServ}" wrapping="true" />
+                            <DatePicker id="dpApDt" displayFormat="dd/MM/yyyy" editable="false" valueFormat="dd.MM.yyyy" dateValue="{invalidPensionLocalMDL>/Pension/ApplicantDateOfBirth}" />
+                            <Label text="{i18n>tDoR}" wrapping="true" required="true" />
+                            <DatePicker id="dpReti" displayFormat="dd/MM/yyyy" editable="false" valueFormat="dd.MM.yyyy" dateValue="{invalidPensionLocalMDL>/Pension/RetirementDate}" change="fnlivehange"/>
+                            <Label text="{i18n>tCoP}" wrapping="true" required="true"/>
+                            <Input id="iApCop" maxLength="20" value="{invalidPensionLocalMDL>/Pension/ClassPension}" change="fnlivehange" editable="false"/>
+                            <Label text="{i18n>FractionOfPension}" wrapping="true" required="true"/>
+                            <HBox>
+                              <Input id="iFrac1" width="20%" class="fraction" maxLength="2" value="{invalidPensionLocalMDL>/Pension/FractionPension}" editable="false" change="fnlivehange"/>
+                              <Text text="/" class="fraction1"/>
+                              <Input id="iFrac2" maxLength="2" width="20%" value="{invalidPensionLocalMDL>/Pension/FractionPension2}" editable="false" change="fnlivehange"/>
+                            </HBox>
+                            <Label text="{i18n>tPref}" wrapping="true" required="true"/>
+                            <Input id="iPrefe" maxLength="15" value="{invalidPensionLocalMDL>/Pension/Preference}" editable="false" change="fnlivehange"/>
+                            <Label text="{i18n>tNmBranch}" required="true" wrapping="true"/>
+                            <Input id="iPensn" maxLength="15" value="{invalidPensionLocalMDL>/Pension/ApplicantBranchName}" editable="false"/>
+                          </f:content>
+                        </f:SimpleForm>
+                      </VBox>
+                    </uxap:ObjectPageSubSection>
+
+                    <uxap:ObjectPageSubSection id="obsSubSec2" title="">
+                      <VBox>
+                        <VBox alignItems="Center">
+                          <Text text="{i18n>tFormComp}" textAlign="Center" class="bold" wrapping="true"/>
+                        </VBox >
+                        <f:SimpleForm id="sfSubSect2Form" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+
+                          <f:content>
+                            <VBox >
+                              <Text text="{i18n>tNmOfBankName}"/>
+                              <Text text="{i18n>tDeclPens}"/>
+                              <Text text="{i18n>tDeclAppl}"/>
+                            </VBox>
+
+                            <Label text="{i18n>FullName}" wrapping="true"/>
+                            <Input id="ifulln" value="{invalidPensionLocalMDL>/Pension/ApplicantName}" editable="false"/>
+                            <Label text="{i18n>tDobServ}" wrapping="true"/>
+                            <DatePicker id="dpSvDt" editable="false" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{invalidPensionLocalMDL>/Pension/ApplicantDateOfBirth}" />
+                            <!-- <VBox >    -->
+
+                          </f:content>
+                        </f:SimpleForm>
+
+                        <VBox>
+                          <Label text="{i18n>tPartCular}" width="100%"/>
+
+                        </VBox>
+
+                        <!-- </VBox> -->
+                        <f:SimpleForm id="sfSubSect2Formb" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+
+                          <f:content>
+                            <Label text="{i18n>tPartCular1}" required="true" wrapping="true"/>
+                            <DatePicker id="dpP1Dt" editable="false" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{invalidPensionLocalMDL>/Pension/FatherDOB}" change="fnGetAge"/>
+                            <Input id="iPert1" maxLength="3" value="{invalidPensionLocalMDL>/Pension/FatherAge}" editable="false"/>
+                            <Label text="{i18n>tPartCular2}" required="true" />
+                            <!-- <Input id="iPert1" maxLength="3" value="{invalidPensionLocalMDL>/FatherAge}" editable="true"/> -->
+
+                            <Input id="iPert2" value="{invalidPensionLocalMDL>/Pension/FatherDeath}" editable="false"/>
+                            <Label text="{i18n>tPartCular3}" required="true" visible="true"/>
+                            <DatePicker id="dpP3Dt" displayFormat="dd/MM/yyyy" editable="false" valueFormat="dd.MM.yyyy" dateValue="{invalidPensionLocalMDL>/Pension/MotherDOB}" change="fnGetAge"/>
+                            <Input id="iPert3" value="{invalidPensionLocalMDL>/Pension/MotherAge}" maxLength="3" editable="false"/>
+                            <Label text="{i18n>tPartCular4}" required="true" wrapping="true"/>
+                            <Input id="iPert4" value="{invalidPensionLocalMDL>/Pension/MotherDeath}" editable="false"/>
+                            <Label text="{i18n>tGrant1}"/>
+                            <Input id="iGran1" value="{invalidPensionLocalMDL>/Pension/Zzgrant}" maxLength="30" editable="false"/>
+                            <Label text="{i18n>tGrant2}" wrapping="true" />
+                            <Input id="iGran2" value="{invalidPensionLocalMDL>/Pension/MedicalLeave}" maxLength="30" editable="false" visible="{PensionLocalMDL>/IsMinor}"/>
+                            <Label text="{i18n>tGrant3}" wrapping="true" />
+                            <Input id="iGran3" value="{invalidPensionLocalMDL>/Pension/FixedText2}" editable="false" maxLength="30" visible="{PensionLocalMDL>/IsMinor}"/>
+                            <Label text="{i18n>tGrant4}" wrapping="true" />
+                            <Input id="iGran4" value="{invalidPensionLocalMDL>/Pension/Hospital}" editable="false" maxLength="15" visible="{PensionLocalMDL>/IsMinor}"/>
+                            <Label text="{i18n>tGrant5}" wrapping="true" />
+                            <Input id="iGran5" value="{invalidPensionLocalMDL>/Pension/SurgOper}" maxLength="15" visible="{PensionLocalMDL>/IfNomineeBankEmployee}" editable="false"/>
+                            <Label text="{i18n>tGrant6}" wrapping="true" />
+                            <Input id="iGran6" value="{invalidPensionLocalMDL>/Pension/Low}" maxLength="15" visible="{PensionLocalMDL>/IfNomineeBankEmployee}" editable="false"/>
+                            <Label text="{i18n>tGrant7}" wrapping="true" />
+                            <Input id="iGran7" value="{invalidPensionLocalMDL>/Pension/Bp}" maxLength="15" visible="{PensionLocalMDL>/IfNomineeBankEmployee}" editable="false"/>
+                            <Label text="{i18n>tGrant8}" wrapping="true" />
+                            <Input id="iGran8" value="{invalidPensionLocalMDL>/Pension/HeartDesease}" maxLength="15" visible="{PensionLocalMDL>/IfNomineeBankEmployee}" editable="false"/>
+                            <Label text="{i18n>tGrant9}" wrapping="true" />
+                            <Input id="iGran9" value="{invalidPensionLocalMDL>/Pension/Diab}" visible="{PensionLocalMDL>/IfNomineeBankEmployee}" maxLength="15" editable="false"/>
+                            <Label text="{i18n>tGrant10}" wrapping="true" />
+                            <Input id="iGra10" value="{invalidPensionLocalMDL>/Pension/AnyDesease}" visible="{PensionLocalMDL>/IfNomineeBankEmployee}" maxLength="15" editable="false"/>
+
+
+                          </f:content>
+                        </f:SimpleForm>
+                      </VBox>
+                    </uxap:ObjectPageSubSection>
+                    <uxap:ObjectPageSubSection id="obsSubSec3" title="">
+                      <VBox>
+
+                        <VBox alignItems="Center">
+                          <Text text="{i18n>tDecApplicant}" class="bold" wrapping="true"/>
+                          <Text text="{i18n>tBankMediOfficer}" class="bold" wrapping="true"/>
+
+                          <Text text="{i18n>tDecBelief}" textAlign="Begin" class="sapUiLargeMarginTop" wrapping="true"/>
+                          <Text text="{i18n>tAware}" textAlign="Center" class="" wrapping="true"/>
+                        </VBox >
+
+
+
+                        <VBox alignItems="End">
+                          <Text text="{i18n>tASign}" textAlign="Right" class="sapUiLargeMarginBegin sapUiLargeMarginTop bold RightAlign" wrapping="true"/>
+                          <Text text="{i18n>tSignMediOff}" textAlign="Right" class="sapUiLargeMarginBegin sapUiLargeMarginTop bold RightAlign" wrapping="true"/>
+                        </VBox>
+
+                        <VBox alignItems="Start">
+                          <Text text="{i18n>tPlace}" textAlign="Right" class="sapUiLargeMarginBegin sapUiLargeMarginTop bold RightAlign" wrapping="true"/>
+                          <Input id="iPlace" value="{invalidPensionLocalMDL>/Pension/Place}" maxLength="15" editable="false"/>
+                          <Text text="{i18n>tAddress}" textAlign="Right" class="sapUiLargeMarginBegin sapUiLargeMarginTop bold RightAlign" wrapping="true"/>
+                          <TextArea id="iAddress" value="{invalidPensionLocalMDL>/Pension/Address}" maxLength="120" editable="false"/>
+                        </VBox>
+ <ScrollContainer horizontal="true">
+                      <VBox alignItems="Center">
+                      <Text text="DETAILS OF PAY DURING LAST 10 MONTHS/LAST 300 DAYS" class="bold" textAlign="Center" />
+                    </VBox>
+                     <Table id="idPayHistoryTable" sticky="HeaderToolbar" selectionChange="fnSelectionChange" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{PaydetailsMDL>/}">
+                         <headerToolbar>
+                          <OverflowToolbar>
+                            <content>
+                              <ToolbarSpacer />
+                              <Button id="idAdd" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem"></Button>
+                              <Button id="idDelete" text="{i18n>Delete}" enabled="false" type="Reject" icon="sap-icon://delete" press="onDeleteItem"></Button>
+                            </content>
+                          </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Month and year" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Present Days(in case LWP)" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Basic Pay Rs" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="F.P.P(Ranking for PF only) (Rs)" wrapping="true" />
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="P.Q.P(Rs)" wrapping="true"/>
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Special Pay(Permanent)(Rs)" wrapping="true" />
+                          </Column>
+                         
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Temp. Post No.of Days" wrapping="true"/>
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Temp. Post Amount" wrapping="true"/>
+                          </Column>
+                          <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Total Amount" wrapping="true"/>
+                          </Column>
+                        </columns>
+                        <items>
+                          <ColumnListItem>
+                            <cells>
+                              <DatePicker displayFormat="MM,y" valueFormat="MM,y" change="fnDateChange" value="{PaydetailsMDL>MonthYear}" editable="{PaydetailsMDL>Edit}" width="8rem"/>
+                              <Input value="{PaydetailsMDL>LossWithoutPay}" editable="{PaydetailsMDL>Edit}" />
+                              <Input  value="{PaydetailsMDL>BasicPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                              <Input  value="{PaydetailsMDL>FixPersonalPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                              <Input  value="{PaydetailsMDL>ProfQualifiPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue"  width="6rem"/>
+                              <Input  value="{PaydetailsMDL>SpecialPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                              <Input  value="{PaydetailsMDL>TempPayNoOfDays}" editable="{PaydetailsMDL>Edit}" />
+                              <Input  value="{PaydetailsMDL>TempPayAmount}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue"/>
+                            <Input value="{PaydetailsMDL>RowTotal}" editable="false" />
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table>
+                      
+                      <Text/>
+                       <FlexBox id="idflexbox" visible="true"
+				alignItems="Center"
+				justifyContent="SpaceBetween">
+				 <Text text="TotalAmount:"></Text>
+                 <Input id="idinput" editable="false"></Input>
+                  <Text text="Average Total Amount:"></Text>
+                 <Input id="idAvg" editable="false"></Input>
+                  <Text text="Pension Basic:"></Text>
+                 <Input id="idPensBasic" editable="false"></Input>
+                  <Text text="Commutation Basic:"></Text>
+                 <Input id="idCommBasic" editable="false"></Input>
+                 
+</FlexBox>
+<Text/>
+  <FlexBox visible="true"
+				alignItems="Center"
+				justifyContent="SpaceAround">
+				 <Text text="Commutation Amount  :  "></Text>
+                 <Input id="idCommAmount" editable="false"></Input>
+                  <Text text="Percentage :  "></Text>
+                 <Input id="idPercentage" editable="false" change="fnChangePercentage"></Input>
+                  <Text text="Percentage Pension Basic :  "></Text>
+                   <Input id="idPerPensBasic" editable="false" ></Input>
+                   
+                
+</FlexBox>
+
+                    </ScrollContainer>
+     
+                      </VBox>
+                      
+                    </uxap:ObjectPageSubSection>
+                      <uxap:ObjectPageSubSection id="idPayDetails" title="DETAILS OF PAY DURING LAST 10 MONTHS/LAST 300 DAYS" >
+                  <uxap:blocks>
+               
+                    
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+                    <uxap:ObjectPageSubSection id="idSub5" >
+                  <uxap:blocks>
+              
+       <UploadCollection id="UploadCollection" maximumFilenameLength="55" items="{AttachModel>/}" maximumFileSize="10" multiple="false" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onAttachmentPress" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="false">
+          <UploadCollectionItem documentId="" url="{AttachModel>Uri}" mimeType="{AttachModel>MimeType}" fileName="{AttachModel>FileName}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="false"/>
+        </UploadCollection>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+                 
+                 
+                  </uxap:subSections>
+                </uxap:ObjectPageSection>
+              
+
+              </uxap:sections>
+
+
+            </uxap:ObjectPageLayout>
+            <!-- <uxap:sections> -->
+
+            <!-- <content>
+        </content> -->
+            <footer>
+              
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+               
+            </footer>
+
+          </Page>
+        <!-- </Panel> -->
+
+      </Page>
+
+
+
+    </pages>
+  </App>
+</mvc:View>

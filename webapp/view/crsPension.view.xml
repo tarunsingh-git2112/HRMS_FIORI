@@ -1,0 +1,508 @@
+<mvc:View controllerName="zpensionapprover.controller.crsPension"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:uxap="sap.uxap"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic">
+    <App id="app">
+    
+        <pages>
+            <Page id="page" showHeader="true" title="CRS Pension Approval Screen" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {PLocalMDL>/Name}"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {PLocalMDL>/Name}" class="color"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {PLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {PLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox >
+                                    <HBox >
+                                        <Text text="Cadre: {PLocalMDL>/Cadre}" />
+                                    </HBox>
+                                    <HBox >
+                                        <Text text="Date of Birth: {PLocalMDL>/Dob}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox >
+                                    <HBox >
+                                        <Text text="Zone: {PLocalMDL>/Zzone}" />
+                                    </HBox>
+                                    <HBox >
+                                        <Text text="Branch: {PLocalMDL>/Branch}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="idPensionSection" title="{i18n>CreateRequest}" showTitle="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idPESub1">
+                                    <VBox>
+                                        <f:SimpleForm id="idDetailsform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                                            <f:content>
+                                                <Label text="{i18n>FullName}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/Name}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>PresentAddress}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/Address}" type="Text" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>Designation}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/Designation}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>Department}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/Department}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>FractionOfPension}" wrapping="true" required="true"/>
+                                                <HBox>
+                                                    <Input id="idF1" width="20%" class="fraction" value="{PLocalMDL>/Pension/PensionFraction}" editable="{oGlobalModel>/ApprEditable}" change="onChangeFraction"/>
+                                                    <Text text="/" class="fraction1"/>
+                                                    <Input id="idF2" width="20%" value="{PLocalMDL>/Pension/FractionPension2}" editable="{oGlobalModel>/ApprEditable}" change="onChangeFraction"/>
+                                                </HBox>
+                                                <Label text="Branch where Pension/Commutation is desired" wrapping="true"/>
+                                                <!-- <Input value="{PLocalMDL>/Pension/Branch}" editable="{oGlobalModel>/ApprEditable}" /> -->
+                                                <Input 
+                                                    id="idBranch"
+                                                    value="{PLocalMDL>/Pension/Branch}" 
+                                                    editable="{oGlobalModel>/ApprEditable}" 
+                                                    showSuggestion="false" 
+                                                    valueHelpRequest="onValueHelpWithSuggestionsRequestedBranch"
+                                                    showValueHelp="true"   
+                                                    change="onVHCostCtrChange"
+                                                />
+                                                <Label text="{i18n>AccountNo}" required="true" wrapping="true"/>
+                                                <Input id="idPensionAccount"  value="{PLocalMDL>/Pension/AccountNo}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>PanNumber}"/>
+                                                <Input id="idPancard" value="{PLocalMDL>/Pension/PanNo}" editable="{oGlobalModel>/ApprEditable}" maxLength="20"/>
+                                                <Label text="{i18n>MobileNumber}"/>
+                                                <Input id="idMobileNo" value="{PLocalMDL>/Pension/MobileNo}"  editable="{oGlobalModel>/ApprEditable}" maxLength="20"/>
+                                                <Label text="{i18n>Emailid}"/>
+                                                <Input id="idEmailid" value="{PLocalMDL>/Pension/EmailId}" editable="{oGlobalModel>/ApprEditable}" maxLength="20"/>
+                                                <Label text="{i18n>MaritalStatus}"/>
+                                                <Input id="idMarritalStatus" value="{PLocalMDL>/Pension/MaritalStatus}" editable="{oGlobalModel>/ApprEditable}" maxLength="20"/>
+                                                <Label text="{i18n>Identification}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/IdentificationMarks}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>JoiningCategory}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/ZempCategory}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>ActiveServiceYear}" wrapping="true"/>
+                                                <Input value="{PLocalMDL>/Pension/ActiveServiceYears}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                
+                                            </f:content>
+                                        </f:SimpleForm>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idPESub3" >
+                                    <VBox>
+                                        <f:SimpleForm id="idIdentificationForm" title="{i18n>IdentificationText}" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                                            <f:content>
+                                                <Label text="Name of Pensioner" />
+                                                <Input value="{PLocalMDL>/Pension/Name}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Address of Pensioner"/>
+                                                <Input value="{PLocalMDL>/Pension/Address}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="{i18n>PFNo}"/>
+                                                <Input value="{PLocalMDL>/Pension/Pernr}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Identification Marks"/>
+                                                <Input value="{PLocalMDL>/Pension/IdentificationMarks}" editable="{oGlobalModel>/ApprEditable}" />
+                                                <Label text="Name of the family Pensioner" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyName}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Relationship with Pensioner" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyRelation}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Date of Birth" />
+                                                <DatePicker dateValue="{PLocalMDL>/Pension/FamilyAge}" id="idAge" displayFormat="dd/MM/yyyy" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Nominee Address" required="false"/>
+                                                <Input id="idNomAddr" value="{PLocalMDL>/Pension/Nomineeaddress}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Nominee Guardian's Address" required="false"/>
+                                                <Input id="idNomGuar" value="{PLocalMDL>/Pension/NomineeGuardianAddress}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label id="idShare" text="Nominee Share Percent" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <Input id="idSharePer" value="{PLocalMDL>/Pension/Shares1}" change="onChangeAddSharePercent" maxLength="3" visible="{oGlobalModel>/visible}" enabled="true" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Sex" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyGender}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Physically Handicapped" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyHandicap}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Employement Status" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyEmpStatus}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Marital Status" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyMaritalStatus}" editable="{oGlobalModel>/ApprEditable}" />
+                                                <Label text="Identification Marks of Family pensioner" />
+                                                <Input value="{PLocalMDL>/Pension/FamilyIdentificationMarks}" editable="{oGlobalModel>/ApprEditable}" />
+                                                <Label text="Family Pensioner is a bank employee" />
+                                                <Select id="idBankEmployeeSelect" editable="{oGlobalModel>/ApprEditable}" autoAdjustWidth="true" change="onChangeBankEmployee" selectedKey="{PLocalMDL>/Pension/FamilyBomEmployee}">
+                                                    <core:Item key="No" text="No" />
+                                                    <core:Item key="Yes" text="Yes" />
+                                                </Select>
+                                                <Label id="idLabFamPernr" text="PF No of Family pensioner" visible="{PLocalMDL>/IfBankEmployee}"/>
+                                                <Input id="idFamPernr" value="{PLocalMDL>/Pension/FamilyPernr}" editable="{oGlobalModel>/ApprEditable}" visible="{PLocalMDL>/IfBankEmployee}"/>
+                                                <Label text="{i18n>NomineeMinor}"/>
+                                                <Select id="idFamilyPensionerMinorSelect" editable="{oGlobalModel>/ApprEditable}" autoAdjustWidth="true" change="onChangeFamilyMinority" selectedKey="{PLocalMDL>/Pension/FamilyIsMinor}">
+                                                    <core:Item key="No" text="No" />
+                                                    <core:Item key="Yes" text="Yes" />
+                                                </Select>
+                                                <Label text="{i18n>Guardian}" wrapping="true" visible="{PLocalMDL>/IsFamilyMinor}"/>
+                                                <Input value="{PLocalMDL>/Pension/FamilyGuardianName}" editable="{oGlobalModel>/ApprEditable}" visible="{PLocalMDL>/IsFamilyMinor}"/>
+                                                <Label text="{i18n>GuardianAddress}" wrapping="true" visible="{PLocalMDL>/IsFamilyMinor}"/>
+                                                <Input value="{PLocalMDL>/Pension/FamilyGuardianAddress}" editable="{oGlobalModel>/ApprEditable}" visible="{PLocalMDL>/IsFamilyMinor}"/>
+                                                <Label text="{i18n>GuardianRelation}" wrapping="true" visible="{PLocalMDL>/IsFamilyMinor}"/>
+                                                <Input value="{PLocalMDL>/Pension/FamilyGuardianRelation}" editable="{oGlobalModel>/ApprEditable}" visible="{PLocalMDL>/IsFamilyMinor}"/>
+
+                                                <Label text="Additional Nominee Name" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <Input id="idNomName" value="{PLocalMDL>/Pension/ADDNOMINEENAME}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Additional Nominee Address" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <Input id="idNomAdd" value="{PLocalMDL>/Pension/AddNomineeAdd}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Additional Nominee Guardian�s Address" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <Input id="idNomGuardName" value="{PLocalMDL>/Pension/ADDGUARDIANADDRESS}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Additional Nominee Relation" required="false"  visible="{oGlobalModel>/visible}"/>
+                                                <ComboBox id="idNomRelation" value="{PLocalMDL>/Pension/ADDNOMINEERELATION}" change="onChangeInput" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                <core:Item key="Spouse" text="Spouse" />
+                                                <core:Item key="Son" text="Son" />
+                                                <core:Item key="Daughter" text="Daughter" />
+                                                <core:Item key="Father" text="Father" /> 
+                                                <core:Item key="Mother" text="Mother" /> 
+                                                </ComboBox>
+                                                <Label text="Additional Nominee Date of Birth" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <DatePicker
+                                                    id="idNomDOB"
+                                                    value="{path: 'PLocalMDL>/Pension/NOMINEEDOB', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    valueFormat="dd.MM.yyyy"
+                                                    displayFormat="dd/MM/yyyy"
+                                                    visible="{oGlobalModel>/visible}"
+                                                    editable="{oGlobalModel>/ApprEditable}"
+                                                />
+                                                <Label id="idAddNomShare" text="Additional Nominee Share Percent" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <Input id="idNomSharePer" value="{PLocalMDL>/Pension/Shares}" change="onChangeAddSharePercent" maxLength="3" visible="{oGlobalModel>/visible}" enabled="true" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Additional Nominee Gender" required="false"  visible="{oGlobalModel>/visible}"/>
+                                                <ComboBox id="idAddNomGender" value="{PLocalMDL>/Pension/AddNomineeGender}" change="onChangeInput" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                    <core:Item key="Male" text="Male" /> 
+                                                    <core:Item key="Female" text="Female" /> 
+                                                </ComboBox>
+                                                <Label text="Additional Nominee Physically Handicapped" required="false"  visible="{oGlobalModel>/visible}"/>
+                                                <ComboBox id="idAddNomPH" value="{PLocalMDL>/Pension/AddNomineeHandicap}" change="onChangeInput"  visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                    <core:Item key="Yes" text="Yes" /> 
+                                                    <core:Item key="No" text="No" /> 
+                                                </ComboBox>
+                                                <Label text="Additional Nominee Employment Status" required="false"  visible="{oGlobalModel>/visible}"/>
+                                                <ComboBox id="idAddNomEmpStatus" change="onChangeInput" selectedKey="{PLocalMDL>/Pension/AddnomineeEmpstatus}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                    <core:Item key="" text="" />
+                                                    <core:Item key="Employed" text="Employed" />
+                                                    <core:Item key="Unemployed" text="Unemployed" />
+                                                </ComboBox>
+                                                <Label text="Additional Nominee Marital Status" required="false"  visible="{oGlobalModel>/visible}"/>
+                                                <ComboBox id="idAddFamMarStatus" selectedKey="{PLocalMDL>/Pension/Addmaritalstatus}" change="onChangeInput"  visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                    <core:Item key="Married" text="Married" />
+                                                    <core:Item key="Single" text="Single" />
+                                                    <core:Item key="Divorced" text="Divorced" />
+                                                    <core:Item key="Separated" text="Separated" />
+                                                    <core:Item key="Widow" text="Widow" />
+                                                </ComboBox>
+                                                <Label text="Identification Mark of Additional Family pensioner" visible="{oGlobalModel>/visible}"/>
+                                                <Input value="{PLocalMDL>/Pension/Addnomineeidentificationmar}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Additional Family Pensioner is a bank employee" required="false" visible="{oGlobalModel>/visible}"/>
+                                                <ComboBox id="idAddNomBankEmployeeSelect"  selectedKey="{PLocalMDL>/Pension/Addnomineebomemploye}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                    <core:Item key="No" text="No" />
+                                                    <core:Item key="Yes" text="Yes" />
+                                                </ComboBox>
+                                                <Label text="Additional PF No of Family pensioner" visible="{PLocalMDL>/AddIfBankEmployee}" required="false"/>
+                                                <Input id="idAddPFNo" value="{PLocalMDL>/Pension/ADDNOMIPERNR}" maxLength="8" type="Number" visible="{PLocalMDL>/AddIfBankEmployee}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Is Additional Nominee Minor?" required="false" visible="{oGlobalModel>/visible}" />
+                                                <ComboBox id="idAddNomFamilyPensionerMinorSelect"  selectedKey="{PLocalMDL>/Pension/Addnomineesminor}" visible="{oGlobalModel>/visible}" editable="{oGlobalModel>/ApprEditable}">
+                                                    <core:Item key="No" text="No" />
+                                                    <core:Item key="Yes" text="Yes" />
+                                                </ComboBox>
+                                                <Label text="Additional Name of the guardian in case of minor" wrapping="true" visible="{PLocalMDL>/AddIsFamilyMinor}" required="false"/>
+                                                <Input id="idFGnam" value="{PLocalMDL>/Pension/ADDNOMIGUARDNAME}" visible="{PLocalMDL>/AddIsFamilyMinor}" editable="{oGlobalModel>/ApprEditable}"/>
+                                                <Label text="Additional Address" wrapping="true" visible="{PLocalMDL>/AddIsFamilyMinor}" required="false"/>
+                                                <Input id="idFGAddres" value="{PLocalMDL>/Pension/ADDADDRESS}" editable="{oGlobalModel>/ApprEditable}" visible="{PLocalMDL>/AddIsFamilyMinor}" />
+                                                <Label text="Additional Relation" wrapping="true" visible="{PLocalMDL>/AddIsFamilyMinor}" required="false"/>
+                                                <Input id="idFGRelatio" value="{PLocalMDL>/Pension/ADDRELATION}" editable="{oGlobalModel>/ApprEditable}" visible="{PLocalMDL>/AddIsFamilyMinor}"/>
+                                    </f:content>
+                                </f:SimpleForm>
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+
+                                <uxap:ObjectPageSubSection id="idPESub4" title="Details of pay during last 10 months/last 300 days">
+                                    <VBox>
+                                        <ScrollContainer horizontal="true">
+                                            <Table id="idPayHistoryTable" sticky="HeaderToolbar" selectionChange="fnSelectionChange" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{PaydetailsMDL>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                            <Button id="idAdd" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem"></Button>
+                                                            <Button id="idDelete" text="{i18n>Delete}" enabled="false" type="Reject" icon="sap-icon://delete" press="onDeleteItem"></Button>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Month and year" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Present Days(in case LWP)" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Basic Pay Rs" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="F.P.P(Ranking for PF only) (Rs)" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="P.Q.P(Rs)" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Special Pay(Permanent)(Rs)" wrapping="true" />
+                                                    </Column>
+
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Temp. Post No.of Days" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Temp. Post Amount" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Total Amount" wrapping="true"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <DatePicker displayFormat="MM,y" valueFormat="MM,y" change="fnDateChange" value="{PaydetailsMDL>MonthYear}" editable="{PaydetailsMDL>Edit}" width="8rem"/>
+                                                            <Input value="{PaydetailsMDL>LossWithoutPay}" editable="{PaydetailsMDL>Edit}" />
+                                                            <Input  value="{PaydetailsMDL>BasicPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                                                            <Input  value="{PaydetailsMDL>FixPersonalPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                                                            <Input  value="{PaydetailsMDL>ProfQualifiPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                                                            <Input  value="{PaydetailsMDL>SpecialPay}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue" width="6rem"/>
+                                                            <Input  value="{PaydetailsMDL>TempPayNoOfDays}" editable="{PaydetailsMDL>Edit}" />
+                                                            <Input  value="{PaydetailsMDL>TempPayAmount}" editable="{PaydetailsMDL>Edit}" change="fnChangeValue"/>
+                                                            <Input value="{PaydetailsMDL>RowTotal}" editable="false" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                            <Text/>
+                                            <f:SimpleForm id="idAmountForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                                                <f:content>
+                                                    <core:Title/>
+                                                    <Label text="Total Amount"/>
+                                                    <Input id="idinput" editable="false"></Input>
+                                                    <Label text="Average Total Amount"/>
+                                                    <Input id="idAvg" editable="false"></Input>
+                                                    <Label text="Pension Basic"/>
+                                                    <Input id="idPensBasic" editable="false"></Input>
+                                                    <Label text="Commutation Basic"/>
+                                                    <Input id="idCommBasic" editable="false"></Input>
+                                                    <core:Title/>
+                                                    <Label text="Commutation Amount"/>
+                                                    <Input id="idCommAmount" editable="false"></Input>
+                                                    <Label text="Percentage"/>
+                                                    <Input id="idPercentage" editable="false" change="fnChangePercentage"></Input>
+                                                    <Label text="Percentage Pension Basic"/>
+                                                    <Input id="idPerPensBasic" editable="false"></Input>
+
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </ScrollContainer>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idPESub5">
+                                    <VBox>
+                                        <VBox>
+                                            <Text text="Total period of leave without pay availed by the employee during the entire service due to which increment was postponed" class="bold" />
+                                            <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{LOPModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                            <Button id="idAddLOP" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddLOPItem"></Button>
+                                                            <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteLOPItem"></Button>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Serial No" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="From Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="To Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="No.of Days" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Input value="{LOPModel>Srno}"  width="8rem"/>
+                                                            <DatePicker change="onChangedate" displayFormat="dd/MM/yyyy" dateValue="{LOPModel>FromDate}" />
+                                                            <DatePicker change="onChangedate" displayFormat="dd/MM/yyyy" dateValue="{LOPModel>ToDate}" />
+                                                            <Input value="{LOPModel>TotalDays}" editable="false"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                            <Text text="Total period of suspension(if applicable)" class="bold sapUiMediumMarginTop"/>
+                                            <Table id="idSuspTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{SuspModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <ToolbarSpacer />
+                                                            <Button id="idAddSusp" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddSuspItem"></Button>
+                                                            <Button id="idDeleteSusp" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteSuspItem"></Button>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Serial No" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="From Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="To Date" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="No.of Days" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Input value="{SuspModel>SrNo}"  width="8rem"/>
+                                                            <DatePicker change="onChangedateSuspension" displayFormat="dd/MM/yyyy" dateValue="{SuspModel>FromDate}"/>
+                                                            <DatePicker change="onChangedateSuspension" displayFormat="dd/MM/yyyy" dateValue="{SuspModel>ToDate}"/>
+                                                            <Input value="{SuspModel>TotalDays}" editable="false"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </VBox>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idSub6">
+                                    <uxap:blocks>
+                                        <f:SimpleForm id="idCommentsForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" title="Comments" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                                            <f:content>
+                                                <Label text="Forwarding Authority 1 Comments"/>
+                                                <Input editable="{oGlobalModel>/Appr1Editable}" value="{PLocalMDL>/Pension/Approver1Comments}" maxLength="100" />
+                                                <Label text="Forwarding Authority 2 Comments"/>
+                                                <Input editable="{oGlobalModel>/Appr2Editable}" value="{PLocalMDL>/Pension/Approver2Comments}" maxLength="100" visible="{oGlobalModel>/Appr2Visible}" />
+                                                <Label text="Processing Officer Comments"/>
+                                                <Input editable="{oGlobalModel>/Appr3Editable}" value="{PLocalMDL>/Pension/Approver3Comments}" maxLength="100" visible="{oGlobalModel>/Appr2Visible}"/>
+                                                <Label text="Comments on Disciplinary Matters"/>
+                                                <Input editable="{oGlobalModel>/Appr3Editable}" value="{PLocalMDL>/Pension/DmComments}" maxLength="100" visible="{oGlobalModel>/Appr3Visible}"/>
+                                                <Label text="Comments on Vigilence"/>
+                                                <Input editable="{oGlobalModel>/Appr3Editable}" value="{PLocalMDL>/Pension/VigilanceComments}" maxLength="100" visible="{oGlobalModel>/Appr3Visible}" />
+                                                <Label text="Comments on Inspection"/>
+                                                <Input editable="{oGlobalModel>/Appr3Editable}" value="{PLocalMDL>/Pension/InspectionComments}" maxLength="100" visible="{oGlobalModel>/Appr3Visible}" />
+                                                <Label text="Final Approver Comments"/>
+                                                <Input editable="{oGlobalModel>/Appr4Editable}" value="{PLocalMDL>/Pension/Approver4Comments}" maxLength="100" visible="{oGlobalModel>/Appr3Visible}" />
+                                            </f:content>
+                                        </f:SimpleForm >
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idSub5">
+                                    <!-- <uxap:blocks>
+                                        <UploadCollection 
+                                            id="UploadCollection" 
+                                            maximumFilenameLength="55" 
+                                            items="{AttachModel>/}" 
+                                            maximumFileSize="10" 
+                                            multiple="false" 
+                                            sameFilenameAllowed="true" 
+                                            instantUpload="false" 
+                                            fileType="pdf,jpg,docx" 
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" 
+                                            change="onChangeFile" 
+                                            fileDeleted="onFileDeleted" 
+                                            filenameLengthExceed="onFilenameLengthExceed" 
+                                            fileSizeExceed="onFileSizeExceed" 
+                                            typeMissmatch="onTypeMissmatch" 
+                                            uploadComplete="onUploadComplete" 
+                                            beforeUploadStarts="onBeforeUploadStarts" 
+                                            uploadEnabled="true"
+                                        >
+                                            <UploadCollectionItem 
+                                                documentId="" 
+                                                url="{AttachModel>URI}" 
+                                                mimeType="{AttachModel>MimeType}" 
+                                                fileName="{AttachModel>FileName}" 
+                                                enableEdit="false" 
+                                                enableDelete="false" 
+                                                visibleDelete="false" 
+                                                visibleEdit="false" 
+                                                selected="false"
+                                            />
+                                        </UploadCollection>
+
+                                    </uxap:blocks> -->
+                                    <Table id="UploadCollection" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/}">
+                                                    <columns>
+                                                        <Column demandPopin="true" width="9em">
+                                                            <Text text = "Document Name"/>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text = "Attachments"/>
+                                                        </Column>
+                                                          <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text = "File Name"/>
+                                                        </Column>
+                                                           <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text = ""/>
+                                                        </Column>
+
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text wrapping="true" id="idDocType" text="{AttachModel>DocType}"/>                                                              
+                                                                <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach" enabled="{AttachModel>EnableAttach}" visible="{oGlobalModel>/EnableAttach}"/>
+                                                                <Link text="{AttachModel>FileName}" press="handleLinkPress" enabled="{AttachModel>EnableAttach}"/>
+                                                                <Button id="idAttDelete" icon="sap-icon://delete" press="onDeleteFile" enabled="{AttachModel>EnableDelete}" visible="{oGlobalModel>/EnableDelete}"/>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+
+                    <OverflowToolbar>
+                        <ToolbarSpacer/>
+                        <Button visible="true" id="idBtnPreview" type="Ghost" text="{i18n>Preview}" press="onPressPreview" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnSave" type="Emphasized" text="{i18n>Save}" press="onPressSave" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/>
+                    </OverflowToolbar>
+
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

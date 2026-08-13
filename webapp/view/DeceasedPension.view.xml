@@ -1,0 +1,408 @@
+<mvc:View controllerName="zpensionapprover.controller.DeceasedPension"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:uxap="sap.uxap"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Deceased Pension Application" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding" showNavButton="true" navButtonPress="onNavBack">
+
+                <IconTabBar id="idIconTabBar" select="onTabChange" class="sapUiResponsiveContentPadding">
+                    <items>
+                        <IconTabFilter text="Requestor Details" key="0">
+
+                            <VBox id="idApplication">
+                                <VBox alignItems="Center">
+                                    <Text text="Deceased Application Details" textAlign="Center" class="bold" wrapping="true"/>
+                                </VBox >
+                                <f:SimpleForm editable="true" id="OwnHRAForm2" layout="ColumnLayout" labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                    <f:content>
+                                        <Label text="{i18n>DeceasedName}" wrapping="true"/>
+                                        <Input id="idDecName" value="{DPLocalMDL>/PensionerName}" width="100%" editable="false"/>
+                                        <Label text="Cadre of deceased employee" wrapping="true"/>
+                                        <Input id="idcadre" value="{DPLocalMDL>/PensionerCadre}" width="100%" editable="false"/>
+                                        <Label text="Employee working branch at the time of death" wrapping="true"/>
+                                        <Input id="idPensionAccount" width="100%" value="{DPLocalMDL>/PensionBranch}" editable="false"/>
+                                        <Label text="Date of Death"/>
+                                        <DatePicker required="true" id="iddateofdeath" change="onChangedate" width="100%" dateValue="{DPLocalMDL>/PensionerDateOfDeath}" editable="false" displayFormat="dd-MM-yyyy" />
+                                        <Label text="Name of the Applicant(Family member)"/>
+                                        <Input required="true" width="100%" id="idAppName" value="{DPLocalMDL>/ApplicantName}" editable="false" />
+                                        <Label text="Applicant's relation with employee"/>
+                                        <Input required="true" width="100%" id="idApprel" value="{DPLocalMDL>/ApplicantRelation}" editable="false" />
+                                        <Label text="Martial Status" />
+                                        <Input id="idMartialStatus" width="100%" required="true" value="{DPLocalMDL>/MaritalStatus}" editable="false" />
+                                        <Label text="Address of Applicant - Line 1" />
+                                        <Input required="true" id="idAppAddr" width="100%" value="{DPLocalMDL>/ApplicantAddress}" editable="false" />
+                                        <Label text="Line 2" />
+                                        <Input id="idAppAddr2" width="100%" value="{DPLocalMDL>/ApplicantAddress2}" editable="false" />
+                                        <Label text="District of Applicant" />
+                                        <Input required="true" width="100%" id="idAppDis" value="{DPLocalMDL>/ApplicantDistrict}" editable="false" />
+                                        <Label text="State of Applicant" />
+                                        <Input id="idAppState" width="100%" required="true" value="{DPLocalMDL>/ApplicantState}" editable="false" />
+                                        <Label text="Pincode of Applicant" />
+                                        <Input required="true" id="idAppPin" width="100%" value="{DPLocalMDL>/ApplicantPincode}" maxLength="6" editable="false" />
+                                        <Label text="Applicant's PAN Number" />
+                                        <Input required="true" id="idApppan" width="100%" value="{DPLocalMDL>/ApplicantPanNo}" maxLength="10" editable="false" />
+                                        <Label text="Applicant's Adhaar Number"/>
+                                        <Input required="true" id="idAppadh" width="100%" value="{ path: 'DPLocalMDL>/ApplicantAdhaarNo', formatter: '.formatter.zeroFormat'}" maxLength="12" editable="false" />
+                                        <Label text="Applicant's Mobile Number" />
+                                        <Input required="true" id="idAppMobile" width="100%" value="{DPLocalMDL>/ApplicantMobileNo}" maxLength="12" editable="false" />
+                                        <Label text="Applicant's Mail ID" />
+                                        <Input required="true" id="idAppAccount" width="100%" value="{DPLocalMDL>/ApplicantMailId}" editable="false" maxLength="20" />
+                                        <Label text="Is the applicant an employeed" />
+                                        <Input id="idAppemployee" required="true" width="100%" value="{DPLocalMDL>/ApplicantEmployed}" editable="false"/>
+
+                                        <Label text="Is the applicant a bank employee" />
+                                        <Input id="idAppemployeebank" required="true" width="100%" editable="false" value="{DPLocalMDL>/ApplicantBankEmployee}" />
+
+                                        <Label text="If yes, PF No. of Applicant" />
+                                        <Input required="true" id="idPFAccount" width="100%" value="{DPLocalMDL>/ApplicantPfNo}" editable="false"/>
+                                        <Label text="Identification mark of the applicant" />
+                                        <Input required="true" id="ididenticationmark" width="100%" editable="false" value="{DPLocalMDL>/ApplicantIdentificationMark}"/>
+                                        <Label text="Applicant's Date of Birth"/>
+                                        <DatePicker id="idappdob" required="true" change="onChangedate" width="100%" dateValue="{DPLocalMDL>/ApplicantDateOfBirth}" editable="false" displayFormat="dd-MM-yyyy"/>
+                                        <Label text="age" />
+                                        <Input id="idage" width="100%" maxLength="2" value="{DPLocalMDL>/ApplicantAge}" editable="false"/>
+                                        <Label text="Is the applicant minor" />
+                                        <Input id="idminor" required="true" width="100%" editable="false" value="{DPLocalMDL>/ApplicantMinor}"/>
+
+                                        <Label text="Is the applicant physically/mentally challenged" />
+                                        <Input id="idchallenged" change="onchangechallenged" editable="false" width="100%" required="true" value="{DPLocalMDL>/ApplicantPhysicalChallenged}"/>
+
+
+
+                                        <Label text="Name of the Guardian"/>
+                                        <Input required="true" width="100%" editable="false" id="idGuaName" value="{DPLocalMDL>/GuardianName}" />
+
+
+                                        <Label text="Address of Guardian - Line 1" />
+                                        <Input required="true" id="idGuAddr" editable="false" width="100%" value="{DPLocalMDL>/GuardianAddress}"/>
+                                        <Label text="Line 2" />
+                                        <Input id="idGuaAddr2" width="100%" editable="false" value="{DPLocalMDL>/GuardianAddress2}"/>
+                                        <Label text="District of Guardian" />
+                                        <Input required="true" width="100%" editable="false" id="idGuaDis" value="{DPLocalMDL>/GuardianDistrict}" />
+                                        <Label text="State of Guardian" />
+                                        <Input required="true" id="idGuastate" editable="false" width="100%" value="{DPLocalMDL>/GuardianState}"/>
+                                        <Label text="Pincode of Guardian" />
+                                        <Input required="true" id="idGuaPin" editable="false" width="100%" value="{DPLocalMDL>/GuardianPincode}" maxLength="6"/>
+                                        <Label text="Guardian reationship with Applicant"/>
+                                        <Input required="true" width="100%" editable="false" id="idGuarel" value="{DPLocalMDL>/GuardianRelation}" />
+
+                                        <Label text="Account Number from where Pension is desired" />
+                                        <Input required="true" width="100%" id="idpenaccNo" editable="false" value="{DPLocalMDL>/PensionAccountNo}" />
+                                        <Label text="Branch From where Pension Is Desired" />
+                                        <Input required="true" width="100%" id="idAppBranchNo" editable="false" value="{DPLocalMDL>/PensionerBranch}" />
+                                        <Label text="Family Pension admissible from any other source"/>
+                                        <Input id="idsource" width="100%" required="true" change="onchangesource" editable="false" value="{DPLocalMDL>/PensionOtherSource}" />
+
+                                        <Label text="Source of Pension" />
+                                        <Input required="true" id="idsourcepension" width="100%" value="{DPLocalMDL>/PensionSource}" editable="false"/>
+                                        <Label text="Amount of Pension" />
+                                        <Input required="true" id="idpenamt" width="100%" value="{DPLocalMDL>/PensionAmount}" editable="false"/>
+
+                                    </f:content>
+                                </f:SimpleForm>
+                            </VBox >
+
+                            <UploadCollection id="ReqUploadCollection" maximumFilenameLength="55" items="{ReqAttachModel>/}" maximumFileSize="10" multiple="true" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onAttachmentPress" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="false">
+                                <UploadCollectionItem documentId="" url="{ReqAttachModel>URI}" mimeType="{ReqAttachModel>MimeType}" fileName="{ReqAttachModel>FileName}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="false"/>
+                            </UploadCollection>
+
+                        </IconTabFilter>
+
+                        <IconTabSeparator />
+
+                        <IconTabFilter text="Forwarding Authority Level 1" 
+                            id = "ida1" key="1">
+                            <VBox alignItems="Center">
+                                <Text text="FORWARDING AUTHORITY DETAILS" textAlign="Center" class="bold" wrapping="true"/>
+                            </VBox >
+                            <f:SimpleForm editable="true" id="OwnHRAForm" layout="ColumnLayout" labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                <f:content>
+                                    <Label text="Forwarding Authority PF No." wrapping="true"/>
+                                    <Input id="idFAPFNO" value="{DPLocalMDL>/ApproverNo1}" width="100%" editable="false"/>
+                                    <Label text="Forwarding Authority Name" wrapping="true"/>
+                                    <Input id="idFAName" value="{DPLocalMDL>/Approver1Name}" width="100%" editable="false"/>
+                                    <Label text="Forwarding Authority Cadre" wrapping="true"/>
+                                    <Input id="idFACadre" width="100%" value="{DPLocalMDL>/Approver1Cadre}" editable="false"/>
+                                    <Label text="Forwarding Authority Position" wrapping="true"/>
+                                    <Input id="idFAPosition" value="{DPLocalMDL>/Approver1Position}" width="100%" editable="false"/>
+                                    <Label text="Date of Last increment" wrapping="true"/>
+                                    <DatePicker id="idFAdate" width="100%" dateValue="{DPLocalMDL>/PensionerLastIncrementDate}" editable="false" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Comments" required="true"/>
+                                    <TextArea id="idApr1Comments" maxLength="250" value="{DPLocalMDL>/Approver1Comments}" editable="{oGlobalModel>/Appr1Editable}" change="onChangeComments"/>
+                                </f:content>
+                            </f:SimpleForm>
+                            <VBox id="_IDBox">
+                                <CheckBox text="I hereby declare that the details mentioned above have been verified and are found to be correct." id="idCheck1" select= "onChangeBox" valueState="Information" visible="{oGlobalModel>/Appr1Editable}"/>
+                            </VBox>
+                            <UploadCollection id="Appr1UploadCollection" maximumFilenameLength="55" items="{Appr1AttachModel>/}" maximumFileSize="10" multiple="true" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" 
+                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onChangeFile" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="{oGlobalModel>/Appr1Editable}">
+                                <UploadCollectionItem documentId="" url="{Appr1AttachModel>URI}" mimeType="{Appr1AttachModel>MimeType}" fileName="{Appr1AttachModel>FileName}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="false"/>
+                            </UploadCollection>
+                        </IconTabFilter>
+                        <IconTabFilter text="Forwarding Authority Level 2" visible="{oGlobalModel>/Appr2Visible}"
+                id = "ida2" key="2">
+
+                            <VBox alignItems="Center">
+                                <Text text="FORWARDING AUTHORITY LEVEL 2" textAlign="Center" class="bold" wrapping="true"/>
+                            </VBox >
+
+
+                            <f:SimpleForm editable="true" id="OwnHRAForm3" layout="ColumnLayout" labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+
+                                <f:content>
+
+
+                                    <Label text="Forwarding Authority PF No." wrapping="true"/>
+                                    <Input id="idFAPFNO2" value="{DPLocalMDL>/ApproverNo2}" width="100%" editable="false"/>
+                                    <Label text="Forwarding Authority Name" wrapping="true"/>
+                                    <Input id="idFAName2" value="{DPLocalMDL>/Approver2Name}" width="100%" editable="false"/>
+                                    <Label text="Forwarding Authority Cadre" wrapping="true"/>
+                                    <Input id="idFACadre2" width="100%" value="{DPLocalMDL>/Approver2Cadre}" editable="false"/>
+                                    <Label text="Forwarding Authority Position" wrapping="true"/>
+                                    <Input id="idFAPosition2" value="{DPLocalMDL>/Approver2Position}" width="100%" editable="false"/>
+                                    <Label text=" Employee's Date of Birth" wrapping="true"/>
+                                    <DatePicker id="idFAdob" width="100%" dateValue="{DPLocalMDL>/PensionerDateOfBirth}" editable="false" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Employee's Date of Joining" wrapping="true"/>
+                                    <DatePicker id="idFAdoj" width="100%" dateValue="{DPLocalMDL>/PensionerDateOfJoining}" editable="false" displayFormat="dd-MM-yyyy" />                                    <Label text="Date of Joining on 1/3 PTS" wrapping="true"/>
+                                    <DatePicker id="idPTS1" width="100%" dateValue="{DPLocalMDL>/PensionerDoj13Pts}" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Date of Joining 1/2 PTS" wrapping="true"/>
+                                    <DatePicker id="idPTS2" width="100%" dateValue="{DPLocalMDL>/PensionerDoj12Pts}" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Date of Joining 3/4 PTS" wrapping="true"/>
+                                    <DatePicker id="idPTS3" width="100%" dateValue="{DPLocalMDL>/PensionerDoj34Pts}" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Comments"/>
+                                    <TextArea id="idApr2Comments" placeholder="Enter Text" change="onChangeComments" growing="true" editable="{oGlobalModel>/Appr2Editable}" growingMaxLines="3" value="{DPLocalMDL>/Approver2Comments}" rows="3" maxLength="100" />
+                                </f:content>
+                            </f:SimpleForm>
+
+                            <Text text="Total period of leave without pay availed by him/her during entire service due to which increment was postponed :" class="bold" />
+                            <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{LOPModel>/}">
+                                <headerToolbar>
+                                    <OverflowToolbar>
+                                        <content>
+                                            <ToolbarSpacer />
+                                            <Button id="idAddLOP" visible="{oGlobalModel>/Appr2Visible}" enabled="{oGlobalModel>/Appr2Editable}" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddLOPItem"></Button>
+                                            <Button id="idDeleteLOP" visible="{oGlobalModel>/Appr2Visible}" enabled="{oGlobalModel>/Appr2Editable}" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteLOPItem"></Button>
+                                        </content>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="Serial No" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="From Date" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="To Date" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="No.of Days" wrapping="true" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Input value="{LOPModel>Srno}"  width="8rem" editable="{oGlobalModel>/Appr2Editable}"/>
+                                            <DatePicker change="onChangedate" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{LOPModel>FromDate}" />
+                                            <DatePicker change="onChangedate" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{LOPModel>ToDate}" />
+                                            <Input value="{LOPModel>TotalDays}" editable="false"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+
+                            <Text text="Total period of Suspension during entire service due to which increment was postponed" class="bold sapUiMediumMarginTop"/>
+                            <!-- <DateRangeSelection change="onChangedate" dateValue="{PensionLocalMDL>/SuspensionFrom}" secondDateValue="{PensionLocalMDL>/SuspensionTo}" width="50%"/> -->
+                            <Table id="idSuspTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{SuspModel>/}">
+                                <headerToolbar>
+                                    <OverflowToolbar>
+                                        <content>
+                                            <ToolbarSpacer />
+                                            <Button id="idAddSusp" visible="{oGlobalModel>/Appr2Visible}" enabled="{oGlobalModel>/Appr2Editable}" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddSuspItem"></Button>
+                                            <Button id="idDeleteSusp" visible="{oGlobalModel>/Appr2Visible}" enabled="{oGlobalModel>/Appr2Editable}" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteSuspItem"></Button>
+                                        </content>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="Serial No" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="From Date" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="To Date" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="No.of Days" wrapping="true" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Input value="{SuspModel>SrNo}"  width="8rem" editable="{oGlobalModel>/Appr2Editable}"/>
+                                            <DatePicker change="onChangedateSuspension" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{SuspModel>FromDate}" />
+                                            <DatePicker change="onChangedateSuspension" editable="{oGlobalModel>/Appr2Editable}" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{SuspModel>ToDate}" />
+                                            <Input value="{SuspModel>TotalDays}" editable="false" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                            <VBox>
+                                <CheckBox text="I hereby declare that the details mentioned above have been verified and are found to be correct" editable="{oGlobalModel>/Appr2Editable}" id="idCheck2" select= "onChangeBox" valueState="Information" visible="{VisibleModel>/visible}"/>
+                            </VBox>
+
+                            <UploadCollection id="Appr2UploadCollection" maximumFilenameLength="55" items="{Appr2AttachModel>/}" maximumFileSize="10" multiple="true" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" 
+                            change="onChangeFile" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="{oGlobalModel>/Appr2Editable}">
+                                <UploadCollectionItem documentId="" url="{Appr2AttachModel>URI}" mimeType="{Appr2AttachModel>MimeType}" fileName="{Appr2AttachModel>FileName}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="false"/>
+                            </UploadCollection>
+
+                        </IconTabFilter>
+                        <IconTabFilter text=" Processing Officer" key="3" visible="{oGlobalModel>/Appr3Visible}">
+                            <VBox alignItems="Center">
+                                <Text text="PROCESSING OFFICER DETAILS" textAlign="Center" class="bold" wrapping="true"/>
+                            </VBox >
+                            <f:SimpleForm editable="true" id="OwnHRAForm4" layout="ColumnLayout" labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                <f:content>
+                                    <Label text="Process Officer PF No." wrapping="true"/>
+                                    <Input id="idPOPF" value="{DPLocalMDL>/ApproverNo3}" width="100%" editable="false"/>
+                                    <Label text="Process Officer Name" wrapping="true"/>
+                                    <Input id="idPFname" value="{DPLocalMDL>/Approver3Name}" width="100%" editable="false"/>
+                                    <Label text="Process Officer Cadre" wrapping="true"/>
+                                    <Input id="idPFcadre" width="100%" value="{DPLocalMDL>/Approver3Cadre}" editable="false"/>
+                                    <Label text="Process Officer Position" wrapping="true"/>
+                                    <Input id="idPFposition" value="{DPLocalMDL>/Approver3Position}" width="100%" editable="false"/>
+                                    <Label text="7 years from Date of death (A)"/>
+                                    <DatePicker id="idPFdob" width="100%" dateValue="{DPLocalMDL>/Dod7years}" editable="false" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Date of attaining 65 years of age by Employee (B)"/>
+                                    <DatePicker id="idPFdoa" width="100%" dateValue="{DPLocalMDL>/Attaining65YrsDate}" editable="false" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Lower of (A) and (B) ----- ( C )"/>
+                                    <DatePicker id="idPFlower" width="100%" dateValue="{DPLocalMDL>/EnhancedPensionDate}" editable="false" displayFormat="dd-MM-yyyy" />
+                                </f:content>
+                            </f:SimpleForm>
+                            <VBox alignItems="Center">
+                                <Text text="Last paid salary details of the deceased employee" textAlign="Center" class="bold" wrapping="true"/>
+                            </VBox >
+                            <f:SimpleForm editable="true" id="OwnHRAForm5" layout="ColumnLayout" labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                <f:content>
+                                    <Label text="Month" wrapping="true"/>
+                                    <DatePicker id="idmonth" valueFormat="MM" displayFormat="MM" value="{DPLocalMDL>/LastSalaryPaidMonth}" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="Year" wrapping="true"/>
+                                    <DatePicker id="idyear" valueFormat="yyyy" displayFormat="yyyy" value="{DPLocalMDL>/LastSalaryPaidYear}" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="LWP/SUSPENSION DAYS" wrapping="true"/>
+                                    <Input id="idlwp" width="100%" editable="{oGlobalModel>/Appr3Editable}" value="{DPLocalMDL>/LwpSuspensionDays}"/>
+                                    <Label text="Basic" wrapping="true"/>
+                                    <Input id="idbasic" value="{DPLocalMDL>/Basic}" change="onchangeamount" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="FPP" wrapping="true"/>
+                                    <Input id="idFPP" value="{DPLocalMDL>/Fpp}" change="onchangeamount" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="PQP" wrapping="true"/>
+                                    <Input id="idPQP" value="{DPLocalMDL>/Pqp}" change="onchangeamount" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="SPL.ALL" wrapping="true"/>
+                                    <Input id="idall" value="{DPLocalMDL>/SplAllowance}" change="onchangeamount" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="OTHER ALL" wrapping="true"/>
+                                    <Input id="idother" value="{DPLocalMDL>/OtherAllowance}" change="onchangeamount" editable="{oGlobalModel>/Appr3Editable}" width="100%" />
+                                    <Label text="Total" wrapping="true"/>
+                                    <Input id="idtotal" value="{DPLocalMDL>/Total}" change="onchangeamount" width="100%" editable="false"/>
+                                    <Label text="Total Eligible Salary of Fixing Pensions" wrapping="true"/>
+                                    <Input id="idtotalpension" value="{DPLocalMDL>/TotalEliFixingPen}" change="onchangeamount" width="100%" editable="false"/>
+                                    <Label text="Last Basic Pension" wrapping="true"/>
+                                    <Input id="idbasicpension" change="onChangeBasicPension" value="{DPLocalMDL>/LastBasicPension}" width="100%" editable="{oGlobalModel>/Appr3Editable}"/>
+                                    <Label text="50% of Pay" wrapping="true"/>
+                                    <Input id="idhalfpay" value="{DPLocalMDL>/Pay50Per}" liveChange="onchangepayrate" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Applicable % of pay rate" wrapping="true"/>
+                                    <Input required="{oGlobalModel>/Appr3Editable}" id="idpayrate" value="{DPLocalMDL>/ApplicablePercentage}" change="onchangemax" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Applicable Pay" wrapping="true"/>
+                                    <Input id="idapppay" value="{DPLocalMDL>/ApplicablePay}" change="onchangemax" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Minimum admissible Family Pension" wrapping="true"/>
+                                    <Input id="idminpen" value="{DPLocalMDL>/MinAdmissibleFp}" change="onchangemax" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Maximum admissible Family Pension" wrapping="true"/>
+                                    <Input id="idmaxpen" value="{DPLocalMDL>/MaxAdmissibleFp}" change="onchangemax1" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Normal Pension" wrapping="true"/>
+                                    <Input id="idnormalpen" value="{DPLocalMDL>/NormalPension}" change="onchangemax" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="% of Normal Pension payable" wrapping="true"/>
+                                    <Input id="idnormalpenpayper" value="{DPLocalMDL>/NormalPensionPercentage}" change="onchangemax" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Net Normal Pension Payable" wrapping="true"/>
+                                    <Input id="idnormalpenpay" value="{DPLocalMDL>/NetNormalPension}" width="100%" editable="false" />
+                                    <Label text="Normal Pension Start Date" wrapping="true"/>
+                                    <DatePicker id="idNPdate" width="100%" dateValue="{DPLocalMDL>/NormalPensionBegda}" change="onChangePensionDate" editable="{oGlobalModel>/Appr3Editable}" displayFormat="dd-MM-yyyy" />
+                                    <Label text="Twice of Normal Pension" wrapping="true"/>
+                                    <Input id="idnormalpentwice" value="{DPLocalMDL>/DoubleNormalPension}" change="onchangemax" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Enhanced Pension Payable" wrapping="true"/>
+                                    <Input id="idenhancedpen" value="{DPLocalMDL>/EnhancedPension}" editable="{oGlobalModel>/Appr3Editable}" width="100%"/>
+                                    <Label text="Enhanced Pension End Date" wrapping="true"/>
+                                    <DatePicker id="idenhancedenddate" dateValue="{DPLocalMDL>/EnhancedPensionEndda}" displayFormat="dd-MM-yyyy" editable="false" width="100%"/>
+                                    <Label text="% of Enhanced Pension Payable" wrapping="true"/>
+                                    <Input id="idenhpenper" value="{DPLocalMDL>/EnhancedPensionPercentage}" editable="{oGlobalModel>/Appr3Editable}" width="100%" change="onChangeEnhancedPer"/>
+                                    <Label text="Net Enhanced Pension Payable" wrapping="true"/>
+                                    <Input id="idenhnet" value="{DPLocalMDL>/NetEnhancedPension}" width="100%" editable="false"/>
+                                    <Label text="Comments"/>
+                                    <TextArea id="idApr3Comments" placeholder="Enter Text" growing="true" growingMaxLines="3" editable="{oGlobalModel>/Appr3Editable}" value="{DPLocalMDL>/Approver3Comments}" rows="3" maxLength="100" />
+                                </f:content>
+                            </f:SimpleForm>
+
+                            <UploadCollection id="Appr3UploadCollection" maximumFilenameLength="55" items="{Appr3AttachModel>/}" maximumFileSize="10" multiple="true" 
+                            sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" 
+                            change="onChangeFile" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" 
+                            uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="{oGlobalModel>/Appr3Editable}">
+                                <UploadCollectionItem documentId="" url="{Appr3AttachModel>URI}" mimeType="{Appr3AttachModel>MimeType}" fileName="{Appr3AttachModel>FileName}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="false"/>
+                            </UploadCollection>
+
+                        </IconTabFilter>
+
+                        <IconTabFilter text="Approving Authority" key="4" visible="{oGlobalModel>/Appr4Visible}">
+
+                            <VBox alignItems="Center">
+                                <Text text="APPROVING AUTHORITY" textAlign="Center" class="bold" wrapping="true"/>
+                            </VBox >
+
+
+                            <f:SimpleForm editable="true" id="OwnHRAForm6" layout="ColumnLayout" labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                <f:content>
+                                    <Label text="PF No." wrapping="true"/>
+                                    <Input id="idAAPFNO" value="{DPLocalMDL>/ApproverNo4}" width="100%" editable="false"/>
+                                    <Label text="Name" wrapping="true"/>
+                                    <Input id="idAAName" value="{DPLocalMDL>/Approver4Name}" width="100%" editable="false"/>
+                                    <Label text="Cadre" wrapping="true"/>
+                                    <Input id="idAACadre" width="100%" value="{DPLocalMDL>/Approver4Cadre}" editable="false"/>
+                                    <Label text="Position" wrapping="true"/>
+                                    <Input id="idAAPosition" value="{DPLocalMDL>/Approver4Position}" width="100%" editable="false"/>
+                                    <Label text="Net Normal Pension Payable" wrapping="true"/>
+                                    <Input id="idAnormalpenpay" value="{DPLocalMDL>/NetNormalPension}" width="100%" editable="{oGlobalModel>/Appr4Editable}" />
+                                    <Label text="Normal Pension Start Date" wrapping="true"/>
+                                    <DatePicker id="idANPdate" width="100%" dateValue="{DPLocalMDL>/NormalPensionBegda}" change="onChangePensionDate" displayFormat="dd-MM-yyyy" editable="{oGlobalModel>/Appr4Editable}" />
+                                    <Label text="Net Enhanced Pension Payable" wrapping="true"/>
+                                    <Input id="idAenhnet" value="{DPLocalMDL>/NetEnhancedPension}" width="100%" editable="{oGlobalModel>/Appr4Editable}" />
+                                    <Label text="Enhanced Pension End Date" wrapping="true"/>
+                                    <DatePicker id="idAenhancedenddate" dateValue="{DPLocalMDL>/EnhancedPensionEndda}" displayFormat="dd-MM-yyyy" editable="false" width="100%"/>
+                                    <Label text="Approving Authorities Comments"/>
+                                    <TextArea id="idApr4Comments" placeholder="Enter Text" growing="true" growingMaxLines="3" editable="{oGlobalModel>/Appr4Editable}" value="{DPLocalMDL>/Approver4Comments}" rows="3" maxLength="100" />
+                                </f:content>
+                            </f:SimpleForm>
+
+                        </IconTabFilter>
+                    </items>
+
+
+                </IconTabBar>
+                <footer>
+                    <Bar design="Auto">
+                        <contentLeft>
+                            <Button text="Previous" id="idPrevious" type="Emphasized" press="onPressPrev" class="sapUiSizeCompact" icon="sap-icon://close-command-field"></Button>
+                        </contentLeft>
+                        <contentMiddle />
+                        <contentRight>
+                            <Button text="Approve" id="approve" type="Accept" press="onPressApprove"></Button>
+                            <Button text="Reject" id="reject" type="Reject" press="onPressReject"></Button>
+                            <Button text="Next" id="idNext" type="Emphasized" press="onPressNext" class="sapUiSizeCompact" icon="sap-icon://open-command-field"></Button>
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

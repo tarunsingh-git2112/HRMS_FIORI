@@ -1,0 +1,173 @@
+<mvc:View controllerName="zpensionapprover.controller.RetireeCom" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" navButtonPress="onPressBack" showNavButton="true" title="Retiree Commutation Requestor Application" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <!-- <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent> -->
+                <uxap:ObjectPageLayout navigate="onChangeSection" useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <!-- <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" /> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {oDataModel>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {oDataModel>/Name}" class="color" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {oDataModel>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {oDataModel>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    
+                                    <HBox>
+                                        <Text text="Date of Birth: {path:'oDataModel>/DateOfBirth', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="idRetireeComSection" title="Retiree Commutation" showTitle="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idSub" title="Retiree Commutation">
+                                    <VBox>
+                                        <f:SimpleForm
+                                            id="idRCDetailsform"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="3"
+                                            emptySpanM="3"
+                                            emptySpanS="3"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                        >
+                                            <f:content>
+                                                <Label/>
+                                                <Title textAlign="Center" text="Employee Details" class="sapUiTinyMarginBottom" />
+                                                <Label text="Employee Age" wrapping="true" />
+                                                <Input value="{oDataModel>/AgeNextBirth}" editable="false" />
+                                                <Label text="Fraction of Commutation" />
+                                                <Input value="{oDataModel>/CommuFranction}" editable="false" />
+                                                <Label text="Fraction of Pension Proposed to be Commuted" required="true" wrapping="true" />
+                                                <HBox>
+                                                    <Input id="idNumerator" width="20%" class="fraction" value="{oDataModel>/Fraction1}" editable="false" />
+                                                    <Text text="/" class="fraction1"/>
+                                                    <Input id="idDenominator" width="20%" value="{oDataModel>/Fraction2}" editable="false" />
+                                                </HBox>                                                                                                                        
+
+                                                <Label text="Approved Amount" wrapping="true" />
+                                                <Input value="{oDataModel>/ApprovedAmt}" />
+
+                                                <Label text="Age as per Medical Certificate" wrapping="true" />
+                                                <Input value="{oDataModel>/MedicalAge}" editable="false"/>
+
+                                                <Label text="Attachment"/>
+                                                <Link text="{oTabModel>/FileName}" press="onPressFileLink"/>
+
+                                                <Label text="Comments"/>
+                                                <TextArea value="{oDataModel>/RejComment}"/>
+                                            </f:content>
+                                        </f:SimpleForm>
+                                                <UploadCollection
+                                                    id="idUploadMedCer"
+                                                    maximumFilenameLength="55"
+                                                    maximumFileSize="10"
+                                                    multiple="false"
+                                                    sameFilenameAllowed="false"
+                                                    instantUpload="false"
+                                                    fileType="pdf,jpg"
+                                                    noDataDescription="Drop files or Use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                                    change="onAttachmentPress"
+                                                    uploadComplete="onUploadComplete"
+                                                    beforeUploadStarts="onBeforeUploadStarts"
+                                                    items="{ProjectData>/}"
+                                                    uploadUrl="{}"
+                                                    uploadEnabled="true"
+                                                    numberOfAttachmentsText="Attachment Need to Upload by the Approver"
+                                                >
+                                                    <items>
+                                                        <UploadCollectionItem  press="onAttachItemOpen" fileName="{AttachModel>FileName}" deletePress="onDeleteFileItem" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                                    </items>
+                                                </UploadCollection>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oHistoryModel>/}">
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>ReqID}" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>ClaimRaiseDate}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Status}" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{oHistoryModel>Reqid}" />
+                                                                <Text wrapping="true" text="{path:'oHistoryModel>ReqDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true} }" />
+                                                                <Text text="{path:'oHistoryModel>ReqStatus',formatter: '.formatter.fnClaimStatus'}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar design="Auto">
+                        <contentRight>
+                            <Button id="idApprove" type="Accept" text="Approve" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button id="idReject" type="Reject" text="Reject" press="onPressSubmit" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

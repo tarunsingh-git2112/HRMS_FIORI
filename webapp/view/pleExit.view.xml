@@ -1,0 +1,301 @@
+<mvc:View
+    controllerName="zpensionapprover.controller.pleExit"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table"
+>
+    <App id="app">
+        <pages>
+            <Page
+                id="page"
+                showHeader="true"
+                title="PL Encashment on Exit Approver Application"
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"
+                busy="{ViewModel>/busyPage}"
+                busyIndicatorDelay="0"
+            >
+                <uxap:ObjectPageLayout
+                    id="ObjectPageLayout"
+                    showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false"
+                    useIconTabBar="true"
+                    preserveHeaderStateOnScroll="false"
+                    headerContentPinnable="true"
+                    isChildPage="true"
+                    enableLazyLoading="false"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle
+                            id="ObjectPageDynamicHeaderTitle"
+                        >
+                            <!-- <uxap:actions>
+                                <Button id="idSwitchUserBtn" 
+                                    text="Switch User" 
+                                    type='Transparent' 
+                                    class="sapUiSizeCompact" 
+                                    press="onPressSwitchUser" 
+                                />
+                                <Button id="idSelfUserBtn" 
+                                    text="Self" 
+                                    type='Transparent' 
+                                    class="sapUiSizeCompact" 
+                                    press="onPressSelfUser" 
+                                />
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox
+                                    id="FlexBox1"
+                                    wrap="Wrap"
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <Title
+                                        id="TitleName1"
+                                        text="Name: {PLExitDetailsMDL>/Name}"
+                                    />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox
+                                    id="FlexBox2"
+                                    wrap="Wrap"
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <FlexBox
+                                        id="FlexBox3"
+                                        wrap="NoWrap"
+                                        fitContainer="true"
+                                        alignItems="Center"
+                                        class="sapUiTinyMarginEnd"
+                                    >
+                                        <Title
+                                            id="TitleName2"
+                                            text="Name: {PLExitDetailsMDL>/Name}"
+                                        />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title
+                                    id="TitlePF1"
+                                    text="PF Number: {PLExitDetailsMDL>/Pernr}"
+                                    wrapping="true"
+                                />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title
+                                    id="TitlePF2"
+                                    text="PF Number: {PLExitDetailsMDL>/Pernr}"
+                                    wrapping="true"
+                                />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox
+                            id="FlexBox4"
+                            justifyContent="SpaceBetween"
+                        >
+                            <ObjectStatus
+                                id="ObjectStatus1"
+                                text="Cadre: {PLExitDetailsMDL>/CadreText}"
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"
+                            />
+                            <ObjectStatus
+                                id="ObjectStatus2"
+                                text="Branch: {PLExitDetailsMDL>/ZbranchText}"
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"
+                            />
+                        </FlexBox>
+                        <FlexBox
+                            id="FlexBox5"
+                            justifyContent="SpaceBetween"
+                        >
+                            <ObjectStatus
+                                id="ObjectStatus4"
+                                text="Zone: {PLExitDetailsMDL>/ZzoneText}"
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"
+                            />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    id="ObjectPageSubSection"
+                                    title="PL Encashment Details"
+                                    titleUppercase="false"
+                                >
+                                    <VBox>
+                                            <!-- <f:SimpleForm
+                                                id="SimpleForm"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="3"
+                                                labelSpanM="3"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="4"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="true"
+                                                busy="{ViewModel>/busyPage}"
+                                                busyIndicatorDelay="0"
+                                            > -->
+                                            <f:SimpleForm id="SimpleForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false" busy="{ViewModel>/busyPage}" busyIndicatorDelay="0">
+                                                <f:content>
+                                                    <Label
+                                                        text="Mode of Exit"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/ModeOfExit}"
+                                                        editable="false"
+                                                    />
+
+                                                    <Label
+                                                        text="Date of Exit"
+                                                    />
+                                                    <Input
+                                                        value="{path: 'PLExitDetailsMDL>/DateOfExit', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        editable="false"
+                                                    />
+
+                                                    <!-- <Label
+                                                        text="Attendance till Date"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/AttendanceTill}"
+                                                        editable="false"
+                                                    /> -->
+
+                                                    <Label
+                                                        text="Available PL Balance"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/PlQuota}"
+                                                        editable="false"
+                                                    />
+
+                                                    <Label
+                                                        text="Eligible PL Balance for Encashment"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/EligiblePlQuota}"
+                                                        editable="false"
+                                                    />
+
+                                                    <Label
+                                                        text="Gross Salary of Exit Month"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/GrossAmt}"
+                                                        editable="false"
+                                                    />
+
+                                                    <Label
+                                                        text="Monthly Eligible Gross Salary for PL Encashment"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/GrossEligibleAmt}"
+                                                        editable="false"
+                                                    />
+                                                    <Label
+                                                        text="PL Encashment Amount"
+                                                    />
+                                                    <Input
+                                                        value="{PLExitDetailsMDL>/NetPlAmt}"
+                                                        editable="false"
+                                                    />
+
+                                                    <Label
+                                                        text="Attachment"
+                                                    />
+                                                    <Link text="{AttachModel>/FileName}" press="handleAttachPress"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                        <!-- <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title text="Attachment" level="H2"/>
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column demandPopin="true">
+                                                    <Text text="File Name" ></Text>
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem type="Inactive">
+                                                    <cells>
+                                                        <Link text="{AttachModel>FileName}" press="handleLinkPress"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table> -->
+
+                                        <!-- <Panel>
+                                            <Title text="Disclaimer" />
+                                            <Label />
+                                                <CheckBox id="idCheck" text="{i18n>DeclareExit}" />
+                                            <VBox />
+                                        </Panel> -->
+                                        <VBox visible="{= ${PLExitDetailsMDL>/CurrentApprovalLevel} === '1'}">
+                                            <Label text="Disclaimer:" />
+                                            <CheckBox id="idCBox" text="{i18n>DeclareExit}" selected="{PLExitDetailsMDL>/EmpDec1}" editable="false"/>
+                                            <CheckBox id="idCBox1" text="{i18n>DeclareAtt}" selected="{PLExitDetailsMDL>/EmpDec2}" editable="false"/>
+                                            <CheckBox id="idCBox2" text="{i18n>DeclareApp}" selected="{PLExitDetailsMDL>/Appr1Dec}" editable="true"/>
+                                        </VBox>
+
+                                        <VBox id="idNote" visible="false">
+                                            <MessageStrip text="{i18n>Note}" type="Information" showCloseButton="false"/>
+                                        </VBox>
+                                        
+                                    </VBox>
+
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+
+                <footer>
+                    <Bar design="Auto">
+                        <contentRight>
+                            <Button
+                                id="idBtnApprove"
+                                type="Accept"
+                                text="Approve"
+                                press="onPressApprove"
+                                visible="{ViewModel>/BtnVisible}"
+                                class="sapUiSizeCompact"
+                            />
+                            <Button 
+                                id="idBtnReject"
+                                type="Reject" 
+                                text="Reject" 
+                                press="onPressReject" 
+                                visible="{ViewModel>/BtnVisible}" 
+                                class="sapUiSizeCompact" 
+                            />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
