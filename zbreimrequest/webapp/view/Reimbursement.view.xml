@@ -1,0 +1,664 @@
+<mvc:View controllerName="zbreimrequest.controller.Reimbursement"
+    xmlns:core="sap.ui.core" 
+    xmlns:form="sap.ui.layout.form" 
+    xmlns:layout="sap.ui.layout" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:semantic="sap.m.semantic" 
+    displayBlock="true"
+    xmlns="sap.m">
+   <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" showHeader="false" class="sapUiSizeCompact" enableScrolling="true">
+                <content>
+                    <SplitContainer id="idSplitApp" initialDetail="detail" initialMaster="master">
+                        <masterPages>
+                            <semantic:MasterPage id="master" showSubHeader="false" showFooter="false" title="{i18n>ReimbType}" class="sapUiNoContentPadding">
+                                <Button type="{ViewModel>/FuelReimButnType}" width="100%" press="_onPetrolReimPress" text="{i18n>PetrolReimb}" />
+                                <Button type="{ViewModel>/NewsPaperReimButnType}" width="100%" press="_onNewsPaperReimPress" text="{i18n>NewspaperReimb}" />
+                                <Button type="{ViewModel>/MobileReimButnType}" width="100%" press="_onMobileBillReimPress" text="{i18n>MobileReimb}" />
+                                <Button type="{ViewModel>/InternetReimButnType}" width="100%" press="_onInternetBillReimPress" text="{i18n>InternetReimb}" />
+                                <Button type="{ViewModel>/HMEButnType}" width="100%" press="_onHMEPress" text="{i18n>HME}" />
+                                <Button type="{ViewModel>/EVehButnType}" width="100%" press="_onEVReimPress" text="{i18n>EV}" />
+                                <Button type="{ViewModel>/ERefButnType}" width="100%" press="_onRefPress" text="{i18n>Ref}" />
+                                <Button type="{ViewModel>/DisButnType}" width="100%" press="_onDisPress" text="{i18n>Dis}" />
+                                
+                                <!-- <Button type="{ViewModel>/FuelReimButnType}" width="100%" press="_onMobileBillReimPress1" text="{i18n>PetrolReimb}"></Button> -->
+                                <!-- <Button type="{ViewModel>/NewsPaperReimButnType}" width="100%" press="_onMobileBillReimPress1" text="{i18n>NewspaperReimb}"></Button> -->
+                                <!-- <Button type="{ViewModel>/MobileReimButnType}" width="100%" press="_onMobileBillReimPress1" text="{i18n>MobileReimb}"></Button> -->
+                            </semantic:MasterPage>
+                        </masterPages>
+                        <detailPages>
+                            <semantic:DetailPage id="detail" showFooter="false" title="Details" class="sapUiNoContentPadding" showNavButton="{= ${device>/system/phone} ? true : false }" navButtonPress="onPressDetailBack">
+                                <layout:VerticalLayout visible="{ViewModel>/ClaimforPerson}">
+                                    <layout:HorizontalLayout>
+                                        <SegmentedButton id="bomClaimforPerson" selectedKey="{ViewModel>/ClaimforPersonSlectedKey}" selectionChange="_onRaiseClaimForPress" class="sapUiSmallMarginBegin sapUiSmallMarginBottom">
+                                            <items>
+                                                <SegmentedButtonItem text="Self" width="161px" key="Self" />
+                                                <SegmentedButtonItem text="Others" enabled="{ViewModel>/OthersSegButn}" width="161px" key="Others" />
+                                            </items>
+                                        </SegmentedButton>
+                                        <!-- <Label design="Bold" text="( OR )" visible="{ViewModel>/ReqIdVisible}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiLargeMarginBegin"></Label> -->
+                                        <!-- <Label text="Request ID" visible="{ViewModel>/ReqIdVisible}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiLargeMarginBegin"></Label> -->
+                                        <!-- <Input value="{ViewModel>/ReqIdValue}" visible="{ViewModel>/ReqIdVisible}"></Input> -->
+                                        <!-- <Button text="Submit" press="_onReqIdSubmit" class="sapUiTinyMarginBegin" visible="{ViewModel>/ReqIdVisible}"></Button> -->
+                                    </layout:HorizontalLayout>
+
+                                    <SegmentedButton id="bomClaimType" selectedKey="{ViewModel>/ClaimTypeSelected}" selectionChange="_onCreateNewClaimORrefPres" class="sapUiSmallMarginBegin sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                                        <items>
+                                            <SegmentedButtonItem text="Create Request" width="161px" key="CreateNew" />
+                                            <SegmentedButtonItem text="Claim History" width="161px" key="History" />
+                                        </items>
+                                    </SegmentedButton>
+
+                                    <!-- <FlexBox height="30px" alignItems="Start" justifyContent="Start">
+                                        <items>
+                                            <Label text="Employee ID" visible="{ViewModel>/RefNo}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin"></Label>
+                                            <Input value="{ViewModel>/RefNoValue}" visible="{ViewModel>/RefNo}" change="onActionEmpID"></Input>
+                                            <Button text="Submit" press="_onHistorySumbit" class="sapUiTinyMarginBegin" visible="{ViewModel>/RefNoothersHistorySelected}"></Button>
+                                            <Label text="Select Month-Year" visible="{ViewModel>/MonthYearVisible}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin"></Label>
+                                            <DatePicker id="bomMonthYear" minDate="{ViewModel>/minDateMonthYr}" maxDate="{ViewModel>/maxDateMonthYr}" 
+                                            visible="{ViewModel>/MonthYearVisible}" valueFormat="MM-yyyy" value="{ViewModel>/MonthYearVal}" displayFormat="MM-y" change="_onMonthYearSelect"/>
+                                            <Label text="Type of Claim" visible="{ViewModel>/TypeOfClaim}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin"></Label>
+                                            <ComboBox id="bomClaimTypeId" selectedKey="{ViewModel>/SelectedReimType}" visible="{ViewModel>/TypeOfClaim}" selectionChange="_onCliamTypeSelect" class="disabledInput">
+                                                <items>
+                                                    <core:Item key="bomReimb" text="{i18n>Reimbursement}"></core:Item>
+                                                    <core:Item key="bomDeclare" text="{i18n>Declaration}"></core:Item>
+                                                </items>
+                                            </ComboBox>
+
+                                            <Label text="Type of Claim" visible="{ViewModel>/TypeOfClaim_FuelLevel0to4}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin"></Label>
+                                            <ComboBox id="bomClaimTypeId1" selectedKey="{ViewModel>/SelectedReimType}" visible="{ViewModel>/TypeOfClaim_FuelLevel0to4}" selectionChange="_onCliamTypeSelect" class="disabledInput">
+                                                <items>
+                                                    <core:Item key="bomReimb" text="{i18n>Reimbursement1}"></core:Item>
+                                                    <core:Item key="bomDeclare" text="{i18n>Declaration1}"></core:Item>
+                                                </items>
+                                            </ComboBox>
+                                        </items>
+                                    </FlexBox> -->
+                                </layout:VerticalLayout>
+
+                                <FlexBox>
+                                    <Label text="Employee ID" visible="{ViewModel>/RefNo}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                    <Input value="{ViewModel>/RefNoValue}" visible="{ViewModel>/RefNo}" change="onActionEmpID" showSuggestion="false" valueHelpRequest="onValueHelpWithSuggestionsRequested" showValueHelp="false" valueHelpOnly="false" />
+                                    <Button text="Submit" press="_onHistorySumbit" class="sapUiTinyMarginBegin" visible="{ViewModel>/RefNoothersHistorySelected}" />
+                                </FlexBox>
+
+                                <VBox visible="{ViewModel>/ClaimforPerson}">
+                                    <form:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="1">
+                                        <form:content>
+                                            <FlexBox>
+                                                <Label text="Select Month-Year" visible="{ViewModel>/MonthYearVisible}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                                <DatePicker
+                                                    id="bomMonthYear"
+                                                    minDate="{ViewModel>/minDateMonthYr}"
+                                                    maxDate="{ViewModel>/maxDateMonthYr}"
+                                                    visible="{ViewModel>/MonthYearVisible}"
+                                                    valueFormat="MM-yyyy"
+                                                    value="{ViewModel>/MonthYearVal}"
+                                                    displayFormat="MM-y"
+                                                    change="_onMonthYearSelect"
+                                                />
+                                            </FlexBox>
+
+                                            <FlexBox justifyContent="Start">
+                                                <Label text="Type of Claim" visible="{ViewModel>/TypeOfClaim}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                                <ComboBox id="bomClaimTypeId" selectedKey="{ViewModel>/SelectedReimType}" visible="{ViewModel>/TypeOfClaim}" selectionChange="_onCliamTypeSelect" class="disabledInput">
+                                                    <items>
+                                                        <core:Item key="bomReimb" text="{i18n>Reimbursement}" />
+                                                        <core:Item key="bomDeclare" text="{i18n>Declaration}" />
+                                                    </items>
+                                                </ComboBox>
+
+                                                <Label text="Type of Claim" visible="{ViewModel>/TypeOfClaim_FuelLevel0to4}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                                <ComboBox id="bomClaimTypeId1" selectedKey="{ViewModel>/SelectedReimType}" visible="{ViewModel>/TypeOfClaim_FuelLevel0to4}" selectionChange="_onCliamTypeSelect" class="disabledInput">
+                                                    <items>
+                                                        <core:Item key="bomReimb" text="{i18n>Reimbursement1}" />
+                                                        <core:Item key="bomDeclare" text="{i18n>Declaration1}" />
+                                                    </items>
+                                                </ComboBox>
+
+                                                <Label text="Type of Claim" visible="{ViewModel>/EVTypeOfClaim_FuelLevel0to4}" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                                <ComboBox id="bomClaimTypeId2" selectedKey="{ViewModel>/SelectedReimType}" visible="{ViewModel>/EVTypeOfClaim_FuelLevel0to4}" selectionChange="_onCliamTypeSelect" class="disabledInput">
+                                                    <items>
+                                                        <core:Item key="bomReimb" text="{i18n>Reimbursement2}" />
+                                                    </items>
+                                                </ComboBox>
+                                            </FlexBox>
+                                        </form:content>
+                                    </form:SimpleForm>
+                                </VBox>
+
+                                <form:SimpleForm
+                                    editable="true"
+                                    id="bomClaimHeader"
+                                    layout="ColumnLayout"
+                                    labelSpanXL="5"
+                                    labelSpanL="5"
+                                    labelSpanM="5"
+                                    labelSpanS="10"
+                                    adjustLabelSpan="true"
+                                    emptySpanXL="0"
+                                    emptySpanL="0"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    columnsXL="2"
+                                    columnsL="2"
+                                    columnsM="2"
+                                    singleContainerFullSize="false"
+                                    class="sapUiSizeCompact"
+                                    visible="{ViewModel>/bomClaimHeader}"
+                                >
+                                    <form:content>
+                                        <core:Title text="Cadre Details" />
+                                        <Label text="{i18n>PFNo}" />
+                                        <Text text="{ViewModel>/Pfno}" />
+                                        <Label text="{i18n>Name}" />
+                                        <Text text="{ViewModel>/Name}" />
+                                        <Label text="{i18n>Cadre}" />
+                                        <Text text="{ViewModel>/Cadre}" />
+                                        <!-- <core:Title></core:Title> -->
+                                        <Label text="{i18n>Branch}" />
+                                        <Text text="{ViewModel>/Branch}" />
+                                        <Label text="{i18n>Zone}" />
+                                        <Text text="{ViewModel>/Zone}" />
+                                        <Label text="{i18n>Amount}" visible="{ViewModel>/Amount}" />
+                                        <Text text="{ViewModel>/Amount}" visible="{ViewModel>/Amount}" />
+                                        <Label text="{i18n>DateOfRemit}" visible="{ViewModel>/DateOfRemit}" />
+                                        <Text text="{ViewModel>/DateOfRemit}" visible="{ViewModel>/DateOfRemit}" />
+                                    </form:content>
+                                </form:SimpleForm>
+                                <form:SimpleForm
+                                    editable="true"
+                                    id="bomClaimItem"
+                                    layout="ColumnLayout"
+                                    labelSpanXL="5"
+                                    labelSpanL="5"
+                                    labelSpanM="5"
+                                    labelSpanS="10"
+                                    adjustLabelSpan="true"
+                                    emptySpanXL="0"
+                                    emptySpanL="0"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    columnsXL="3"
+                                    columnsL="2"
+                                    columnsM="2"
+                                    singleContainerFullSize="false"
+                                    class="sapUiSizeCompact"
+                                    visible="{ViewModel>/bomClaimItem}"
+                                >
+                                    <form:content>
+                                        <core:Title text="Enter below Details" />
+                                        <Label text="{i18n>VehicleType}" visible="{ViewModel>/VehicleType}" />
+                                        <ComboBox visible="{ViewModel>/VehicleType}" selectedKey="{ViewModel>/SelecetedVehTyp}" selectionChange="_onVechicalTypeSelect">
+                                            <items>
+                                                <core:Item key="bom2Wheeler" text="{i18n>bom2Wheeler}" />
+                                                <core:Item key="bom4Wheeler" enabled="{ViewModel>/bomDeclar}" text="{i18n>bom4Wheeler}" />
+                                            </items>
+                                        </ComboBox>
+                                        <Label text="{i18n>Scale}" visible="{ViewModel>/Scale}" />
+                                        <Input visible="{ViewModel>/Scale}" value="{ViewModel>/ScaleValue}" editable="{ViewModel>/ScaleEnable}" />
+
+                                        <Label text="{i18n>TyDisable}" visible="{ViewModel>/TyDisable}" />
+                                        <Input visible="{ViewModel>/TyDisable}" value="{ViewModel>/DisabType}" editable="false" />
+
+                                        <Label text="{i18n>DaysCalculation}" visible="{ViewModel>/DaysCalculation}" />
+                                        <Input visible="{ViewModel>/DaysCalculation}" change="_onDaysCalcChange" editable="false" value="{ViewModel>/DaysCalcVal}" />
+                                        <Label text="{i18n>DaysVehNotUsed}" visible="{ViewModel>/DaysVehNotUsed}" />
+                                        <Input visible="{ViewModel>/DaysVehNotUsed}" change="_onVechicalNotUsedEnter" value="{ViewModel>/DaysVehNotUsedVal}" />
+                                        <Label text="{i18n>LeavesAvailed}" visible="{ViewModel>/LeavesAvailed}" />
+                                        <Input visible="{ViewModel>/LeavesAvailed}" change="_onLeavesAvailChange" value="{ViewModel>/LeavesAvailVal}" editable="false"/>
+
+                                        <Label text="{i18n>MobileEligibilityAmt}" visible="{ViewModel>/EligibilityVisible}" />
+                                        <Input visible="{ViewModel>/EligibilityVisible}" value="{ViewModel>/MobileEligibilityAmt}" editable="{ViewModel>/MobileNoEnable}" />
+                                        
+                                        <!-- <Label text="{i18n>LDMRole}" visible="{ViewModel>/LDMRole}"></Label>
+                                        <Input visible="{ViewModel>/LDMRole}" editable="false" value="{ViewModel>/LDMRoleval}"></Input> -->
+
+                                        <Label text="Bill No" visible="{ViewModel>/FuelLevel1JultoOctVisible}" />
+                                        <Input visible="{ViewModel>/FuelLevel1JultoOctVisible}" placeholder="{i18n>BillNoSuggestion}" tooltip="{i18n>BillNoSuggestion}" value="{ViewModel>/BillNo_FuelLevel1JultoOct}" />
+                                        <Label text="Bill Date" visible="{ViewModel>/FuelLevel1JultoOctVisible}" />
+                                        <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onFuelDateValidate_FuelLevel1JultoOct" value="{ViewModel>/Billdate_FuelLevel1JultoOct}" visible="{ViewModel>/FuelLevel1JultoOctVisible}" />
+                                        <Button text="Add Date" type="Transparent" icon="sap-icon://add" visible="{ViewModel>/FuelLevel1JultoOctVisible}" press="_onPressAdd_FuelLevel1JultoOct" />
+
+                                        <Label text="Litres" visible="{ViewModel>/FuelLevel0to4Visible}" />
+                                        <Input visible="{ViewModel>/FuelLevel0to4Visible}" change="_onLitresChange_FuelLevel0to4" value="{ViewModel>/Litres_FuelLevel0to4}" />
+
+                                        <Label text="Rupees" visible="{ViewModel>/RupeesFuelLevel0to4Visible}" />
+                                        <Input visible="{ViewModel>/RupeesFuelLevel0to4Visible}" change="_onRupeesChange_FuelLevel0to4" value="{ViewModel>/Rupees_FuelLevel0to4}" />
+
+                                        <Label text="Rate" visible="{ViewModel>/Rate_FuelLevel0to4Visible}" />
+                                        <Input visible="{ViewModel>/Rate_FuelLevel0to4Visible}" change="_onRateChange_FuelLevel0to4" value="{ViewModel>/Rate_FuelLevel0to4}" />
+
+                                        <Label text="Average Rate" visible="{ViewModel>/AvgRate_FuelLevel0to4Visible}" />
+                                        <Input visible="{ViewModel>/AvgRate_FuelLevel0to4Visible}" change="_onRateChange_FuelLevel0to4" value="{ViewModel>/Rate_FuelLevel0to4}" />
+
+                                        <Label text="{i18n>DriverName}" visible="{ViewModel>/DriverName}" />
+                                        <Input visible="{ViewModel>/DriverName}" editable="false" value="{ViewModel>/DriverNameval}" />
+                                        <Label text="{i18n>DriverStrtDate}" visible="{ViewModel>/DriverStrtDate}" />
+                                        <Input visible="{ViewModel>/DriverStrtDate}" editable="false" value="{ViewModel>/DriverStrtDateval}" />
+                                        <!-- <core:Title></core:Title> -->
+                                        <Label text="{i18n>RegNo}" visible="{ViewModel>/RegNo}" />
+                                        <!-- <Input visible="{ViewModel>/RegNo}" value="{ViewModel>/RegNoVal}" editable="false" /> -->
+
+                                        <Select id="idCombReg" visible="{ViewModel>/RegNo}" selectedKey="{ViewModel>/RegNoVal}" forceSelection="false" change="_onRegNoSelect" items="{sRegNoDetails>/}">
+                                            <items>
+                                                <core:Item key="{sRegNoDetails>VEHICLENO}" text="{sRegNoDetails>VEHICLENO}" />
+                                            </items>
+                                        </Select>
+
+                                        <Label text="{i18n>TotalNoDaysConsidered}" visible="{ViewModel>/TotalNoDaysConsidered}" />
+                                        <Input visible="{ViewModel>/TotalNoDaysConsidered}" editable="false" value="{ViewModel>/TotalNoDaysConsideredVal}" />
+                                        <Label text="{i18n>ExpensedperDay}" visible="{ViewModel>/ExpensedperDay}" />
+                                        <Input visible="{ViewModel>/ExpensedperDay}" value="{ViewModel>/ExpensedperDayVal}" />
+
+                                        <Label text="{i18n>DriverCategory}" visible="{ViewModel>/DriverCategory}" />
+                                        <Input visible="{ViewModel>/DriverCategory}" editable="false" value="{ViewModel>/DriverCategoryval}" />
+                                        <Label text="{i18n>FuelType}" visible="{ViewModel>/FuelType}" />
+                                        <Input visible="{ViewModel>/FuelType}" value="{ViewModel>/FuelTypeVal}" editable="false" />
+                                        <Label text="{i18n>ElgbleLitresperCadre}" visible="{ViewModel>/ElgbleLitresperCadre}" />
+                                        <Input visible="{ViewModel>/ElgbleLitresperCadre}" value="{ViewModel>/ElgbleLitreVal}" editable="false" />
+                                        <Label text="{i18n>ElgbleLitrestakeLeave}" visible="{ViewModel>/ElgbleLitrestakeLeave}" />
+                                        <Input visible="{ViewModel>/ElgbleLitrestakeLeave}" value="{ViewModel>/FinalEligbly}" editable="false" />
+                                        <Label text="{i18n>vehpurscme}" visible="{ViewModel>/vehpurscme}" />
+                                        <Input visible="{ViewModel>/vehpurscme}" editable="false" value="{ViewModel>/vehpurscmeval}" />
+                                        <Label text="{i18n>FuleExpenseIncured}" visible="{ViewModel>/FuleExpenseIncured}" />
+                                        <Input visible="{ViewModel>/FuleExpenseIncured}" change="_onFuelExpenseIncured" value="{ViewModel>/FuleExpenseIncuredval}" />
+                                        <Label text="{i18n>MobileNo}" visible="{ViewModel>/MobileNoVisible}" />
+                                        <Input visible="{ViewModel>/MobileNoVisible}" value="{ViewModel>/MobileNo}" editable="{ViewModel>/MobileNoEnable}" />
+                                        
+                                        <Label text="Sanctioned Amount"  visible="{ViewModel>/SanctionedAmt}"/>
+                                        <Input id="idSancAmt" visible="{ViewModel>/SanctionedAmt}" value="{ViewModel>/Appamt}" editable="false" />
+
+                                        <Label text="{i18n>MobilePorted}" visible="{ViewModel>/MobilePortedVisible}" />
+                                        <Input visible="{ViewModel>/MobilePortedVisible}" value="{ViewModel>/MobilePorted}" editable="{ViewModel>/MobilePortEnable}" />
+
+                                        <Label text="{i18n>PerMobileNo}" visible="{ViewModel>/PMerobileNoVisible}" />
+                                        <Input visible="{ViewModel>/PMerobileNoVisible}" value="{ViewModel>/PerMobileNo}" editable="{ViewModel>/MobileNoEnable}" />
+
+                                        <Label text="Clubbed Bill Date" visible="{ViewModel>/FuelLevel1JultoOctVisible}" />
+                                        <TextArea visible="{ViewModel>/FuelLevel1JultoOctVisible}" editable="false" growing="true" growingMaxLines="7" value="{ViewModel>/ClubbedBillDate_FuelLevel1JultoOct}" width="100%" rows="3" />
+
+                                        <Label text="{i18n>ClaimAmount}" visible="{ViewModel>/ClaimAmount}" />
+                                        <Input visible="{ViewModel>/ClaimAmount}" change="_onChangeClaimAmount" value="{ViewModel>/FuelBillTotalAmt}" type="Number"/>
+
+                                        <Label text="Claim Amount" visible="{ViewModel>/AmountFuelLevel0to4Visible}" />
+                                        <Input visible="{ViewModel>/AmountFuelLevel0to4Visible}" change="_onAmountChange_FuelLevel0to4" value="{ViewModel>/Amount_FuelLevel0to4}" editable="false" type="Number"/>
+
+                                        <Label text="Claim Amount" visible="{ViewModel>/FuelLevel0to4Visible}" />
+                                        <Input visible="{ViewModel>/FuelLevel0to4Visible}" change="_onAmountChange_FuelLevel0to4" value="{ViewModel>/Amount_FuelLevel0to4}" editable="false" type="Number"/>
+                                    </form:content>
+                                </form:SimpleForm>
+
+                                <ScrollContainer vertical="true">
+                                    <Table id="idFuelTable" inset="false" class="sapUiSizeCompact" mode="MultiSelect" items="{FuelTabModel>/}" visible="{ViewModel>/FuelTable}">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <Button text="Add" icon="sap-icon://add" press="_onAddFuelTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                        <layoutData>
+                                                            <FlexItemData growFactor="1" />
+                                                        </layoutData>
+                                                    </Button>
+                                                    <Button text="Delete" icon="sap-icon://delete" press="_onDeleteFuelTabrow" type="Ghost" class="sapUiContentPadding" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>BillNo}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>BillDate}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>Litres}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>Rate}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>Amount}" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Input value="{FuelTabModel>Billno}" />
+                                                    <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onFuelDateValidate" value="{FuelTabModel>Billdate}" />
+                                                    <Input change="_onChangeLitre" value="{FuelTabModel>Litre}" />
+                                                    <Input change="_onChangeRate" value="{FuelTabModel>Rate}" />
+                                                    <Input change="_onFuelAmtChange" editable="false" value="{FuelTabModel>Amount}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                                <Table id="idFuelTotalCalcTotal" inset="false" class="sapUiSizeCompact" visible="{ViewModel>/FuelTable}">
+                                    <columns>
+                                        <Column demandPopin="true" minScreenWidth="Phone"/>
+                                        <Column demandPopin="true" minScreenWidth="Phone"/>
+                                        <Column demandPopin="true" minScreenWidth="Phone"/>
+                                        <Column hAlign="End" demandPopin="true" minScreenWidth="Phone"/>
+                                        <Column demandPopin="true" minScreenWidth="Phone"/>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="" />
+                                                <Text text="" />
+                                                <Text text="" />
+                                                <Text text="TOTAL" />
+                                                <Text class="sapUiSmallMarginBegin" text="{ViewModel>/FuelBillTotalAmt}" />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+
+                                <ScrollContainer vertical="true">
+                                    <Table id="idNewsPaperTable" inset="false" class="sapUiSizeCompact" mode="MultiSelect" items="{NewsPaperTabModel>/}" visible="{ViewModel>/NewsPaperTab}" growing="true" sticky="ColumnHeaders">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <Button text="Add" icon="sap-icon://add" type="Ghost" class="sapUiContentPadding" press="_onAddNewsPaperTabRow" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                        <layoutData>
+                                                            <FlexItemData growFactor="1" />
+                                                        </layoutData>
+                                                    </Button>
+                                                    <Button text="Delete" icon="sap-icon://delete" press="_onDeleteNewsPaperTabrow" type="Ghost" class="sapUiContentPadding" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>BillNo}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>BillDate}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="15rem">
+                                                <Text text="{i18n>NewsPaperName}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>Amount}" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Input value="{NewsPaperTabModel>Billno}" />
+                                                    <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onNewsPaperDateValidate" value="{NewsPaperTabModel>Billdate}" />
+                                                    <!-- <ComboBox items="{NewsPaperTabModel>Newspaper/}" visible="{ViewModel>/NewsPaperItem}" selectionChange="_onNewsPaperelectionatItem">
+                                                        <items>
+                                                            <core:Item key="{NewsPaperTabModel>key}" text="{NewsPaperTabModel>name}"></core:Item>
+                                                        </items>
+                                                    </ComboBox> -->
+                                                    <ComboBox visible="{ViewModel>/NewsPaperItem}" selectedKey="{NewsPaperTabModel>Newspaper}">
+                                                        <core:Item key="Economic Times" text="Economic Times" />
+                                                        <core:Item key="Business Standard" text="Business Standard" />
+                                                        <core:Item key="Business Today" text="Business Today" />
+                                                        <core:Item key="Outlook Business" text="Outlook Business" />
+                                                        <core:Item key="Financial Express" text="Financial Express" />
+                                                        <core:Item key="Financial Chronical" text="Financial Chronical" />
+                                                        <core:Item key="Hindu Business Line" text="Hindu Business Line" />
+                                                        <core:Item key="Live Mint" text="Live Mint" />
+                                                        <core:Item key="Other" text="Other" />
+                                                    </ComboBox>
+                                                    <Input change="_onNewsPaperAmtChange" value="{NewsPaperTabModel>Amount}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+
+                                <!-- <ScrollContainer vertical="true"> -->
+                                    <Table id="idNewsPaperSalesProced" inset="false" class="sapUiSizeCompact" visible="{ViewModel>/NewsPaperTabSaleProced}">
+                                        <columns>
+                                            <Column demandPopin="true" minScreenWidth="Phone" />
+                                            <Column demandPopin="true" minScreenWidth="Phone" />
+                                            <Column hAlign="End" demandPopin="true" minScreenWidth="Phone" />
+                                            <Column demandPopin="true" minScreenWidth="Phone" />
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="" />
+                                                    <Text text="" />
+                                                    <Text text="TOTAL" />
+                                                    <Text class="sapUiSmallMarginBegin" text="{ViewModel>/NewsTotalAmt}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="" />
+                                                    <Text text="" />
+                                                    <Text text="Newspaper Sale proceeds for previous months" />
+                                                    <Input class="sapUiTinyMarginBegin" change="_onSalesProcedEntered" value="{ViewModel>/NewsSalesProceed}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="" />
+                                                    <Text text="" />
+                                                    <Text text="Net Payable Amount" />
+                                                    <Text class="sapUiSmallMarginBegin" text="{ViewModel>/NetAmountNewaPpr}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                <!-- </ScrollContainer> -->
+
+                                <ScrollContainer vertical="true">
+                                    <Table id="idMobileBillTable" inset="false" mode="MultiSelect" class="sapUiSizeCompact" items="{MobileTabModel>/}" visible="{ViewModel>/MobileBillTab}">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <!-- <Button text="Add" icon="sap-icon://add" press="_onAddMobileTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription"> -->
+
+                                                    <Button text="Add" icon="sap-icon://add" press="_onAddMobileTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription" visible="false">
+                                                        <layoutData>
+                                                            <FlexItemData growFactor="1" />
+                                                        </layoutData>
+                                                    </Button>
+                                                    <!-- <Button text="Delete" icon="sap-icon://delete" press="_onDeleteMobileTabrow" type="Ghost" class="sapUiContentPadding"></Button> -->
+
+                                                    <Button text="Delete" icon="sap-icon://delete" press="_onDeleteMobileTabrow" type="Ghost" class="sapUiContentPadding" visible="false" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>BillNo}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>BillDate}" />
+                                            </Column>
+                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                <Text text="{i18n>ClaimAmount}" />
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Input value="{MobileTabModel>Billno}" />
+                                                    <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onMobileDateValidate" value="{MobileTabModel>Billdate}" />
+                                                    <Input change="_onMobileBillValueChange" value="{MobileTabModel>Amount}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </ScrollContainer>
+                                <!-- <Table id="idMobileTotalCalc" inset="false" class="sapUiSizeCompact" visible="{ViewModel>/MobileBillTab}"> -->
+
+                               
+                                    <Table id="idMobileTotalCalc" inset="false" class="sapUiSizeCompact" visible="false">
+                                        <columns>
+                                            <Column demandPopin="true" minScreenWidth="Phone"/>
+                                            <Column hAlign="End" demandPopin="true" minScreenWidth="Phone"/>
+                                            <Column demandPopin="true" minScreenWidth="Phone"/>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="" />
+                                                    <Text text="TOTAL" />
+                                                    <Text class="sapUiSmallMarginBegin" text="{ViewModel>/MobileBillTotalAmt}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                    <ScrollContainer vertical="true">
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{ClaimHistoryModel>/}" visible="{ViewModel>/ClaimHistoryTab}">
+                                            <columns>
+                                                <Column minScreenWidth="Phone" width="20rem" demandPopin="true">
+                                                    <Text text="{i18n>ReqID}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>ClaimRaiseDate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>ClaimedMonth}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>AmountClaimed}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>SanctionedAmount}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>AprovalDate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>Status}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Remarks" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="{i18n>CBSStatus}" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{ClaimHistoryModel>Reqid}" wrapping="true"/>
+                                                        <Text text="{path: 'ClaimHistoryModel>Createdon', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}" wrapping="true"/>
+                                                        <Text text="{ClaimHistoryModel>Mthyrs}" wrapping="true"/>
+                                                        <Text text="{ClaimHistoryModel>Amtclaim}" wrapping="true"/>
+                                                        <Text text="{ClaimHistoryModel>Appamt}" wrapping="true"/>
+                                                        <Text text="{path: 'ClaimHistoryModel>Appdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}" wrapping="true"/>
+                                                        <Text text="{ClaimHistoryModel>Stat}" wrapping="true"/>
+                                                        <Text text="{ClaimHistoryModel>Addl2}" wrapping="true"/>
+                                                        <Text text="{ClaimHistoryModel>Cbsstatus}" wrapping="true"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </ScrollContainer>
+
+                                    <ScrollContainer vertical="true">
+                                        <Table id="idAGMTable" inset="false" mode="MultiSelect" class="sapUiSizeCompact" items="{AGMTabModel>/}" visible="{ViewModel>/AGMTab}">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <ToolbarSpacer />
+                                                        <Button text="Add" icon="sap-icon://add" press="_onAddAGMTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                            <layoutData>
+                                                                <FlexItemData growFactor="1" />
+                                                            </layoutData>
+                                                        </Button>
+                                                        <Button text="Delete" icon="sap-icon://delete" press="_onDeleteAGMTabrow" type="Ghost" class="sapUiContentPadding" />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <!-- <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Text text="{i18n>DaysVehNotNotUsed}" />
+                                                </Column> -->
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>TotalNoDaysConsidered}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>ExpensedperDay}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>ClaimedAmount}" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <!-- <Input value="{AGMTabModel>Billno}"></Input> -->
+                                                        <Input id="onDaysConsiderChangeId" change="_onDaysConsiderChange" value="{AGMTabModel>Billno}" />
+                                                        <Input change="_onExpenseIncuredChange" value="{AGMTabModel>Rate}" />
+                                                        <Input change="_onAGMBillValueChange" editable="false" value="{AGMTabModel>Amount}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </ScrollContainer>
+                                <Table id="idAGMTotalCalc" inset="false" class="sapUiSizeCompact" visible="{ViewModel>/AGMTab}">
+                                    <columns>
+                                        <!-- <Column minScreenWidth="Desktop" demandPopin="true">
+                                        </Column> -->
+                                        <Column demandPopin="true" minScreenWidth="Phone"/>
+                                        <Column hAlign="End" demandPopin="true" minScreenWidth="Phone"/>
+                                        <Column demandPopin="true" minScreenWidth="Phone"/>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <!-- <Text text="" /> -->
+                                                <Text text="" />
+                                                <Text text="TOTAL" />
+                                                <Text class="sapUiSmallMarginBegin" text="{ViewModel>/AGMBillTotalAmt}" />
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+
+                              
+                                    <Table id="idbomDeclaration" inset="false" class="sapUiSizeCompact" items="{DeclarationModel>/Declare}" visible="{ViewModel>/BomDeclaration}">
+                                        <columns>
+                                            <Column mergeDuplicates="true" demandPopin="true" minScreenWidth="Phone"/>
+                                            <Column demandPopin="true" minScreenWidth="Phone"/>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem>
+                                                <cells>
+                                                    <Text text="{DeclarationModel>declarText}" />
+                                                    <Input value="{DeclarationModel>declaration}" change="_onDelcareValChange" editable="{DeclarationModel>Editable}" placeholder="{DeclarationModel>declarationPlacehold}" />
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                              
+                                <layout:HorizontalLayout class="sapUiMediumMarginTop" visible="{ViewModel>/DeclareCheckbx}">
+                                    <CheckBox wrapping="true" selected="{ViewModel>/CheckBoxDeclar}" text="{ViewModel>/DeclareText}" valueState="Information" />
+                                    <!-- <Text class="sapUiMediumMarginEnd" maxLines="6" wrapping="true" wrappingType="Normal" text="{ViewModel>/DeclareText}"></Text> -->
+                                </layout:HorizontalLayout>
+                            </semantic:DetailPage>
+                        </detailPages>
+                    </SplitContainer>
+                </content>
+             <footer>
+    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+        <content>
+            <ToolbarSpacer />
+            <Button id="idSubmit" text="{i18n>Submit}" type="Emphasized" visible="{ViewModel>/SubmitBtnVisible}" press="_onSubmitBtnPress" />
+            <Button id="idFuelSubmit" text="Submit" type="Emphasized" visible="{ViewModel>/SubmitBtn_FuelLevel0to4Visible}" press="_onSubmitBtnPress_FuelLevel0to4" />
+            <Button id="idCancel" text="{i18n>Cancel}" type="Ghost" visible="{ViewModel>/CancelBtn}" press="_onCancelBtnPress" />
+        </content>
+    </OverflowToolbar>
+</footer>
+
+
+            </Page>
+        </pages>
+    </App>
+    <!-- </Shell> -->
+</mvc:View>
+<!-- change in this application Submit Buttons need to uncomment and remove the onpress 1 from there, we need to comment the msg in _onInitAppData function  -->

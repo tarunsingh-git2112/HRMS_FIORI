@@ -1,0 +1,7 @@
+/* Enter your custom styles here */
+.disabledInput input.sapMInputBaseInner {
+    pointer-events: none;
+}
+.iosButtonSpacing {
+    margin: 0 0.5rem;
+}
