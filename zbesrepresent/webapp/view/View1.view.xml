@@ -1,0 +1,301 @@
+<mvc:View controllerName="zbesrepresent.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="false" showNavButton="false" navButtonPress="onPressNavBack" 
+                title="Transfer Representation ESS Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <!-- <content /> -->
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {RepresentLocalMDL>/Sname}" wrapping="true"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {RepresentLocalMDL>/Sname}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {RepresentLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {RepresentLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {RepresentLocalMDL>/CadreDesignation} ({RepresentLocalMDL>/Zcadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {RepresentLocalMDL>/ZoneText} ({RepresentLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="Start">
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {RepresentLocalMDL>/BranchText} ({RepresentLocalMDL>/Zbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+
+                        <uxap:ObjectPageSection id="ObjectPageSectionCreateRequest" titleUppercase="false" title="Representation Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionCreateRequest" title="Representation Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm id="form" editable="true" layout="ResponsiveGridLayout"
+                                            labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                            adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                                            columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" >
+                                                <f:content>
+                                                    <Label text="Transfer Order No"/>
+                                                    <Input id="idTROrderNo" value="{RepresentLocalMDL>/TransferOrder}" editable="false"/>
+                                                    <Label text="Transfer Order Date"/>
+                                                    <DatePicker id="idTROrderDate" editable="false" value="{path: 'RepresentLocalMDL>/TransferOrderDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                    <Label text="To-be Transferred City Agglomeration"/>
+                                                    <Input id="idTRCityAgglo" value="{RepresentLocalMDL>/CityAgglomText}" editable="false" visible="false"/>
+                                                    <Label text="To-be Transferred Zone"/>
+                                                    <Input id="idTRZone" value="{RepresentLocalMDL>/ZzoneBfRepText} ({RepresentLocalMDL>/ZzoneBfRep})" editable="false"/>
+                                                    <Label text="To-be Transferred Branch"/>
+                                                    <Input id="idTRBranch" value="{RepresentLocalMDL>/ZbranchBfRepText} ({RepresentLocalMDL>/ZbranchBfRep})" editable="false"/>
+                                                    <Label text="To-be Transferred Department"/>
+                                                    <Input id="idTRDept" value="{RepresentLocalMDL>/OrgehBfRepText} ({RepresentLocalMDL>/OrgehBfRep})" editable="false"/>
+                                                    <Label text="To-be Transferred Position"/>
+                                                    <Input id="idTRPos" value="{RepresentLocalMDL>/PlansBfRepText} ({RepresentLocalMDL>/PlansBfRep})" editable="false"/>
+                                                    <Label text="Proposed Joining Date"/>
+                                                    <DatePicker id="idTRPropJoinDate" editable="false" value="{path: 'RepresentLocalMDL>/JoiningDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                    <Label text="Reason for Representation"/>
+                                                    <TextArea id="idReason" placeholder="Enter Text" growing="true" growingMaxLines="5" 
+                                                        value="{RepresentLocalMDL>/RepresentationReason}" width="100%" rows="3" maxLength="250"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <MessageStrip id="idMessageupload" text="Kindly refrain from uploading files other than .PDF, .JPG, .JPEG and .PNG" type="Warning"
+					                            showIcon="true" showCloseButton="false" class="sapUiSmallMarginTop"/>
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="false"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts" 
+                                                uploadEnabled="true"
+                                            />
+                                            </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <t:Table id="idHistoryTable" rows="{HistoryModel>/}" selectionMode="None" rowSelectionChange="">
+                                            <t:columns>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="RequestId" defaultFilterOperator="Contains" sortProperty="RequestId">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>RequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>RequestId"}'/>
+                                                    </t:customData>
+                                                    <Text text="Request ID"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>RequestId}" wrapping="false"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="5rem" autoResizable="true" filterProperty="Pernr" defaultFilterOperator="Contains" sortProperty="Pernr">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Pernr"}'/>
+                                                    </t:customData>
+                                                    <Text text="PF No"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>Pernr}" wrapping="false"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="9rem" autoResizable="true" filterProperty="CreateDate" defaultFilterOperator="Contains" sortProperty="CreateDate">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>CreateDate", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>CreateDate"}'/>
+                                                    </t:customData>
+                                                    <Text text="Representation Date"/>
+                                                    <t:template>
+                                                        <Text text="{path: 'HistoryModel>CreateDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd-MM-yyyy', strictParsing: true, UTC: true}}"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="9rem" autoResizable="true" filterProperty="RepStatus" defaultFilterOperator="Contains" sortProperty="RepStatus">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>RepStatus", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>RepStatus"}'/>
+                                                    </t:customData>
+                                                    <Text text="Self Representation Status"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>RepStatus}" wrapping="false"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="TransferOrder" defaultFilterOperator="Contains" sortProperty="TransferOrder">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>TransferOrder", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>TransferOrder"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transfer Order No"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>TransferOrder}" wrapping="false" tooltip="{HistoryModel>TransferOrder}"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="9rem" autoResizable="true" filterProperty="TransferOrderDate" defaultFilterOperator="Contains" sortProperty="TransferOrderDate">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>TransferOrderDate", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>TransferOrderDate"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transfer Order Date"/>
+                                                    <t:template>
+                                                        <Text text="{path: 'HistoryModel>TransferOrderDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd-MM-yyyy', strictParsing: true, UTC: true}}"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="CityAgglomText" defaultFilterOperator="Contains" sortProperty="CityAgglomText">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>CityAgglomText", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>CityAgglomText"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transferred City Agglomeration"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>CityAgglomText}" wrapping="true" tooltip="{HistoryModel>CityAgglomText}"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="ZzoneBfRep" defaultFilterOperator="Contains" sortProperty="ZzoneBfRep">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZzoneBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZzoneBfRep"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transferred Zone"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>ZzoneBfRepText} ({HistoryModel>ZzoneBfRep})" wrapping="true" tooltip="{HistoryModel>ZzoneBfRepText} ({HistoryModel>ZzoneBfRep})"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="ZbranchBfRep" defaultFilterOperator="Contains" sortProperty="ZbranchBfRep">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZbranchBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZbranchBfRep"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transferred Branch"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>ZbranchBfRepText} ({HistoryModel>ZbranchBfRep})" wrapping="true" tooltip="{HistoryModel>ZbranchBfRepText} ({HistoryModel>ZbranchBfRep})"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="OrgehBfRep" defaultFilterOperator="Contains" sortProperty="OrgehBfRep">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>OrgehBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>OrgehBfRep"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transferred Department"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>OrgehBfRepText} ({HistoryModel>OrgehBfRep})" wrapping="true" tooltip="{HistoryModel>OrgehBfRepText} ({HistoryModel>OrgehBfRep})"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="PlansBfRep" defaultFilterOperator="Contains" sortProperty="PlansBfRep">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>PlansBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>PlansBfRep"}'/>
+                                                    </t:customData>
+                                                    <Text text="Transferred Position"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>PlansBfRepText} ({HistoryModel>PlansBfRep})" wrapping="true" tooltip="{HistoryModel>PlansBfRepText} ({HistoryModel>PlansBfRep})"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <t:Column width="9rem" autoResizable="true" filterProperty="JoiningDate" defaultFilterOperator="Contains" sortProperty="JoiningDate">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>JoiningDate", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>JoiningDate"}'/>
+                                                    </t:customData>
+                                                    <Text text="Proposed Joining Date"/>
+                                                    <t:template>
+                                                        <Text text="{path: 'HistoryModel>JoiningDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd-MM-yyyy', strictParsing: true, UTC: true}}"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                                <!-- <t:Column width="13rem" autoResizable="true" filterProperty="Remarks" defaultFilterOperator="Contains" sortProperty="Remarks">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Remarks", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Remarks"}'/>
+                                                    </t:customData>
+                                                    <Text text="Remarks"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>Remarks}" wrapping="false" tooltip="{HistoryModel>Remarks}"/>
+                                                    </t:template>
+                                                </t:Column> -->
+                                                <t:Column width="13rem" autoResizable="true" filterProperty="REP_APP_COMMENTS" defaultFilterOperator="Contains" sortProperty="REP_APP_COMMENTS">
+                                                    <t:customData>
+                                                        <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>REP_APP_COMMENTS", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>REP_APP_COMMENTS"}'/>
+                                                    </t:customData>
+                                                    <Text text="Approver Comments"/>
+                                                    <t:template>
+                                                        <Text text="{HistoryModel>REP_APP_COMMENTS}" wrapping="true" tooltip="{HistoryModel>REP_APP_COMMENTS}"/>
+                                                    </t:template>
+                                                </t:Column>
+
+                                            </t:columns>
+                                        </t:Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" enabled="{RepresentLocalMDL>/SubmitEnable}" class="sapUiSizeCompact"/>
+                            <Button id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer/>
+                            <Button id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" enabled="{RepresentLocalMDL>/SubmitEnable}" class="sapUiSizeCompact"/>
+                            <Button id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
