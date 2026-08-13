@@ -1,0 +1,132 @@
+{
+    "_version": "1.17.0",
+    "sap.app": {
+        "id": "zbpensionpayslip",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.16.4",
+            "toolsId": "cf481238-f904-4b97-b7ca-39c6f4a2c6c5"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZPY_GW_PENSION_PAYSLIP_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/mainService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.71.58",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "zbpensionpayslip.i18n.i18n"
+                }
+            },
+            "oGlobalModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "zbpensionpayslip.view",
+                "controlAggregation": "beginColumnPages",
+                "controlId": "layout",
+                "clearControlAggregation": false,
+                "bypassed": {
+                    "target": "Main"
+                }
+            },
+            "routes": [
+                {
+                    "name": "Main",
+                    "pattern": "",
+                    "target": "Main"
+                },
+                {
+                    "pattern": "Payslip",
+                    "name": "Payslip",
+                    "target": [
+                        "Main",
+                        "Payslip"
+                    ]
+                }
+            ],
+            "targets": {
+                "Main": {
+                    "viewLevel": 0,
+                    "viewId": "Main",
+                    "viewName": "Main"
+                },
+                "Payslip": {
+                    "viewName": "Payslip",
+                    "viewId": "Payslip",
+                    "controlAggregation": "midColumnPages"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "zbpensionpayslip.view.View1",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        }
+    }
+}
