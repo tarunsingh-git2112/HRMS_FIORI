@@ -1,0 +1,29 @@
+{
+    "TileData": [
+        {
+            "header": "6 In 1 Approver",
+            "icon": "sap-icon://paid-leave",
+            "Semantic": "3in1_Reimbursement",
+            "Action": "approve",
+            "group": "Reimbursement"
+        },
+        {
+            "header": "9 In 1",
+            "icon": "sap-icon://sales-order-item",
+            "Semantic": "Reimbursement",
+            "Action": "approveRequest"
+        },
+        {
+            "header": "3 in1 Fuel Report",
+            "icon": "sap-icon://trend-up",
+            "Semantic": "MIS",
+            "Action": "displayFuel"
+        },
+        {
+            "header": "6in1 Reimbursement Report",
+            "icon": "sap-icon://opportunities",
+            "Semantic": "MIS",
+            "Action": "display3in1"
+        }
+    ]
+}
