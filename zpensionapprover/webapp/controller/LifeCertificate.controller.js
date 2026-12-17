@@ -45,7 +45,7 @@ sap.ui.define([
            
             // var ReqId = "PEN2022030809502323933";
             var PerId = Number(oEvent.getParameter('arguments').PfNo).toString();
-            // var PerId = "10331";
+             var PerId = "16893";
             this.getView().getModel("LifeModel").read("/LifeSet(Pernr='" + PerId + "',RequestId='" + ReqId + "')", {
                 urlParameters: {
                     "$expand": "AttachmentSet"

@@ -562,7 +562,7 @@ sap.ui.define([
           j = j + 1;
         }
       },
-
+     
       onFileDeleted: function (oEvent) {
         this.deleteItemById(oEvent.getParameter("documentId"));
       },

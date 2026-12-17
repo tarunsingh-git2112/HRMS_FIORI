@@ -1,39 +1,29 @@
-<mvc:View controllerName="zpensionapprover.controller.PF" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+<mvc:View controllerName="zpensionapprover.controller.PF" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns="sap.m" xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
     <App id="app">
         <pages>
-            <Page id="page" showHeader="true" title="PF/Gratuity Approval Screen" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+            <Page id="page" showHeader="true" title="PF/Gratuity Approval Screen"
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
                 <content>
                     <IconTabBar id="idIconTabBar" class="sapUiResponsiveContentPadding" select="onTabChange">
                         <items>
                             <IconTabFilter text="Requestor Details" key="0">
                                 <VBox>
-                                    <f:SimpleForm
-                                        id="idPFDetailsform"
-                                        title="Employee Information"
-                                        editable="true"
-                                        layout="ResponsiveGridLayout"
-                                        labelSpanXL="5"
-                                        labelSpanL="5"
-                                        labelSpanM="4"
-                                        labelSpanS="12"
-                                        adjustLabelSpan="false"
-                                        emptySpanXL="0"
-                                        emptySpanL="0"
-                                        emptySpanM="0"
-                                        emptySpanS="0"
-                                        columnsXL="1"
-                                        columnsL="1"
-                                        columnsM="1"
-                                        singleContainerFullSize="false"
-                                        class="formHiddenTitle"
-                                    >
+                                    <f:SimpleForm id="idPFDetailsform" title="Employee Information" editable="true"
+                                        layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4"
+                                        labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0"
+                                        emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                        singleContainerFullSize="false" class="formHiddenTitle">
                                         <f:content>
                                             <Label text="Applicant Type" wrapping="true" />
                                             <Input value="{PfLocalMDL>/ApplicantType}" editable="false" />
                                             <Label text="{i18n>FullName}" wrapping="true" />
                                             <Input value="{PfLocalMDL>/Name}" editable="false" />
                                             <Label text="Superannuation/Exit Date" />
-                                            <DatePicker editable="false" displayFormat="dd/MM/yyyy" id="idResignationDate" valueFormat="dd/MM/yyyy" visible="true" dateValue="{PfLocalMDL>/Dos}" />
+                                            <DatePicker editable="false" displayFormat="dd/MM/yyyy"
+                                                id="idResignationDate" valueFormat="dd/MM/yyyy" visible="true"
+                                                dateValue="{PfLocalMDL>/Dos}" />
                                             <Label text="{i18n>PFAccountNo}" wrapping="true" />
                                             <Input value="{PfLocalMDL>/PfAccNo}" editable="false" />
                                             <Label text="{i18n>PAN}" wrapping="true" />
@@ -45,9 +35,11 @@
                                             <Label text="{i18n>Mobile}" wrapping="true" />
                                             <Input value="{PfLocalMDL>/MobileNo}" type="Text" editable="false" />
                                             <Label text="{i18n>Dob}" wrapping="true" />
-                                            <DatePicker dateValue="{PfLocalMDL>/Dob}" displayFormat="dd/MM/yyyy" editable="false" />
+                                            <DatePicker dateValue="{PfLocalMDL>/Dob}" displayFormat="dd/MM/yyyy"
+                                                editable="false" />
                                             <Label text="{i18n>Doj}" wrapping="true" />
-                                            <DatePicker dateValue="{PfLocalMDL>/Doj}"  displayFormat="dd/MM/yyyy" editable="false" />
+                                            <DatePicker dateValue="{PfLocalMDL>/Doj}" displayFormat="dd/MM/yyyy"
+                                                editable="false" />
                                             <Label text="{i18n>DepBranch}" wrapping="true" />
                                             <Input value="{PfLocalMDL>/BranchText}" editable="false" />
                                             <Label text="{i18n>ScaleDesg}" wrapping="true" />
@@ -56,30 +48,16 @@
                                     </f:SimpleForm>
                                 </VBox>
                                 <VBox>
-                                    <f:SimpleForm
-                                        id="idLastDrawnSalaryForm"
-                                        title="Last Month Pay Details"
-                                        editable="true"
-                                        layout="ResponsiveGridLayout"
-                                        labelSpanXL="5"
-                                        labelSpanL="5"
+                                    <f:SimpleForm id="idLastDrawnSalaryForm" title="Last Month Pay Details"
+                                        editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5"
                                         labelSpanM="4
-                    "
-                                        labelSpanS="12"
-                                        adjustLabelSpan="false"
-                                        emptySpanXL="0"
-                                        emptySpanL="0"
-                                        emptySpanM="0"
-                                        emptySpanS="0"
-                                        columnsXL="1"
-                                        columnsL="1"
-                                        columnsM="1"
-                                        singleContainerFullSize="false"
-                                        class="formHiddenTitle"
-                                    >
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0"
+                                        emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                        singleContainerFullSize="false" class="formHiddenTitle">
                                         <f:content>
                                             <Label text="{i18n>MonthYear}" wrapping="true" />
-                                            <Input editable="false" value="{path: 'PfLocalMDL>/MonthYear', formatter: 'pensionapprover.model.formatter.monthFormat'}" />
+                                            <Input editable="false"
+                                                value="{path: 'PfLocalMDL>/MonthYear', formatter: 'pensionapprover.model.formatter.monthFormat'}" />
                                             <Label text="{i18n>BasicPay}" wrapping="true" />
                                             <Input value="{PfLocalMDL>/BasicPay}" editable="false" />
                                             <Label text="{i18n>F.P.A}" wrapping="true" />
@@ -99,18 +77,24 @@
                                 </VBox>
                                 <VBox>
                                     <Panel>
-                                        <Table id="idLoansTable" inset="false" class="sapUiSizeCompact" mode="MultiSelect" items="{oLoansModel>/}">
+                                        <Table id="idLoansTable" inset="false" class="sapUiSizeCompact"
+                                            mode="MultiSelect" items="{oLoansModel>/}">
                                             <headerToolbar>
                                                 <OverflowToolbar id="OverflowToolbar">
                                                     <content>
                                                         <Title id="Title" text="" level="H4" />
                                                         <ToolbarSpacer id="ToolbarSpacer" />
-                                                        <Button id="add" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                        <Button id="add" text="Add" icon="sap-icon://add"
+                                                            press="_onAddTabRow" type="Ghost"
+                                                            class="sapUiContentPadding"
+                                                            ariaDescribedBy="defaultButtonDescription genericButtonDescription">
                                                             <layoutData>
                                                                 <FlexItemData id="FlexItemData" growFactor="1" />
                                                             </layoutData>
                                                         </Button>
-                                                        <Button id="delete" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                        <Button id="delete" text="Delete" icon="sap-icon://delete"
+                                                            press="_onDeleteTabrow" type="Reject"
+                                                            class="sapUiContentPadding" />
                                                     </content>
                                                 </OverflowToolbar>
                                             </headerToolbar>
@@ -118,7 +102,8 @@
                                                 <Column minScreenWidth="Phone" demandPopin="true">
                                                     <Text text="Loans/Advances Against" />
                                                 </Column>
-                                                <Column id="Desc" minScreenWidth="Phone" demandPopin="true" visible="false">
+                                                <Column id="Desc" minScreenWidth="Phone" demandPopin="true"
+                                                    visible="false">
                                                     <Text text="Description" />
                                                 </Column>
                                                 <Column minScreenWidth="Phone" demandPopin="true">
@@ -134,13 +119,17 @@
                                             <items>
                                                 <ColumnListItem>
                                                     <cells>
-                                                        <ComboBox id="idtype" selectedKey="{oLoansModel>LoansAdvAg}" change="onActionType">
+                                                        <ComboBox id="idtype" selectedKey="{oLoansModel>LoansAdvAg}"
+                                                            change="onActionType">
                                                             <core:Item key="LOANS AGAINST PF" text="LOANS AGAINST PF" />
                                                             <core:Item key="HOUSING LOAN" text="HOUSING LOAN" />
                                                             <core:Item key="VEHICLE LOAN" text="VEHICLE LOAN" />
-                                                            <core:Item key="LOAN FROM MAHABANK EMPLOYEES CREDIT CO-OP SOCIETY" text="LOAN FROM MAHABANK EMPLOYEES CREDIT CO-OP SOCIETY" />
+                                                            <core:Item
+                                                                key="LOAN FROM MAHABANK EMPLOYEES CREDIT CO-OP SOCIETY"
+                                                                text="LOAN FROM MAHABANK EMPLOYEES CREDIT CO-OP SOCIETY" />
                                                             <core:Item key="CONSUMER LOAN" text="CONSUMER LOAN" />
-                                                            <core:Item key="EMPLOYEES CASH CREDIT" text="EMPLOYEES CASH CREDIT" />
+                                                            <core:Item key="EMPLOYEES CASH CREDIT"
+                                                                text="EMPLOYEES CASH CREDIT" />
                                                             <core:Item key="EDUCATION LOANS" text="EDUCATION LOANS" />
                                                             <core:Item key="T.A BILLS" text="T.A BILLS" />
                                                             <core:Item key="LFC BILLS" text="LFC BILLS" />
@@ -150,25 +139,36 @@
                                                             <core:Item key="OTHERS IF ANY" text="OTHERS IF ANY" />
                                                         </ComboBox>
 
-                                                        <Input value="{oLoansModel>LoansAdvAg}" change="onChangeInput" />
+                                                        <Input value="{oLoansModel>LoansAdvAg}"
+                                                            change="onChangeInput" />
                                                         <!-- <Input value="{oLoansModel>Comments}" /> -->
-                                                        <MultiInput id="idBranchSearch" showValueHelp="true" valueHelpOnly="false" valueHelpRequest="handleBranchSet" value="{oLoansModel>Branch}" showSuggestion="true" change="onChangeInput" />
-                                                        <Input  value="{oLoansModel>PresentBal}" change="onLoanBalanceChange" />
-                                                        <Input value="{oLoansModel>Account}" maxLength="11" change="onChangeInput" />
+                                                        <MultiInput id="idBranchSearch" showValueHelp="true"
+                                                            valueHelpOnly="false" valueHelpRequest="handleBranchSet"
+                                                            value="{oLoansModel>Branch}" showSuggestion="true"
+                                                            change="onChangeInput" />
+                                                        <Input value="{oLoansModel>PresentBal}"
+                                                            change="onLoanBalanceChange" />
+                                                        <Input value="{oLoansModel>Account}" maxLength="11"
+                                                            change="onChangeInput" />
                                                     </cells>
                                                 </ColumnListItem>
                                             </items>
                                         </Table>
                                         <VBox>
                                             <Text text="" />
-                                            <Text text="Total period of leave without pay availed by the employee or period of suspension during the entire service due to which increment was postponed" class="bold" />
-                                            <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="MultiSelect" items="{LOPModel>/}">
+                                            <Text
+                                                text="Total period of leave without pay availed by the employee or period of suspension during the entire service due to which increment was postponed"
+                                                class="bold" />
+                                            <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true"
+                                                class="sapUiSizeCompact" mode="MultiSelect" items="{LOPModel>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
                                                         <content>
                                                             <ToolbarSpacer />
-                                                            <Button id="idAddLOP" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddLOPItem" />
-                                                            <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteLOPItem" />
+                                                            <Button id="idAddLOP" text="{i18n>Add}" type="Accept"
+                                                                icon="sap-icon://add" press="onAddLOPItem" />
+                                                            <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject"
+                                                                icon="sap-icon://delete" press="onDeleteLOPItem" />
                                                         </content>
                                                     </OverflowToolbar>
                                                 </headerToolbar>
@@ -193,8 +193,12 @@
                                                                 <core:Item key="Loss of Pay" text="Loss of Pay" />
                                                                 <core:Item key="Suspension" text="Suspension" />
                                                             </ComboBox>
-                                                            <DatePicker change="onChangedate" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{LOPModel>Begda}" />
-                                                            <DatePicker change="onChangedate" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{LOPModel>Endda}" />
+                                                            <DatePicker change="onChangedate" editable="true"
+                                                                displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy"
+                                                                dateValue="{LOPModel>Begda}" />
+                                                            <DatePicker change="onChangedate" editable="true"
+                                                                displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy"
+                                                                dateValue="{LOPModel>Endda}" />
                                                             <Input value="{LOPModel>NoDays}" editable="false" />
                                                         </cells>
                                                     </ColumnListItem>
@@ -204,62 +208,55 @@
                                     </Panel>
                                 </VBox>
                                 <VBox>
-                                    <CheckBox selected="{PfLocalMDL>/Flag1}" id="idFlag1" text="{i18n>SettlementText}" class="bold" wrapping="true" editable="false" visible="true" select="onChangedeclaration" />
-                                    <CheckBox selected="{PfLocalMDL>/Flag2}" id="idFlag2" text="I have submitted my pension application at process ahead" editable="false" select="onchangeFlag2" />
-                                    <CheckBox selected="{PfLocalMDL>/Flag3}" id="idFlag3" text="I want to avail my PL encashment as per eligibility" editable="false" />
-                                    <CheckBox selected="{PfLocalMDL>/Flag4}" id="idFlag4" text="I hereby attach the revised sanction letter for continuation of staff schematic loan after exit" editable="false" />
+                                    <CheckBox selected="{PfLocalMDL>/Flag1}" id="idFlag1" text="{i18n>SettlementText}"
+                                        class="bold" wrapping="true" editable="false" visible="true"
+                                        select="onChangedeclaration" />
+                                    <CheckBox selected="{PfLocalMDL>/Flag2}" id="idFlag2"
+                                        text="I have submitted my pension application at process ahead" editable="false"
+                                        select="onchangeFlag2" />
+                                    <CheckBox selected="{PfLocalMDL>/Flag3}" id="idFlag3"
+                                        text="I want to avail my PL encashment as per eligibility" editable="false" />
+                                    <CheckBox selected="{PfLocalMDL>/Flag4}" id="idFlag4"
+                                        text="I hereby attach the revised sanction letter for continuation of staff schematic loan after exit"
+                                        editable="false" />
                                 </VBox>
-                                <UploadCollection
-                                    id="ReqUploadCollection"
-                                    maximumFilenameLength="55"
-                                    items="{ReqAttachModel>/}"
-                                    maximumFileSize="10"
-                                    multiple="true"
-                                    sameFilenameAllowed="true"
-                                    instantUpload="false"
-                                    fileType="pdf,jpg,docx"
+                                <UploadCollection id="ReqUploadCollection" maximumFilenameLength="55"
+                                    items="{ReqAttachModel>/}" maximumFileSize="10" multiple="true"
+                                    sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg,docx"
                                     noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                    change="onAttachmentPress"
-                                    fileDeleted="onFileDeleted"
-                                    filenameLengthExceed="onFilenameLengthExceed"
-                                    fileSizeExceed="onFileSizeExceed"
-                                    typeMissmatch="onTypeMissmatch"
-                                    uploadComplete="onUploadComplete"
-                                    beforeUploadStarts="onBeforeUploadStarts"
-                                    uploadEnabled="false"
-                                >
-                                    <UploadCollectionItem documentId="" url="{ReqAttachModel>Uri}" mimeType="{ReqAttachModel>MimeType}" fileName="{ReqAttachModel>FileName}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="false" />
+                                    change="onAttachmentPress" fileDeleted="onFileDeleted"
+                                    filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed"
+                                    typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete"
+                                    beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="false">
+                                    <UploadCollectionItem documentId="" url="{ReqAttachModel>Uri}"
+                                        mimeType="{ReqAttachModel>MimeType}" fileName="{ReqAttachModel>FileName}"
+                                        enableEdit="false" enableDelete="false" visibleDelete="false"
+                                        visibleEdit="false" selected="false" />
                                 </UploadCollection>
                             </IconTabFilter>
                             <IconTabFilter text="Forwarding Authority level 1" key="1">
-                                <f:SimpleForm
-                                    id="idApr1form"
-                                    editable="true"
-                                    layout="ResponsiveGridLayout"
-                                    labelSpanXL="5"
-                                    labelSpanL="5"
-                                    labelSpanM="4
-                    "
-                                    labelSpanS="12"
-                                    adjustLabelSpan="false"
-                                    emptySpanXL="0"
-                                    emptySpanL="0"
-                                    emptySpanM="0"
-                                    emptySpanS="0"
-                                    columnsXL="2"
-                                    columnsL="2"
-                                    columnsM="2"
-                                    singleContainerFullSize="false"
-                                    class="formHiddenTitle"
-                                >
+                                <f:SimpleForm id="idApr1form" editable="true" layout="ResponsiveGridLayout"
+                                    labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0"
+                                    emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2"
+                                    singleContainerFullSize="false" class="formHiddenTitle">
                                     <f:content>
                                         <Label text="Comments" />
-                                        <TextArea id="idApr1Comments" maxLength="255" value="{PfLocalMDL>/Approver1Comment}" editable="{oGlobalModel>/Appr1Editable}" change="onChangeComments" />
-                                    </f:content>
+                                        <TextArea id="idApr1Comments" maxLength="255"
+                                            value="{PfLocalMDL>/Approver1Comment}"
+                                            editable="{oGlobalModel>/Appr1Editable}" change="onChangeComments" />
+                                        </f:content>
                                 </f:SimpleForm>
 
                                 <UploadCollection
                                     id="Appr1UploadCollection"
+                                    documentId="{Appr1AttachModel>DocumentId}"
+    mimeType="{Appr1AttachModel>MimeType}"
+    fileName="{Appr1AttachModel>Fname}"
+    enableEdit="false"
+    visibleEdit="false"
+    enableDelete="{oGlobalModel>/Appr1Editable}"
+    visibleDelete="{oGlobalModel>/Appr1Editable}"
                                     maximumFilenameLength="55"
                                     items="{Appr1AttachModel>/}"
                                     maximumFileSize="10"
@@ -314,6 +311,13 @@
                                 </VBox>
                                 <UploadCollection
                                     id="Appr2UploadCollection"
+                                    documentId="{Appr2AttachModel>DocumentId}"
+    mimeType="{Appr2AttachModel>MimeType}"
+    fileName="{Appr2AttachModel>Fname}"
+    enableEdit="false"
+    visibleEdit="false"
+    enableDelete="{oGlobalModel>/Appr2Editable}"
+    visibleDelete="{oGlobalModel>/Appr2Editable}" 
                                     maximumFilenameLength="55"
                                     items="{Appr2AttachModel>/}"
                                     maximumFileSize="10"
@@ -374,6 +378,13 @@
                                 <UploadCollection
                                     id="Appr3UploadCollection"
                                     maximumFilenameLength="55"
+                                    documentId="{Appr3AttachModel>DocumentId}"
+    mimeType="{Appr3AttachModel>MimeType}"
+    fileName="{Appr3AttachModel>Fname}"
+    enableEdit="false"
+    visibleEdit="false"
+    enableDelete="{oGlobalModel>/Appr3Editable}"
+    visibleDelete="{oGlobalModel>/Appr3Editable}"
                                     items="{Appr3AttachModel>/}"
                                     maximumFileSize="10"
                                     multiple="true"

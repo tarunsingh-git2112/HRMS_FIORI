@@ -21,6 +21,7 @@ sap.ui.define([
             _onObjectMatched :function(oEvent){
                 var that = this;
                 sap.ui.core.BusyIndicator.show();
+                  this.getView().byId("idBtnApprove").setEnabled(true);
                 var PfLocalMDL = new sap.ui.model.json.JSONModel();
                 PfLocalMDL.setData([]);
                 this.getView().setModel(PfLocalMDL, "PfLocalMDL");
@@ -30,15 +31,17 @@ sap.ui.define([
                 this.getView().setModel(AttachModel, "AttachModel");
 
                 this.Headerdata = [];
-                debugger;
+                // debugger;
                 var ReqId = oEvent.getParameter('arguments').RequestId;
                // var ReqId = "PF2022030119523710331";
                 var PerId = Number(oEvent.getParameter('arguments').PfNo).toString();
                 //var PerId = "10331";
+                //var PerId = "16893";
+                
                 this.getView().getModel("PFGraModel").read("/HEADERSet(Pernr='" + PerId + "',RequestId='" + ReqId + "')", {
                    
                     success: function (oData, response) {
-                       debugger;
+                       // debugger;
                        sap.ui.core.BusyIndicator.hide();
                         this.Headerdata.push(oData);
                         this.getView().getModel("PfLocalMDL").setData(oData); 
@@ -178,7 +181,7 @@ sap.ui.define([
              onUpdatedata: function (value) {
                 var that = this;    
               sap.ui.core.BusyIndicator.show();
-              this.getView().byId("idBtnApprove").setEnabled(false); 
+              this.getView().byId("idBtnApprove").setEnabled(false);
               this.Headerdata[0].RequestStatus = value;
               this.Headerdata[0].RejectionReason = "";
               var oModel = this.getView().getModel("PFGraModel");
@@ -186,7 +189,7 @@ sap.ui.define([
                 oModel.create("/HEADERSet",this.Headerdata[0], {
                     success: function (oData, response) {
                         sap.ui.core.BusyIndicator.hide();
-                        that.getView().byId("idBtnApprove").setEnabled(true);
+                        // that.getView().byId("idBtnApprove").setEnabled(true);
                         sap.m.MessageBox.success(
                             "Request has been Approved", {
                                 title: "Information",
@@ -214,6 +217,7 @@ sap.ui.define([
             onPressRejectcall:function(rejecttxt){
                 var that = this;   
                 sap.ui.core.BusyIndicator.show();
+                this.getView().byId("idBtnApprove").setEnabled(false);
                 var value ="R";
                 this.Headerdata[0].ApprovalStatus = value;
               this.Headerdata[0].RejectionReason = rejecttxt; 
@@ -234,7 +238,8 @@ sap.ui.define([
                           });  
                       }.bind(this),
                   error: function (error, response) {
-                      sap.ui.core.BusyIndicator.hide(); 
+                      sap.ui.core.BusyIndicator.hide();
+                      that.getView().byId("idBtnApprove").setEnabled(true);
                       sap.m.MessageToast.show("Error");
                       var data = JSON.parse(error.responseText);
                       if(data){

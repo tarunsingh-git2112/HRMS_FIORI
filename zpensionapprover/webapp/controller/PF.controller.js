@@ -1,14 +1,14 @@
 sap.ui.define([
-  "sap/ui/core/mvc/Controller",
-  "sap/m/Dialog",
-  "sap/m/Label",
-  "sap/m/Text",
-  "sap/m/TextArea",
-  "sap/m/Button",
-  "sap/m/library",
-  "sap/ui/model/json/JSONModel",
-  "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
-],
+    "sap/ui/core/mvc/Controller",
+    "sap/m/Dialog",
+    "sap/m/Label",
+    "sap/m/Text",
+    "sap/m/TextArea",
+    "sap/m/Button",
+    "sap/m/library",
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
+  ],
   /**
    * @param {typeof sap.ui.core.mvc.Controller} Controller
    */
@@ -37,6 +37,8 @@ sap.ui.define([
       },
       _onObjectMatched: function (oEvent) {
         sap.ui.core.BusyIndicator.show();
+        this.getView().byId("approve").setEnabled(true);
+        this.getView().byId("reject").setEnabled(true);
         var PfLocalMDL = new sap.ui.model.json.JSONModel();
         PfLocalMDL.setData([]);
         this.getView().setModel(PfLocalMDL, "PfLocalMDL");
@@ -50,6 +52,7 @@ sap.ui.define([
         this.getView().setModel(AttachModel, "AttachModel");
 
         this.Headerdata = [];
+        this.aDeletedAttach = [];
         var ReqId = oEvent.getParameter('arguments').RequestId;
 
         var PerId = Number(oEvent.getParameter('arguments').PfNo).toString();
@@ -69,7 +72,11 @@ sap.ui.define([
             var LOPModel = new sap.ui.model.json.JSONModel([]);
             this.getView().setModel(LOPModel, "LOPModel");
             this.getView().getModel("LOPModel").setData(oData.lwp_suspSet.results);
-            var array = [], array1 = [], array2 = [], array3 = [], array4 = [];
+            var array = [],
+              array1 = [],
+              array2 = [],
+              array3 = [],
+              array4 = [];
             for (var i in oData.AttachmentSet.results) {
               switch (oData.AttachmentSet.results[i].ApproverLevel) {
                 case "R":
@@ -127,14 +134,14 @@ sap.ui.define([
             var msg = data.error.message.value;
             sap.m.MessageBox.error(
               ReqId + " - " + msg, {
-              title: "Information",
-              actions: [sap.m.MessageBox.Action.OK],
-              onClose: function (oAction) {
-                // if (oAction === "OK") {
-                //   that.onPressNavbutton();
-                // }
-              }
-            });
+                title: "Information",
+                actions: [sap.m.MessageBox.Action.OK],
+                onClose: function (oAction) {
+                  // if (oAction === "OK") {
+                  //   that.onPressNavbutton();
+                  // }
+                }
+              });
 
           }.bind(this)
 
@@ -256,108 +263,253 @@ sap.ui.define([
         return outDate;
       },
       onUpdatedata: function () {
-        sap.ui.core.BusyIndicator.show();
-        // this.getView().byId("idBtnApprove").setEnabled(false);
-        var SubModel = this.getView().getModel("PfLocalMDL");
-        var jModel = new sap.ui.model.json.JSONModel();
-        var sData = SubModel.getJSON();
-        jModel.setJSON(sData);
-        // jModel.oData.Loans_adv_agSet = this.getView().getModel("oLoansModel").getData();
-        // jModel.oData.lwp_suspSet = this.getView().getModel("LOPModel").getData();
-        // for (let i = 0; i < jModel.oData.headertolwp.results.length; i++) {
-        //   jModel.oData.lwp_suspSet[i].Begda = this.dateForSap(jModel.oData.lwp_suspSet[i].Begda);
-        //   jModel.oData.lwp_suspSet[i].Endda = this.dateForSap(jModel.oData.lwp_suspSet[i].Endda);
-        // }
-        jModel.oData.Dos = new Date(jModel.oData.Dos);
-        jModel.oData.ClaimDate = new Date(jModel.oData.ClaimDate);
-        jModel.oData.Dob = new Date(jModel.oData.Dob);
-        jModel.oData.Doj = new Date(jModel.oData.Doj);
-        jModel.oData.ApplicantDob = new Date(jModel.oData.ApplicantDob);
-        jModel.oData.Deathdate = new Date(jModel.oData.Deathdate);
-        var aItemData = this.getView().byId("idLoansTable").getModel("oLoansModel").getData();
-        jModel.oData.Loans_adv_agSet = aItemData;
-        jModel.oData.RequestStatus = this.status
-
-        var jModel1 = new sap.ui.model.json.JSONModel();
-        var sData1 = this.getView().getModel("LOPModel").getJSON();
-        jModel1.setJSON(sData1);
-        jModel.oData.lwp_suspSet = jModel1.oData;
-        for (let i = 0; i < jModel.oData.lwp_suspSet.length; i++) {
-          jModel.oData.lwp_suspSet[i].Begda = this.dateForSap(jModel.oData.lwp_suspSet[i].Begda);
-          jModel.oData.lwp_suspSet[i].Endda = this.dateForSap(jModel.oData.lwp_suspSet[i].Endda);
-        }
-
-        jModel.oData.ApprovalStatus = this.status;
-        //Attachments
-        //final attachment list - to be pushed with payload
-        // var oModel = this.getView().getModel("AttachmentModel");
-        var level = this.getView().getModel("PfLocalMDL").getProperty("/CurrentApprovalLevel");
-        if (level != 4) {
-          var Model = "Appr" + level + "AttachModel";
-          var oModel = that.getView().getModel(Model);
-          var oModelData = oModel.getData();
-          var aFinalAttachArray = [];
-          for (var k in oModelData) {
+    var that = this;
+    sap.ui.core.BusyIndicator.show();
+    this.getView().byId("approve").setEnabled(false);
+    this.getView().byId("reject").setEnabled(false);
+    // this.getView().byId("idBtnApprove").setEnabled(false);
+ 
+    var SubModel = this.getView().getModel("PfLocalMDL");
+    var jModel = new sap.ui.model.json.JSONModel();
+    var sData = SubModel.getJSON();
+    jModel.setJSON(sData);
+ 
+    jModel.oData.Dos = new Date(jModel.oData.Dos);
+    jModel.oData.ClaimDate = new Date(jModel.oData.ClaimDate);
+    jModel.oData.Dob = new Date(jModel.oData.Dob);
+    jModel.oData.Doj = new Date(jModel.oData.Doj);
+    jModel.oData.ApplicantDob = new Date(jModel.oData.ApplicantDob);
+    jModel.oData.Deathdate = new Date(jModel.oData.Deathdate);
+ 
+    var aItemData = this.getView().byId("idLoansTable").getModel("oLoansModel").getData();
+    jModel.oData.Loans_adv_agSet = aItemData;
+    jModel.oData.RequestStatus = this.status;
+ 
+    var jModel1 = new sap.ui.model.json.JSONModel();
+    var sData1 = this.getView().getModel("LOPModel").getJSON();
+    jModel1.setJSON(sData1);
+    jModel.oData.lwp_suspSet = jModel1.oData;
+    for (let i = 0; i < jModel.oData.lwp_suspSet.length; i++) {
+        jModel.oData.lwp_suspSet[i].Begda = this.dateForSap(jModel.oData.lwp_suspSet[i].Begda);
+        jModel.oData.lwp_suspSet[i].Endda = this.dateForSap(jModel.oData.lwp_suspSet[i].Endda);
+    }
+ 
+    jModel.oData.ApprovalStatus = this.status;
+ 
+    // Attachments
+    // final attachment list - to be pushed with payload
+    var level = this.getView().getModel("PfLocalMDL").getProperty("/CurrentApprovalLevel");
+    var aFinalAttachArray = [];
+    if (level != 4) {
+        var Model = "Appr" + level + "AttachModel";
+        var oModel = that.getView().getModel(Model);
+        var oModelData = oModel.getData()|| [];
+        
+ 
+        // file names that are actually still shown in the upload control
+        var aVisible = null;
+        that.getView().findAggregatedObjects(true, function (c) {
+            return c.isA("sap.m.UploadCollection") ||c.isA("sap.m.upload.UploadSet");
+        }).forEach(function (c) {
+          var oInfo=c.getBinding("items");
+          var bOurs=(oInfo  && oInfo.model===Model) ||
+          c.getItems().some(function(i){return i.getBindingContext(Model);});
+          if(bOurs){
+            aVisible =(aVisible ||[]).concat(c.getItems().map(function(i){
+              return i.getFileName();
+            }));
+          
+            }
+        });
+        console.log("aVisible:",aVisible,"model data:",oModelData);
+ 
+        for (var k in oModelData) {
+            // deleted on screen: do not send it
+            var f=oModelData[k];
+            var sName=f.Fname||f.Ename||f.FileName;
+            var sVal=f.Fdata||f.Edata||f.Value;
+            if (aVisible && aVisible.indexOf(sName) === -1) {
+                continue;
+            }
             var aAttachObj = {
-              Pernr: jModel.oData.Pernr,
-              ReqId: jModel.oData.RequestId,
-              FileName: oModelData[k].Fname,
-              Value: oModelData[k].Fdata,
-              MimeType: oModelData[k].MimeType,
-              ApproverLevel: level
+                Pernr: jModel.oData.Pernr,
+                ReqId: jModel.oData.RequestId,
+                FileName: oModelData[k].Fname,
+                Value: oModelData[k].Fdata,
+                MimeType: oModelData[k].MimeType,
+                ApproverLevel: level
             };
             aFinalAttachArray.push(aAttachObj);
-          }
-          jModel.oData.AttachmentSet = aFinalAttachArray;
-        } else {
-          jModel.oData.AttachmentSet = [];
         }
-        var oModel = this.getView().getModel("PFGraModel");
-
-        oModel.create("/HEADERSet", jModel.oData, {
-          success: function (oData, response) {
+        jModel.oData.AttachmentSet = aFinalAttachArray;
+    } else {
+        jModel.oData.AttachmentSet = [];
+    }
+ 
+   var oPEModel = this.getView().getModel("PFGraModel");
+ 
+    oPEModel.create("/HEADERSet", jModel.oData, {
+        success: function (oData, response) {
             sap.ui.core.BusyIndicator.hide();
-            that.getView().byId("approve").setEnabled(true);
+            // that.getView().byId("approve").setEnabled(true);
             if (this.status === "A") {
-              var sMsg = "Request has been Approved";
+                var sMsg = "Request has been Approved";
             } else {
-              var sMsg = "Request has been Rejected";
+                var sMsg = "Request has been Rejected";
             }
-            sap.m.MessageBox.success(
-              sMsg, {
-              title: "Information",
-              actions: [sap.m.MessageBox.Action.OK],
-              onClose: function (oAction) {
-                if (oAction === "OK") {
-                  that.onPressNavbutton();
+            sap.m.MessageBox.success(sMsg, {
+                title: "Information",
+                actions: [sap.m.MessageBox.Action.OK],
+                onClose: function (oAction) {
+                    if (oAction === "OK") {
+                        that.onPressNavbutton();
+                    }
                 }
-              }
             });
-          }.bind(this),
-          error: function (error, response) {
+        }.bind(this),
+        error: function (error, response) {
             sap.ui.core.BusyIndicator.hide();
             // that.getView().byId("idBtnApprove").setEnabled(true);
+            that.getView().byId("approve").setEnabled(true);
+            that.getView().byId("reject").setEnabled(true);
             sap.m.MessageToast.show("Error");
             var data = JSON.parse(error.responseText);
             if (data) {
-              var Mssg = data.error.message.value;
-              that.onfunctionerror(Mssg);
+                var Mssg = data.error.message.value;
+                that.onfunctionerror(Mssg);
             }
-          }.bind(this)
+        }.bind(this)
+    });
+},
+      // onUpdatedata: function () {
+      //   var that = this;
+      //   sap.ui.core.BusyIndicator.show();
+      //   this.getView().byId("approve").setEnabled(false);
+      //   this.getView().byId("reject").setEnabled(false);
+      //   // this.getView().byId("idBtnApprove").setEnabled(false);
+      //   var SubModel = this.getView().getModel("PfLocalMDL");
+      //   var jModel = new sap.ui.model.json.JSONModel();
+      //   var sData = SubModel.getJSON();
+      //   jModel.setJSON(sData);
+      //   // jModel.oData.Loans_adv_agSet = this.getView().getModel("oLoansModel").getData();
+      //   // jModel.oData.lwp_suspSet = this.getView().getModel("LOPModel").getData();
+      //   // for (let i = 0; i < jModel.oData.headertolwp.results.length; i++) {
+      //   //   jModel.oData.lwp_suspSet[i].Begda = this.dateForSap(jModel.oData.lwp_suspSet[i].Begda);
+      //   //   jModel.oData.lwp_suspSet[i].Endda = this.dateForSap(jModel.oData.lwp_suspSet[i].Endda);
+      //   // }
+      //   jModel.oData.Dos = new Date(jModel.oData.Dos);
+      //   jModel.oData.ClaimDate = new Date(jModel.oData.ClaimDate);
+      //   jModel.oData.Dob = new Date(jModel.oData.Dob);
+      //   jModel.oData.Doj = new Date(jModel.oData.Doj);
+      //   jModel.oData.ApplicantDob = new Date(jModel.oData.ApplicantDob);
+      //   jModel.oData.Deathdate = new Date(jModel.oData.Deathdate);
+      //   var aItemData = this.getView().byId("idLoansTable").getModel("oLoansModel").getData();
+      //   jModel.oData.Loans_adv_agSet = aItemData;
+      //   jModel.oData.RequestStatus = this.status
 
-        });
-      },
+      //   var jModel1 = new sap.ui.model.json.JSONModel();
+      //   var sData1 = this.getView().getModel("LOPModel").getJSON();
+      //   jModel1.setJSON(sData1);
+      //   jModel.oData.lwp_suspSet = jModel1.oData;
+      //   for (let i = 0; i < jModel.oData.lwp_suspSet.length; i++) {
+      //     jModel.oData.lwp_suspSet[i].Begda = this.dateForSap(jModel.oData.lwp_suspSet[i].Begda);
+      //     jModel.oData.lwp_suspSet[i].Endda = this.dateForSap(jModel.oData.lwp_suspSet[i].Endda);
+      //   }
+
+      //   jModel.oData.ApprovalStatus = this.status;
+      //   //Attachments
+      //   //final attachment list - to be pushed with payload
+      //   // var oModel = this.getView().getModel("AttachmentModel");
+      //   var level = this.getView().getModel("PfLocalMDL").getProperty("/CurrentApprovalLevel");  
+      //   if (level != 4) {
+      //     // var Model = "Appr" + level + "AttachModel";
+      //     // var oModel = that.getView().getModel(Model);
+      //     // var oModelData = oModel.getData();
+      //     // var aFinalAttachArray = [];
+      //     // for (var k in oModelData) {
+      //     //   var aAttachObj = {
+      //     //     Pernr: jModel.oData.Pernr,
+      //     //     ReqId: jModel.oData.RequestId,
+      //     //     FileName: oModelData[k].Fname,
+      //     //     Value: oModelData[k].Fdata,
+      //     //     MimeType: oModelData[k].MimeType,
+      //     //     ApproverLevel: level
+      //     //   };
+      //     //   aFinalAttachArray.push(aAttachObj);
+      //     // }
+      //     var Model = "Appr" + level + "AttachModel";
+      //     var oModel = that.getView().getModel(Model);
+      //     var oModelData = oModel.getData();
+      //     var aFinalAttachArray = [];
+
+      //     for (var k in oModelData) {
+
+      //       var aAttachObj = {
+      //         Pernr: jModel.oData.Pernr,
+      //         ReqId: jModel.oData.RequestId,
+      //         FileName: oModelData[k].Fname,
+      //         Value: oModelData[k].Fdata,
+      //         MimeType: oModelData[k].MimeType,
+      //         ApproverLevel: level
+      //       };
+
+      //       aFinalAttachArray.push(aAttachObj);
+      //     }
+
+      //     jModel.oData.AttachmentSet = aFinalAttachArray;
+
+      //     jModel.oData.AttachmentSet = aFinalAttachArray;
+      //   } else {
+      //     jModel.oData.AttachmentSet = [];
+      //   }
+      //   var oModel = this.getView().getModel("PFGraModel");
+
+      //   oModel.create("/HEADERSet", jModel.oData, {
+      //     success: function (oData, response) {
+      //       sap.ui.core.BusyIndicator.hide();
+      //       // that.getView().byId("approve").setEnabled(true);
+      //       if (this.status === "A") {
+      //         var sMsg = "Request has been Approved";
+      //       } else {
+      //         var sMsg = "Request has been Rejected";
+      //       }
+      //       sap.m.MessageBox.success(
+      //         sMsg, {
+      //           title: "Information",
+      //           actions: [sap.m.MessageBox.Action.OK],
+      //           onClose: function (oAction) {
+      //             if (oAction === "OK") {
+      //               that.onPressNavbutton();
+      //             }
+      //           }
+      //         });
+      //     }.bind(this),
+      //     error: function (error, response) {
+      //       sap.ui.core.BusyIndicator.hide();
+      //       // that.getView().byId("idBtnApprove").setEnabled(true);
+      //       that.getView().byId("approve").setEnabled(true);
+      //       that.getView().byId("reject").setEnabled(true);
+      //       sap.m.MessageToast.show("Error");
+      //       var data = JSON.parse(error.responseText);
+      //       if (data) {
+      //         var Mssg = data.error.message.value;
+      //         that.onfunctionerror(Mssg);
+      //       }
+      //     }.bind(this)
+
+      //   });
+      // },
       onfunctionerror: function (mesg) {
         sap.m.MessageBox.error(
           mesg, {
-          title: "Information",
-          actions: [sap.m.MessageBox.Action.OK],
-          onClose: function (oAction) {
-            if (oAction === "OK") {
-              that.onPressNavbutton();
+            title: "Information",
+            actions: [sap.m.MessageBox.Action.OK],
+            onClose: function (oAction) {
+              if (oAction === "OK") {
+                that.onPressNavbutton();
+              }
             }
-          }
-        });
+          });
       },
 
       onChangeFile: function (oEvent) {
@@ -369,82 +521,291 @@ sap.ui.define([
           window.Blob
         ) {
           this.handleFileSelect(oEvent);
-        } else {
-        }
+        } else {}
       },
+      // handleFileSelect: function (evt) {
+      //   //var ftype1;
+      //   var filedata = [];
+      //   var j = 0;
+      //   var files = evt.getParameters().files;
+      //   var oSelf=this;
+      //   this.getView().findAggregatedObjects(true,function(c){
+      //     return c.isA("sap.m.UploadCollection");
+      //   }).forEach(function(c){
+      //     if(!c.data("delBound")){
+      //       c.data("delBound",true);
+      //       c.attachFileDeleted(oSelf.onFileDeleted,oSelf);
+      //       console.log("fileDeleted attached to",c.getId());
+      //     }
+      //   });
+      //   for (var i = 0; i < files.length; i++) {
+      //     let file = files[i];
+      //     let reader = new FileReader();
+      //     let Linum = j;
+      //     let ftype1;
+      //     let fname = file.name;
+      //     let ftype = file.type;
+      //     if (ftype === "image/jpeg") {
+      //       ftype1 = ".JPG";
+      //     } else if (
+      //       ftype ===
+      //       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      //     ) {
+      //       ftype1 = ".xlsx";
+      //     } else if (ftype === "application/kswps") {
+      //       ftype1 = ".PDF";
+      //     } else {
+      //       ftype1 = ftype;
+      //     }
+      //     reader.onload = function (readerEvt) {
+
+      //       var binaryString;
+
+      //       if (!readerEvt) {
+      //         binaryString = reader.content;
+      //       } else {
+      //         binaryString = readerEvt.target.result;
+      //       }
+
+      //       var base64 = btoa(binaryString);
+
+      //       var xfdata = {
+      //         DocumentId: Date.now().toString() + "_" + Linum,
+      //         Linum: Linum.toString(),
+      //         Fname: fname.toString(),
+      //         Ftype: ftype1.toString(),
+      //         Fdata: base64,
+      //         MimeType: ftype
+      //       };
+
+      //       var level = that.getView()
+      //         .getModel("PfLocalMDL")
+      //         .getProperty("/CurrentApprovalLevel");
+
+      //       var Model = "Appr" + level + "AttachModel";
+
+      //       var oModel = that.getView().getModel(Model);
+
+      //       var aData = oModel.getData() || [];
+
+      //       aData.push(xfdata);
+
+      //       oModel.setData(aData);
+
+      //       oModel.refresh(true);
+      //       console.log("after add:",aData.map(function(f){return(f.Fname || "NO NAME")+"|DATA:"+(f.Fdata ? f.Fdata.length:0);}))
+
+      //     };
+      //     // reader.onload = function (readerEvt) {
+      //     //   var binaryString;
+      //     //   if (!readerEvt) {
+      //     //     binaryString = reader.content;
+      //     //   } else {
+      //     //     binaryString = readerEvt.target.result;
+      //     //   }
+      //     //   var base64 = btoa(binaryString);
+      //     //   var xfdata = {
+      //     //     Linum: Linum.toString(),
+      //     //     Fname: fname.toString(),
+      //     //     Ftype: ftype1.toString(),
+      //     //     Fdata: base64,
+      //     //     MimeType: ftype
+      //     //   };
+      //     //   filedata.push(xfdata);
+      //     //   excelContent.push(filedata);
+      //     //   // aUploadedAtttachArray.push(xfdata);
+      //     //   var level = that.getView().getModel("PfLocalMDL").getProperty("/CurrentApprovalLevel");
+      //     //   var Model = "Appr" + level + "AttachModel";
+      //     //   var oModel = that.getView().getModel(Model);
+      //     //   var oModelData = oModel.getData();
+      //     //   oModelData.push(xfdata);
+      //     // };
+      //     if (FileReader.prototype.readAsBinaryString === undefined) {
+      //       FileReader.prototype.readAsBinaryString = function (fileData) {
+      //         var binary = "";
+      //         var pt = this;
+      //         var reader = new FileReader();
+      //         reader.onload = function (readerEvt) {
+      //           var bytes = new Uint8Array(reader.result);
+      //           var length = bytes.byteLength;
+      //           for (var i = 0; i < length; i++) {
+      //             binary += String.fromCharCode(bytes[i]);
+      //           }
+      //           pt.content = binary;
+      //           $(pt).trigger("onload");
+      //         };
+      //         reader.readAsArrayBuffer(fileData);
+      //         excelContent.push(filedata);
+      //       };
+      //     }
+      //     reader.readAsBinaryString(file);
+      //     j = j + 1;
+      //   }
+      // },
+
+      // onFileDeleted: function (oEvent) {
+      //   this.deleteItemById(oEvent.getParameter("documentId"));
+      // },
       handleFileSelect: function (evt) {
-        var ftype1;
-        var filedata = [];
-        var j = 0;
-        var files = evt.getParameters().files;
-        for (var i = 0; i < files.length; i++) {
-          var file = files[i];
-          var reader = new FileReader();
-          var Linum = j;
-          var fname = file.name;
-          var ftype = file.type;
-          if (ftype === "image/jpeg") {
+    var filedata = [];
+    var j = 0;
+    var files = evt.getParameters().files;
+ 
+    for (var i = 0; i < files.length; i++) {
+        let file = files[i];
+        let reader = new FileReader();
+        let Linum = j;
+        let fname = file.name;
+        let ftype = file.type;
+        let ftype1;
+ 
+        if (ftype === "image/jpeg") {
             ftype1 = ".JPG";
-          } else if (
+        } else if (
             ftype ===
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-          ) {
+        ) {
             ftype1 = ".xlsx";
-          } else if (ftype === "application/kswps") {
+        } else if (ftype === "application/kswps") {
             ftype1 = ".PDF";
-          } else {
+        } else {
             ftype1 = ftype;
-          }
-          reader.onload = function (readerEvt) {
+        }
+ 
+        reader.onload = function (readerEvt) {
             var binaryString;
+ 
             if (!readerEvt) {
-              binaryString = reader.content;
+                binaryString = reader.content;
             } else {
-              binaryString = readerEvt.target.result;
+                binaryString = readerEvt.target.result;
             }
+ 
             var base64 = btoa(binaryString);
+ 
             var xfdata = {
-              Linum: Linum.toString(),
-              Fname: fname.toString(),
-              Ftype: ftype1.toString(),
-              Fdata: base64,
-              MimeType: ftype
+                DocumentId: Date.now().toString() + "_" + Linum,
+                Linum: Linum.toString(),
+                Fname: fname.toString(),
+                Ftype: ftype1.toString(),
+                Fdata: base64,
+                MimeType: ftype
             };
-            filedata.push(xfdata);
-            excelContent.push(filedata);
-            // aUploadedAtttachArray.push(xfdata);
-            var level = that.getView().getModel("PfLocalMDL").getProperty("/CurrentApprovalLevel");
+ 
+            var level = that
+                .getView()
+                .getModel("PfLocalMDL")
+                .getProperty("/CurrentApprovalLevel");
+ 
             var Model = "Appr" + level + "AttachModel";
             var oModel = that.getView().getModel(Model);
-            var oModelData = oModel.getData();
-            oModelData.push(xfdata);
-          };
-          if (FileReader.prototype.readAsBinaryString === undefined) {
+            var aData = oModel.getData() || [];
+ 
+            // remove files the user deleted on screen (control keeps them
+            // internally with status "pendingUploadDeleted")
+            var aShown = null;
+            that.getView().findAggregatedObjects(true, function (c) {
+                var o = c.isA && c.isA("sap.m.UploadCollection") && c.getBindingInfo("items");
+                return o && o.model === Model;
+            }).forEach(function (c) {
+                console.log("items status:", c.getItems().map(function (it) {
+                    return it.getFileName() + ":" + it._status;
+                }));
+                aShown = c.getItems().filter(function (it) {
+                    return it._status !== "pendingUploadDeleted";
+                }).map(function (it) {
+                    return it.getFileName();
+                });
+            });
+            if (aShown) {
+                aData = aData.filter(function (f) {
+                    return aShown.indexOf(f.Fname || f.FileName) !== -1;
+                });
+            }
+ 
+            aData.push(xfdata);
+            oModel.setData(aData);
+            oModel.refresh(true);
+ 
+            console.log("after add:", aData.map(function (f) {
+                return (f.Fname || f.FileName) + " | data: " + (f.Fdata ? f.Fdata.length : 0);
+            }));
+        };
+ 
+        if (FileReader.prototype.readAsBinaryString === undefined) {
             FileReader.prototype.readAsBinaryString = function (fileData) {
-              var binary = "";
-              var pt = this;
-              var reader = new FileReader();
-              reader.onload = function (readerEvt) {
-                var bytes = new Uint8Array(reader.result);
-                var length = bytes.byteLength;
-                for (var i = 0; i < length; i++) {
-                  binary += String.fromCharCode(bytes[i]);
-                }
-                pt.content = binary;
-                $(pt).trigger("onload");
-              };
-              reader.readAsArrayBuffer(fileData);
-              excelContent.push(filedata);
+                var binary = "";
+                var pt = this;
+                var reader = new FileReader();
+                reader.onload = function (readerEvt) {
+                    var bytes = new Uint8Array(reader.result);
+                    var length = bytes.byteLength;
+                    for (var i = 0; i < length; i++) {
+                        binary += String.fromCharCode(bytes[i]);
+                    }
+                    pt.content = binary;
+                    $(pt).trigger("onload");
+                };
+                reader.readAsArrayBuffer(fileData);
+                excelContent.push(filedata);
             };
-          }
-          reader.readAsBinaryString(file);
-          j = j + 1;
         }
-      },
+        reader.readAsBinaryString(file);
+        j = j + 1;
+    }
+},
+ 
+// ----------------------------------------------------------------------
+// 2) onFileDeleted - replace the active one (line ~636)
+// ----------------------------------------------------------------------
+onFileDeleted: function (oEvent) {
+    console.log("onFileDeleted fired");
+    var sDocId = oEvent.getParameter("documentId");
+    var oItem = oEvent.getParameter("item");
+    var sName = oItem && oItem.getFileName();
+    var level = this.getView().getModel("PfLocalMDL").getProperty("/CurrentApprovalLevel");
+    var oModel = this.getView().getModel("Appr" + level + "AttachModel");
+ 
+    var aData = (oModel.getData() || []).filter(function (f) {
+        return sDocId ? f.DocumentId !== sDocId : (f.Fname || f.FileName) !== sName;
+    });
+ 
+    oModel.setData(aData);
+    oModel.refresh(true);
+},
+      // onFileDeleted: function (oEvent) {
+      //   debugger;
 
-      onFileDeleted: function (oEvent) {
-        this.deleteItemById(oEvent.getParameter("documentId"));
-      },
+      //   var oItem = oEvent.getParameter("item");
+
+      //   if (!oItem) {
+      //     return;
+      //   }
+
+      //   var oContext = oItem.getBindingContext();
+
+      //   if (!oContext) {
+      //     return;
+      //   }
+
+      //   var sModelName = oContext.getModel().getName();
+
+      //   var oModel = this.getView().getModel(sModelName);
+
+      //   var aData = oModel.getData() || [];
+
+      //   var iIndex = parseInt(
+      //     oContext.getPath().replace("/", ""),
+      //     10
+      //   );
+
+      //   if (iIndex > -1) {
+      //     aData.splice(iIndex, 1);
+      //     oModel.setData(aData);
+      //     oModel.refresh(true);
+      //   }
+      // },
+
 
       onStartUpload: function (oEvent) {
         var oUploadCollection = this.getView().byId("UploadCollection");
@@ -524,9 +885,11 @@ sap.ui.define([
       },
       //Add button - Loans/Advance Table
       _onAddTabRow: function (oEvt) {
-        var aData = this._EmptyModel(), arrFiltered = [],
+        var aData = this._EmptyModel(),
+          arrFiltered = [],
           arrData = this.getView().byId("idLoansTable").getModel('oLoansModel').getData(),
-          oItemsModel = new JSONModel(), sMessage;
+          oItemsModel = new JSONModel(),
+          sMessage;
 
         arrFiltered = arrData.filter(function (val, indx, ares) {
           return val.Account == '';
@@ -545,15 +908,13 @@ sap.ui.define([
       },
       //Loans/Advances item
       _EmptyModel: function (oEvt) {
-        return [
-          {
-            "LoansAdvAg": '',
-            "Comments": '',
-            "Branch": '',
-            "PresentBal": '',
-            "Account": ''
-          }
-        ]
+        return [{
+          "LoansAdvAg": '',
+          "Comments": '',
+          "Branch": '',
+          "PresentBal": '',
+          "Account": ''
+        }]
       },
 
       //initial loading of line items
@@ -568,8 +929,11 @@ sap.ui.define([
 
       //Delete button - Loans/Advance table
       _onDeleteTabrow: function (oEvt) {
-        var arrData = [], arrSelectedPaths = [],
-          oModel = new JSONModel(), index, indx, arrDeleteRecs = [], arrFilteredData = [];
+        var arrData = [],
+          arrSelectedPaths = [],
+          oModel = new JSONModel(),
+          index, indx, arrDeleteRecs = [],
+          arrFilteredData = [];
 
         //calculate index of deleted row
         arrSelectedPaths = this.getView().byId("idLoansTable").getSelectedContextPaths();
@@ -758,8 +1122,8 @@ sap.ui.define([
           var sMessage = "Enter a numeric Value";
           sap.m.MessageBox.error(
             sMessage, {
-            styleClass: bCompact ? "sapUiSizeCompact" : ""
-          });
+              styleClass: bCompact ? "sapUiSizeCompact" : ""
+            });
           oEvent.getSource().setValue(" ");
           oEvent.getSource().setValueState("Error");
         } else {
@@ -785,8 +1149,8 @@ sap.ui.define([
                     var sMessage = "Please Select the type of Loan/Advance"
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     // break;
                     flag = true;
                     return false;
@@ -795,8 +1159,8 @@ sap.ui.define([
                     var sMessage = "Please Select the Branch";
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     flag = true;
                     return false;
 
@@ -805,8 +1169,8 @@ sap.ui.define([
                     var sMessage = "Please Enter the Present balance amount";
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     flag = true;
                     return false;
                   case obj.Account:
@@ -814,8 +1178,8 @@ sap.ui.define([
                     var sMessage = "Please Enter the Account No.";
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     flag = true;
                     return false;
                 }
@@ -849,8 +1213,8 @@ sap.ui.define([
                     var sMessage = "Please Select the type(LWP/Suspension)"
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     // break;
                     flag = true;
                     return false;
@@ -859,8 +1223,8 @@ sap.ui.define([
                     var sMessage = "Please Select the Start date";
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     flag = true;
                     return false;
                   case obj.Endda:
@@ -868,8 +1232,8 @@ sap.ui.define([
                     var sMessage = "Please Enter the End date";
                     sap.m.MessageBox.error(
                       sMessage, {
-                      styleClass: bCompact ? "sapUiSizeCompact" : ""
-                    });
+                        styleClass: bCompact ? "sapUiSizeCompact" : ""
+                      });
                     flag = true;
                     return false;
                 }
@@ -884,8 +1248,8 @@ sap.ui.define([
                 var sMessage = "Start date can't be greater than the end date";
                 sap.m.MessageBox.error(
                   sMessage, {
-                  styleClass: bCompact ? "sapUiSizeCompact" : ""
-                });
+                    styleClass: bCompact ? "sapUiSizeCompact" : ""
+                  });
                 flag = true;
                 return false;
               } else {
