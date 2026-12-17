@@ -5,7 +5,6 @@ sap.ui.define([
   "sap/m/MessageBox",
   'sap/m/Dialog',
   'sap/m/Button',
-  'sap/m/ButtonType',
   'sap/m/Text',
   "sap/m/Label",
   "sap/m/TextArea",
@@ -17,21 +16,22 @@ sap.ui.define([
    * @param {typeof sap.ui.core.mvc.Controller} Controller
    */
 
-  function (Controller, JSONModel, MessageToast, MessageBox, Dialog, Button, ButtonType, Text, Label, TextArea, MobileLibrary, SimpleForm) {
+  function (Controller, JSONModel, MessageToast, MessageBox, Dialog, Button, Text, Label, TextArea, MobileLibrary, SimpleForm) {
     "use strict";
+    var ButtonType = MobileLibrary.ButtonType;
     var oTaxProjMDL, pernr, OtherPernr, that, oDialog1;
     return Controller.extend("zbpensiontaxprojection.controller.TaxProjection", {
       onAfterRendering: function () {
         this.getView().byId("idFull").setVisible(true);
         this.getView().byId("idExitFull").setVisible(false);
         if (sap.ushell) {
-          // var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
-          // pernr = fnGetuser.substring(2, 7);
+          var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
+          pernr = fnGetuser.substring(2, 7);
         }
         else {
           // pernr = "10331";
         }
-        // pernr = "33343";
+         pernr = "33343";
 
         OtherPernr = "";
         this.getEmployeeDetails(pernr, OtherPernr);
