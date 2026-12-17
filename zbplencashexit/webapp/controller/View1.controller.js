@@ -41,9 +41,11 @@ sap.ui.define([
                 }
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 iLoginPernr = fnGetuser.substring(2, 7);
-                // iLoginPernr = "16415";
+                 //iLoginPernr = "16415";
                 // iLoginPernr="35646";
-                // iLoginPernr = "33343";
+                 //iLoginPernr = "33343";
+                iLoginPernr = "32236";
+
                 iSwitchUserPernr = "";
                 sReqId = "";
 
@@ -73,8 +75,10 @@ sap.ui.define([
                 await new Promise((resolve, reject) => {
                     oBackEndModel.read("/PlencashSet(Reqid='',Pernr='" + iPernr1 + "',OtherPernr='" + iPernr2 + "')", {
                         success: function (oData, response) {
+                            console.log("Original Pernr from Backend:", oData.Pernr);
                             oPLExitDetailsMDL.setData(oData);
                             sPernr = oData.Pernr.slice(3);
+                            console.log("sPernr after slice(3):", sPernr);
                             if (oData.RFlag == "X") {
                                 that.getView().byId("idNote").setVisible(true);
                             } else {
@@ -179,10 +183,26 @@ sap.ui.define([
                     this.token = c.getProperty("value");
 
                     this.slug = sPernr + "|" + sReqId + "|" + oModelData.Attachments[k].FileContent.name;
+                    // DEBUG LOGS
+                    console.log("Slug:", this.slug);
+console.log("ReqId:", sReqId);
+console.log("Pernr:", sPernr);
+console.log("File Name:", oModelData.Attachments[k].FileContent.name);
+
+// ====================
+
                     var e = {
                         "x-csrf-token": this.token,
                         slug: this.slug
                     };
+                    // ===== ADD HERE =====
+
+console.log("Headers:", e);
+console.log("Service URL:", oBackEndModel.sServiceUrl + "/AttachmentSet");
+console.log("File Type:", oModelData.Attachments[k].FileContent.type);
+console.log("File Object:", oModelData.Attachments[k].FileContent);
+
+// ====================
                     sap.ui.core.BusyIndicator.show(0);
                     jQuery.ajax({
                         type: "POST",
@@ -201,11 +221,12 @@ sap.ui.define([
                                 // MessageToast.show("Uploaded successfully");
                             }
                         },
+                        
                         error: function (e) {
                             sap.ui.core.BusyIndicator.hide();
                             var o = new DOMParser;
                             var a = o.parseFromString(e.responseText, "application/xml");
-                            sap.m.MessageToast.show(a.documentElement.textContent);
+                            //sap.m.MessageToast.show(a.documentElement.textContent);
                             //d.getView().getModel("ProjectData").getData().Description = "";
                             that.getView().getModel("AttachData").refresh(true);
                         }
@@ -271,7 +292,8 @@ sap.ui.define([
                 } else {
                     oPayload.AttendanceFlag = '';
                 }
-
+                 console.log("Generated ReqId:", sReqId);
+console.log("Payload:", oPayload);
                 oBackEndModel.setUseBatch(true);
                 oBackEndModel.create("/PlencashSet()", oPayload, {
                     success: function (oData, response) {
