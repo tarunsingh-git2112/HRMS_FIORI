@@ -36,8 +36,19 @@ sap.ui.define([
                 }
 
                 this.oDataModel = this.getOwnerComponent().getModel();
-                this.router = this.getOwnerComponent().getRouter(this);
-                this.router.attachRoutePatternMatched(this.handleRouteMatched, this);
+                // this.router = this.getOwnerComponent().getRouter(this);
+                // this.router.attachRoutePatternMatched(this.handleRouteMatched, this);
+
+                this.oDataModel = this.getOwnerComponent().getModel();
+
+this.router = sap.ui.core.UIComponent.getRouterFor(this);
+
+if (this.router) {
+    this.router.attachRoutePatternMatched(
+        this.handleRouteMatched,
+        this
+    );
+}
                 var oModel = sap.ui.getCore().getModel("ProjectData");
                 this.getView().setModel(oModel, "ProjectData");
                 this.getView().getModel("ProjectData").getData().PendingItemsList = [];
