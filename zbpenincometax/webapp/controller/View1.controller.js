@@ -12,8 +12,8 @@ sap.ui.define([
                 var url = window.location.href.split('#')[0];
 
                 if (sap.ui.Device.system.desktop || sap.ui.Device.system.tablet) {
-                    this.getView().getModel("oGlobalModel").setProperty("/Layout", "TwoColumnsMidExpanded"); //intial two column layout
-                    this.getView().getModel("oGlobalModel").setProperty("/visible", true);
+                    // this.getView().getModel("oGlobalModel").setProperty("/Layout", "TwoColumnsMidExpanded"); //intial two column layout
+                    // this.getView().getModel("oGlobalModel").setProperty("/visible", true);
                 } else if (sap.ui.Device.system.phone) {
                     this.getView().getModel("oGlobalModel").setProperty("/Layout", "OneColumn"); //initial one column layout for mobile
                     this.getView().getModel("oGlobalModel").setProperty("/visible", false);
