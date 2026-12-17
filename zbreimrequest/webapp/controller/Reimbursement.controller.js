@@ -1,28 +1,29 @@
 sap.ui.define([
-    "sap/ui/core/mvc/Controller",
-    'sap/ui/model/json/JSONModel',
-    "zbreimrequest/controller/BaseController",
-    "sap/ui/model/Filter",
-    "sap/ui/model/FilterOperator",
-    'sap/m/MessageBox',
-    'sap/m/MessageToast',
-    "sap/ui/core/routing/History",
-    'sap/m/Dialog',
-    'sap/m/Button',
-    'sap/m/ButtonType',
-    'sap/m/Text',
-    "sap/m/Label",
-    "sap/m/TextArea",
-    "sap/m/library",
-    'sap/ui/layout/form/SimpleForm',
-    "../model/formatter",
-],
+        "sap/ui/core/mvc/Controller",
+        'sap/ui/model/json/JSONModel',
+        "zbreimrequest/controller/BaseController",
+        "sap/ui/model/Filter",
+        "sap/ui/model/FilterOperator",
+        'sap/m/MessageBox',
+        'sap/m/MessageToast',
+        "sap/ui/core/routing/History",
+        'sap/m/Dialog',
+        'sap/m/Button',
+        'sap/m/ButtonType',
+        'sap/m/Text',
+        "sap/m/Label",
+        "sap/m/TextArea",
+        "sap/m/library",
+        'sap/ui/layout/form/SimpleForm',
+        "../model/formatter",
+    ],
     /**
-        * @param {typeof sap.ui.core.mvc.Controller} Controller
-        */
+     * @param {typeof sap.ui.core.mvc.Controller} Controller
+     */
     function (Controller, JSONModel, BaseController, Filter, FilterOperator, MessageBox, MessageToast, History, Dialog, Button, ButtonType, Text, Label, TextArea, MobileLibrary, SimpleForm, formatter) {
         "use strict";
-        var that, oDialog1, sEmpID = '', masName, sReimType1, MobileEligibity, monthymotEligiblity, sPernr, ReimbType;
+        var that, oDialog1, sEmpID = '',
+            masName, sReimType1, MobileEligibity, monthymotEligiblity, sPernr, ReimbType;
         return BaseController.extend("zbreimrequest.controller.Reimbursement", {
             formatter: formatter,
             onInit: function () {
@@ -45,21 +46,27 @@ sap.ui.define([
                                     type: "Emphasized",
                                     visible: "{ViewModel>/SubmitBtnVisible}",
                                     press: this._onSubmitBtnPress.bind(this),
-                                    layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
+                                    layoutData: new sap.m.FlexItemData({
+                                        styleClass: "iosButtonSpacing"
+                                    })
                                 }),
                                 new sap.m.Button({
                                     text: "Submit",
                                     type: "Emphasized",
                                     visible: "{ViewModel>/SubmitBtn_FuelLevel0to4Visible}",
                                     press: this._onSubmitBtnPress_FuelLevel0to4.bind(this),
-                                    layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
+                                    layoutData: new sap.m.FlexItemData({
+                                        styleClass: "iosButtonSpacing"
+                                    })
                                 }),
                                 new sap.m.Button({
                                     text: this.getView().getModel("i18n").getProperty("Cancel"),
                                     type: "Ghost",
                                     visible: "{ViewModel>/CancelBtn}",
                                     press: this._onCancelBtnPress.bind(this),
-                                    layoutData: new sap.m.FlexItemData({ styleClass: "iosButtonSpacing" })
+                                    layoutData: new sap.m.FlexItemData({
+                                        styleClass: "iosButtonSpacing"
+                                    })
                                 })
                             ]
                         });
@@ -95,9 +102,9 @@ sap.ui.define([
                 ReimbType = oEvent.getSource().mProperties.text;
                 // Call to OTP triggering
                 var aFilters = [];
-                var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
-                sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                // var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
+                // sPernr = fnGetuser.substring(2, 7);
+                sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -123,9 +130,9 @@ sap.ui.define([
                 ReimbType = oEvent.getSource().mProperties.text;
                 // Call to OTP triggering
                 var aFilters = [];
-                var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
-                sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                // var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
+                // sPernr = fnGetuser.substring(2, 7);
+                 sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -150,9 +157,9 @@ sap.ui.define([
                 ReimbType = oEvent.getSource().mProperties.text;
                 // Call to OTP triggering
                 var aFilters = [];
-                var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
-                sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                // var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
+                // sPernr = fnGetuser.substring(2, 7);
+                sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -179,7 +186,7 @@ sap.ui.define([
                 var aFilters = [];
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -206,7 +213,7 @@ sap.ui.define([
                 var aFilters = [];
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -233,7 +240,7 @@ sap.ui.define([
                 var aFilters = [];
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -261,7 +268,7 @@ sap.ui.define([
                 var aFilters = [];
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -290,7 +297,7 @@ sap.ui.define([
                 var aFilters = [];
                 var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                 sPernr = fnGetuser.substring(2, 7);
-                // sPernr = "25646";
+                 sPernr = "20150";
                 aFilters.push(new Filter("Pernr",
                     FilterOperator.EQ,
                     sPernr
@@ -461,8 +468,7 @@ sap.ui.define([
                                         self.Input2 = sap.ui.getCore().byId("captchacheck").getValue();
                                         if (self.Input1 === "") {
                                             sap.m.MessageBox.error("Please enter the captcha");
-                                        }
-                                        else if (self.Input1 === self.Input2) {
+                                        } else if (self.Input1 === self.Input2) {
                                             sap.m.MessageBox.success("Enter captcha is correct", {
                                                 title: "Success",
                                                 actions: [sap.m.MessageBox.Action.OK],
@@ -488,8 +494,7 @@ sap.ui.define([
                                                     }
                                                 }
                                             });
-                                        }
-                                        else {
+                                        } else {
                                             sap.m.MessageBox.error("Enter captcha is wrong", {
                                                 title: "Error",
                                                 actions: [sap.m.MessageBox.Action.OK],
@@ -635,8 +640,7 @@ sap.ui.define([
                     } else if (ReimbType == "Additional Financial Assistance for PWD") {
                         that._onDisPressData(); //Disability Scheme
                     }
-                }
-                else {
+                } else {
                     sap.m.MessageBox.error("Incorrect OTP", {
                         title: "Error",
                         actions: [sap.m.MessageBox.Action.OK],
@@ -737,8 +741,8 @@ sap.ui.define([
             //Begin of addition of code for TR S4DK902408 - Refresh View/Model upon Re-Month_Year selection
             _onMonthYearSelect: function (oEvt) {
 
-                this.getView().byId("idSubmit").setEnabled(true);  //Added for TR S4DK914338
-                this.getView().byId("idCancel").setEnabled(true);  //Added for TR S4DK914338
+                this.getView().byId("idSubmit").setEnabled(true); //Added for TR S4DK914338
+                this.getView().byId("idCancel").setEnabled(true); //Added for TR S4DK914338
 
                 //probation validation change S4DK904987
                 var sMonthYr = "";
@@ -800,7 +804,7 @@ sap.ui.define([
                     } else if (this._EVBill) {
                         this._onEVReimPressData();
                     } else if (this._RefBill) {
-                        this._onRefPressData();  //Refreshment
+                        this._onRefPressData(); //Refreshment
                     } else if (this._DisBill) {
                         this._onDisPressData(); //Disability Scheme
                     }
@@ -841,7 +845,7 @@ sap.ui.define([
                     this.getView().byId("idFuelTable").getModel("FuelTabModel").setProperty("/0/Amount", '');
                     ViewModel.setProperty("/FuelBillTotalAmt", '');
 
-                }  //end
+                } //end
 
                 if (this._ReqId) {
                     if (this._ReqIdMnthYr !== sMonthYr) {
@@ -883,7 +887,7 @@ sap.ui.define([
                     var fnGetuser = sap.ushell.Container.getService("UserInfo").getUser().getId();
                     sPernr = fnGetuser.substring(2, 7);
 
-                    // sPernr = '30745'; // '99999999'21399'16415' '23918' '19244' '30125' '13043' '17173' '22833' '23754' '25265' '15353' '21920' '16436' '30840';
+                sPernr = '20150'; // '99999999'21399'16415' '23918' '19244' '30125' '13043' '17173' '22833' '23754' '25265' '15353' '21920' '16436' '30840';
                     // sPernr = '16848';
                     // sPernr = '30125';
                     // sPernr = '25801';
@@ -961,8 +965,7 @@ sap.ui.define([
                 } else {
                     var bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length;
                     MessageBox.warning(
-                        "Please select Month-Year!",
-                        {
+                        "Please select Month-Year!", {
                             styleClass: bCompact ? "sapUiSizeCompact" : ""
                         }
                     );
@@ -1040,7 +1043,8 @@ sap.ui.define([
             },
 
             _onReqIdSubmit: function (oEvt) {
-                var aFilters = [], ViewModel = this.getView().getModel("ViewModel"),
+                var aFilters = [],
+                    ViewModel = this.getView().getModel("ViewModel"),
                     sReqId = ViewModel.getProperty("/ReqIdValue").trim();
                 this.getView().setBusy(true);
                 this.getModel().read("/ReimHeadSet( Pernr='99999999',Reqid='" + sReqId + "')", {
@@ -1052,10 +1056,13 @@ sap.ui.define([
             _onReqIdSubmitSuccess: function (oData, Res) {
                 debugger;
                 // this.getView().setBusy(false);
-                var Data = oData, aFilters = [], sReqId;
+                var Data = oData,
+                    aFilters = [],
+                    sReqId;
                 var ViewModel = this.getView().getModel("ViewModel"),
                     aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData(),
-                    object = {}, objects = {};
+                    object = {},
+                    objects = {};
                 // monthymotEligiblity = oData.results[0].Eliamt;
                 ViewModel.setProperty("/Pfno", Data.Pfno);
                 ViewModel.setProperty("/Name", Data.Name);
@@ -1203,7 +1210,8 @@ sap.ui.define([
 
             _onDataBindforRiemItems: function (oData) {
                 var arrData = [],
-                    arrDataItems = oData.results, ind, Newspaper = [],
+                    arrDataItems = oData.results,
+                    ind, Newspaper = [],
                     oModel = new JSONModel(),
                     ViewModel = this.getView().getModel("ViewModel"),
                     CadreType = ViewModel.getProperty("/CadreType"),
@@ -1312,10 +1320,11 @@ sap.ui.define([
             _MessageBoxReimType: function (pMessage, bCompact) {
                 var ViewModel = this.getView().getModel("ViewModel");
                 MessageBox.warning(
-                    pMessage,
-                    {
+                    pMessage, {
                         styleClass: bCompact ? "sapUiSizeCompact" : "",
-                        onClose: function (oAction) { ViewModel.setProperty("/SelectedReimType", ''); }
+                        onClose: function (oAction) {
+                            ViewModel.setProperty("/SelectedReimType", '');
+                        }
                     }
                 );
             },
@@ -1327,6 +1336,7 @@ sap.ui.define([
             },
 
             _Screens: function (pReq) {
+                debugger;
                 var sClaimforPersn = this.getView().byId("bomClaimforPerson").getSelectedKey(),
                     ViewModel = this.getView().getModel("ViewModel"),
                     sReim, aSelectedKey, sMessage, sReimType,
@@ -1463,8 +1473,7 @@ sap.ui.define([
                             ViewModel.setProperty("/ERefButnType", 'Transparent');
                             ViewModel.setProperty("/DisButnType", 'Transparent');
 
-                        }
-                        else if (sReimType === 'Disability') {  // Disability
+                        } else if (sReimType === 'Disability') { // Disability
                             this._FuelBill = false;
                             this._newsPaperBill = false;
                             this._MobileBill = false;
@@ -1505,6 +1514,7 @@ sap.ui.define([
                     //End of addition of code for TR S4DK901963
 
                     if (this._FuelBill) {
+                        debugger;
                         this._onDaysforCalculation();
                         //commenting of code for TR S4DK901746
                         // if (CadreType === 'Level1' && aSelectedKey === 'bomReimb') {
@@ -1554,8 +1564,7 @@ sap.ui.define([
                         else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM' && sDgmFlag != "ZM") && aSelectedKey === 'bomDeclare') {
                             sMessage = "Cannot Claim Declaration Basis!";
                             this._MessageBox(sMessage, bCompact);
-                        }
-                        else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM') && aSelectedKey === 'bomDeclare') {
+                        } else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM') && aSelectedKey === 'bomDeclare') {
                             this._onAgmORDgmOwningVehDeclar();
                         }
                         //end
@@ -1659,24 +1668,21 @@ sap.ui.define([
                             // this._MessageBox(sMessage, bCompact); //commented for TR S4DK901834
                             this._onClaimTypeCadre1to4HMEBillReimb(); //added for TR S4DK901834 - single 'Declaration' screen for all levels
                         }
-                    }
-                    else if (this._RefBill) {
+                    } else if (this._RefBill) {
                         if (aSelectedKey === 'bomReimb') {
                             sMessage = "Cannot Claim Reimbursement Basis!";
                             this._MessageBox(sMessage, bCompact);
                         } else {
                             this._onClaimTypeCadre1to4RefBillReimb();
                         }
-                    }
-                    else if (this._DisBill) {
+                    } else if (this._DisBill) {
                         if (aSelectedKey === 'bomReimb') {
                             sMessage = "Cannot Claim Reimbursement Basis!";
                             this._MessageBox(sMessage, bCompact);
                         } else {
                             this._onClaimTypeCadre1to4DisBillReimb();
                         }
-                    }
-                    else if (this._EVBill) {
+                    } else if (this._EVBill) {
                         this._onDaysforCalculation();
                         if ((CadreType === 'Level1' || CadreType === 'Level98') && aSelectedKey === 'bomReimb') {
                             if (!sProbation) {
@@ -1698,17 +1704,12 @@ sap.ui.define([
                             }
                         } else if ((CadreType === 'Level2' || CadreType === 'Level99') && sDgmFlag === 'DGM' && aSelectedKey === 'bomDeclare') {
                             this._onAgmORDgmOwningVehDeclar();
-                        }
-
-                        else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM' && sDgmFlag != "ZM") && aSelectedKey === 'bomDeclare') {
+                        } else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM' && sDgmFlag != "ZM") && aSelectedKey === 'bomDeclare') {
                             sMessage = "Cannot Claim Declaration Basis!";
                             this._MessageBox(sMessage, bCompact);
-                        }
-                        else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM') && aSelectedKey === 'bomDeclare') {
+                        } else if ((CadreType === 'Level2' || CadreType === 'Level99') && (sDgmFlag !== 'DGM') && aSelectedKey === 'bomDeclare') {
                             this._onAgmORDgmOwningVehDeclar();
-                        }
-
-                        else if (CadreType === 'Level97' && aSelectedKey === 'bomReimb') {
+                        } else if (CadreType === 'Level97' && aSelectedKey === 'bomReimb') {
                             if (!sProbation) {
                                 this._onAgmORDgmOwningVehReim();
                             } else {
@@ -1772,8 +1773,7 @@ sap.ui.define([
                                 ViewModel.setProperty("/LeavesAvailVal", '');
                                 ViewModel.setProperty("/FinalEligbly", '');
                                 ViewModel.setProperty("/DaysCalcVal", '28');
-                            }
-                            else {
+                            } else {
                                 ViewModel.setProperty("/DaysCalcVal", (28 - Number(sLeavesAvail)).toString());
                             }
                         } else {
@@ -2049,6 +2049,18 @@ sap.ui.define([
                     sMessage;
 
 
+                // Debug Logs
+                console.log("===== Eligibility Analysis =====");
+                console.log("EliLit =", Data.EliLit);
+                console.log("Drisalary =", Data.Drisalary);
+                console.log("Drivtot =", Data.Drivtot);
+                console.log("Repmaint =", Data.Repmaint);
+                console.log("LeavAvail =", Data.LeavAvail);
+                console.log("CadreType =", Data.Addl4);
+                console.log("DgmFlag =", Data.Mis7);
+                console.log("===============================");
+
+
                 //commented for TR S4DK901746
                 // if (this._FuelBill && Data.Addl4 == 'Level98') {
                 //     sMessage = "You cannot Claim for Fuel!";
@@ -2195,7 +2207,9 @@ sap.ui.define([
                     //End of addition of code for TR S4DK901522
 
                     if (Data.Addl4 === 'Level2' || Data.Addl4 === 'Level99') {
-                        var oModel = new JSONModel(), object = {}, objects = {},
+                        var oModel = new JSONModel(),
+                            object = {},
+                            objects = {},
                             aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData();
                         object = Object.assign({}, aDeclarData);
                         objects = Object.assign({}, object.Declare);
@@ -2218,9 +2232,11 @@ sap.ui.define([
                     var curDate = new Date(monthSelec.split("-")[0] + "-01-" + monthSelec.split("-")[1]);
 
                     if (ViewModel.getProperty("/SelectedReimType") == 'bomReimb') {
-                        if (Data.Addl4 == "Level1" || Data.Addl4 == "Level2" || Data.Addl4 == "Level20" || Data.Addl4 == "Level97"
-                            || Data.Addl4 == "Level98") {
-                            var oModel = new JSONModel(), object = {}, objects = {},
+                        if (Data.Addl4 == "Level1" || Data.Addl4 == "Level2" || Data.Addl4 == "Level20" || Data.Addl4 == "Level97" ||
+                            Data.Addl4 == "Level98") {
+                            var oModel = new JSONModel(),
+                                object = {},
+                                objects = {},
                                 aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData();
                             object = Object.assign({}, aDeclarData);
                             objects = Object.assign({}, object.Declare);
@@ -2421,7 +2437,9 @@ sap.ui.define([
                     //End of addition of code for TR S4DK901522
 
                     if (Data.Addl4 === 'Level2' || Data.Addl4 === 'Level99') {
-                        var oModel = new JSONModel(), object = {}, objects = {},
+                        var oModel = new JSONModel(),
+                            object = {},
+                            objects = {},
                             aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData();
                         object = Object.assign({}, aDeclarData);
                         objects = Object.assign({}, object.Declare);
@@ -2443,9 +2461,11 @@ sap.ui.define([
                     var curDate = new Date(monthSelec.split("-")[0] + "-01-" + monthSelec.split("-")[1]);
 
                     if (ViewModel.getProperty("/SelectedReimType") == 'bomReimb') {
-                        if (Data.Addl4 == "Level1" || Data.Addl4 == "Level2" || Data.Addl4 == "Level20" || Data.Addl4 == "Level97"
-                            || Data.Addl4 == "Level98") {
-                            var oModel = new JSONModel(), object = {}, objects = {},
+                        if (Data.Addl4 == "Level1" || Data.Addl4 == "Level2" || Data.Addl4 == "Level20" || Data.Addl4 == "Level97" ||
+                            Data.Addl4 == "Level98") {
+                            var oModel = new JSONModel(),
+                                object = {},
+                                objects = {},
                                 aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData();
                             object = Object.assign({}, aDeclarData);
                             objects = Object.assign({}, object.Declare);
@@ -2500,7 +2520,7 @@ sap.ui.define([
                     ViewModel.setProperty("/TypeOfClaim_FuelLevel0to4", false);
                     ViewModel.setProperty("/EVTypeOfClaim_FuelLevel0to4", false);
 
-                    ViewModel.setProperty("/Maxpric", Data.Maxpric);//S4DK904282
+                    ViewModel.setProperty("/Maxpric", Data.Maxpric); //S4DK904282
                 }
                 //End of addition of code for TR S4DK901746
 
@@ -2513,7 +2533,7 @@ sap.ui.define([
                     ViewModel.setProperty("/TypeOfClaim_FuelLevel0to4", true);
                     ViewModel.setProperty("/EVTypeOfClaim_FuelLevel0to4", false);
 
-                    ViewModel.setProperty("/Maxpric", Data.Maxpric);//S4DK904282
+                    ViewModel.setProperty("/Maxpric", Data.Maxpric); //S4DK904282
                 }
 
 
@@ -2558,12 +2578,12 @@ sap.ui.define([
                 debugger;
                 this.getView().setBusy(false);
                 var bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    sMessage = oErr.responseText;  //commented for TR S4DK901702
+                    sMessage = oErr.responseText; //commented for TR S4DK901702
 
-                this.getView().byId("idSubmit").setEnabled(false);  //Added for TR S4DK914338
-                this.getView().byId("idCancel").setEnabled(false);  //Added for TR S4DK914338
+                this.getView().byId("idSubmit").setEnabled(false); //Added for TR S4DK914338
+                this.getView().byId("idCancel").setEnabled(false); //Added for TR S4DK914338
 
-                sMessage = JSON.parse(oErr.responseText).error.innererror.errordetails[0].message;  //Added for TR S4DK901702
+                sMessage = JSON.parse(oErr.responseText).error.innererror.errordetails[0].message; //Added for TR S4DK901702
                 // sMessage = oErr.responseText;
                 this._MessageBox(sMessage, bCompact);
             },
@@ -2571,7 +2591,7 @@ sap.ui.define([
             _onbomVehReadFail: function (oErr) {
                 this.getView().setBusy(false);
                 var bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    sMessage = oErr.responseText;  //commented for TR S4DK901702
+                    sMessage = oErr.responseText; //commented for TR S4DK901702
 
                 this._MessageBox(sMessage, bCompact);
             },
@@ -2609,7 +2629,8 @@ sap.ui.define([
 
             _calNoOfLeaveDays: function (oEvt) { //S4DK905236
                 var aAgmTabData = this.getView().byId("idAGMTable").getModel("AGMTabModel").getData(),
-                    indx, ViewModel = this.getView().getModel("ViewModel"), sTotalDays = 0,
+                    indx, ViewModel = this.getView().getModel("ViewModel"),
+                    sTotalDays = 0,
                     sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     sMessage, sProperty, sAmount, sClaimAmt = 0;
@@ -2657,13 +2678,15 @@ sap.ui.define([
             _onFinalElgbltyCalc1: function (oEvt) {
                 var ViewModel = this.getView().getModel("ViewModel"),
                     sLeavesAvail = ViewModel.getProperty("/LeavesAvailVal"),
-                    sProperty = '/LeavesAvailVal', sDaysNo,
+                    sProperty = '/LeavesAvailVal',
+                    sDaysNo,
                     sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"),
                     sEligbleLitre = ViewModel.getProperty("/ElgbleLitreVal"),
                     sSelectedReimType = ViewModel.getProperty("/SelectedReimType"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     CadreType = ViewModel.getProperty("/CadreType"),
-                    sDgmFalg = ViewModel.getProperty("/DgmFlag"), sDays, sResult,
+                    sDgmFalg = ViewModel.getProperty("/DgmFlag"),
+                    sDays, sResult,
                     sMessage, sFinalElgble, sFinalElgbleDiff, sEligibleAmountperDay;
 
                 this._sDaysNo = sDaysForCalc; // added due to support issue S4DK903472
@@ -2687,10 +2710,12 @@ sap.ui.define([
                     if (sLeavesAvail && parseFloat(sLeavesAvail) > aCompare) { //S4DK906633
                         if (sEligbleLitre) {
                             if (((CadreType === 'Level97' || CadreType === 'Level95') || (CadreType === 'Level2' && sDgmFalg === 'DGM')
-                                //S4DK905236
-                                || (CadreType === 'Level2' && sDgmFalg === 'ZM'))
+                                    //S4DK905236
+                                    ||
+                                    (CadreType === 'Level2' && sDgmFalg === 'ZM'))
                                 //end
-                                && sSelectedReimType === 'bomDeclare') {
+                                &&
+                                sSelectedReimType === 'bomDeclare') {
                                 sEligibleAmountperDay = parseFloat(sEligbleLitre);
                             } else {
                                 // sEligibleAmountperDay = parseFloat(sEligbleLitre) / parseFloat(this._sDaysNo); // S4DK903881
@@ -2703,9 +2728,9 @@ sap.ui.define([
                             ViewModel.setProperty("/FinalEligbly", (sFinalElgble.toFixed(2)).toString());
                         }
                     } else {
-                        if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM')
-                            || (CadreType === 'Level2' && sDgmFalg === 'ZM')
-                        ) && sSelectedReimType === 'bomDeclare') {
+                        if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM') ||
+                                (CadreType === 'Level2' && sDgmFalg === 'ZM')
+                            ) && sSelectedReimType === 'bomDeclare') {
                             // sFinalElgbleDiff = parseFloat(this._sDaysNo) - Number(sLeavesAvail);
                             sFinalElgbleDiff = parseFloat(daysInMonth) - parseFloat(sLeavesAvail); // S4DK903881
                             sResult = (parseFloat(sEligbleLitre) * parseFloat(sFinalElgbleDiff));
@@ -2726,9 +2751,9 @@ sap.ui.define([
                     }
                 } else {
                     // ViewModel.setProperty("/FinalEligbly", '');
-                    if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM')
-                        || (CadreType === 'Level2' && sDgmFalg === 'ZM')
-                    ) && sSelectedReimType === 'bomDeclare') {
+                    if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM') ||
+                            (CadreType === 'Level2' && sDgmFalg === 'ZM')
+                        ) && sSelectedReimType === 'bomDeclare') {
                         // sFinalElgbleDiff = parseFloat(this._sDaysNo) - Number(sLeavesAvail);
                         sFinalElgbleDiff = parseFloat(daysInMonth);
                         sResult = (parseFloat(sEligbleLitre) * parseFloat(sFinalElgbleDiff));
@@ -2763,13 +2788,15 @@ sap.ui.define([
             _onFinalElgbltyCalc: function (oEvt) {
                 var ViewModel = this.getView().getModel("ViewModel"),
                     sLeavesAvail = ViewModel.getProperty("/LeavesAvailVal"),
-                    sProperty = '/LeavesAvailVal', sDaysNo,
+                    sProperty = '/LeavesAvailVal',
+                    sDaysNo,
                     sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"),
                     sEligbleLitre = ViewModel.getProperty("/ElgbleLitreVal"),
                     sSelectedReimType = ViewModel.getProperty("/SelectedReimType"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     CadreType = ViewModel.getProperty("/CadreType"),
-                    sDgmFalg = ViewModel.getProperty("/DgmFlag"), sDays, sResult,
+                    sDgmFalg = ViewModel.getProperty("/DgmFlag"),
+                    sDays, sResult,
                     sMessage, sFinalElgble, sFinalElgbleDiff, sEligibleAmountperDay;
 
                 this._sDaysNo = sDaysForCalc; // added due to support issue S4DK903472
@@ -2784,10 +2811,12 @@ sap.ui.define([
                     if (sLeavesAvail && parseFloat(sLeavesAvail) > 10) {
                         if (sEligbleLitre) {
                             if (((CadreType === 'Level97' || CadreType === 'Level95') || (CadreType === 'Level2' && sDgmFalg === 'DGM')
-                                //S4DK905236
-                                || (CadreType === 'Level2' && sDgmFalg === 'ZM'))
+                                    //S4DK905236
+                                    ||
+                                    (CadreType === 'Level2' && sDgmFalg === 'ZM'))
                                 //end
-                                && sSelectedReimType === 'bomDeclare') {
+                                &&
+                                sSelectedReimType === 'bomDeclare') {
                                 sEligibleAmountperDay = parseFloat(sEligbleLitre);
                             } else {
                                 // sEligibleAmountperDay = parseFloat(sEligbleLitre) / parseFloat(this._sDaysNo); // S4DK903881
@@ -2800,9 +2829,9 @@ sap.ui.define([
                             ViewModel.setProperty("/FinalEligbly", (sFinalElgble.toFixed(2)).toString());
                         }
                     } else {
-                        if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM')
-                            || (CadreType === 'Level2' && sDgmFalg === 'ZM')
-                        ) && sSelectedReimType === 'bomDeclare') {
+                        if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM') ||
+                                (CadreType === 'Level2' && sDgmFalg === 'ZM')
+                            ) && sSelectedReimType === 'bomDeclare') {
                             // sFinalElgbleDiff = parseFloat(this._sDaysNo) - Number(sLeavesAvail);
                             sFinalElgbleDiff = parseFloat(daysInMonth) - parseFloat(sLeavesAvail); // S4DK903881
                             sResult = (parseFloat(sEligbleLitre) * parseFloat(sFinalElgbleDiff));
@@ -2814,9 +2843,9 @@ sap.ui.define([
                     }
                 } else {
                     // ViewModel.setProperty("/FinalEligbly", '');
-                    if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM')
-                        || (CadreType === 'Level2' && sDgmFalg === 'ZM')
-                    ) && sSelectedReimType === 'bomDeclare') {
+                    if (((CadreType === 'Level95' || CadreType === 'Level97') || (CadreType === 'Level2' && sDgmFalg === 'DGM') ||
+                            (CadreType === 'Level2' && sDgmFalg === 'ZM')
+                        ) && sSelectedReimType === 'bomDeclare') {
                         // sFinalElgbleDiff = parseFloat(this._sDaysNo) - Number(sLeavesAvail);
                         sFinalElgbleDiff = parseFloat(daysInMonth) - parseFloat(sLeavesAvail); // S4DK903881
                         sResult = (parseFloat(sEligbleLitre) * parseFloat(sFinalElgbleDiff));
@@ -2861,10 +2890,13 @@ sap.ui.define([
 
             _onExpenseIncuredChange: function (oEvt) {
                 var aAgmTabData = this.getView().byId("idAGMTable").getModel("AGMTabModel").getData(),
-                    indx, ViewModel = this.getView().getModel("ViewModel"), sTotalDays = 0, sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"),
+                    indx, ViewModel = this.getView().getModel("ViewModel"),
+                    sTotalDays = 0,
+                    sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     sEligbleprDay = ViewModel.getProperty("/ElgbleLitreValDeclare"),
-                    sMessage, oVal = oEvt.getSource().getValue(), sProperty, sAmount, sClaimAmt = 0;
+                    sMessage, oVal = oEvt.getSource().getValue(),
+                    sProperty, sAmount, sClaimAmt = 0;
 
                 var validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
@@ -2920,8 +2952,7 @@ sap.ui.define([
 
                 if (Number(MobileEligibity) < Number(oVal)) {
                     this.getView().byId("idSancAmt").setValue(parseFloat(MobileEligibity).toFixed(2));
-                }
-                else {
+                } else {
                     this.getView().byId("idSancAmt").setValue(parseFloat(oVal).toFixed(2));
                 }
             },
@@ -2989,8 +3020,7 @@ sap.ui.define([
                 } else if (this._RefBill) {
                     sReimType = 'Refreshment'
                     sAmtclaim = ViewModel.getProperty("/Amount_FuelLevel0to4");
-                }
-                else if (this._DisBill) {
+                } else if (this._DisBill) {
                     sReimType = 'Disability'
                     sAmtclaim = ViewModel.getProperty("/Amount_FuelLevel0to4");
                 }
@@ -3046,8 +3076,11 @@ sap.ui.define([
 
 
                 debugger;
-                var oDataResult = {}, oReimHeadData = {}, aReimItemData = [],
-                    ViewModel = this.getView().getModel("ViewModel"), snotApplforMnth,
+                var oDataResult = {},
+                    oReimHeadData = {},
+                    aReimItemData = [],
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    snotApplforMnth,
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     sDeclarChkBox = ViewModel.getProperty("/CheckBoxDeclar"),
                     sSelecetedVehTyp = ViewModel.getProperty("/SelecetedVehTyp"),
@@ -3055,7 +3088,9 @@ sap.ui.define([
                     sCadreType = ViewModel.getProperty("/CadreType"),
                     sClaiMType = ViewModel.getProperty("/SelectedReimType"),
                     sDgmFalg = ViewModel.getProperty("/DgmFlag"),
-                    index, arrData = [], atabData = [], sVehTyp, sAddl1, sMessage;
+                    index, arrData = [],
+                    atabData = [],
+                    sVehTyp, sAddl1, sMessage;
                 snotApplforMnth = ViewModel.getProperty("/NotApplicbleforMonth");
                 if (this._FuelBill) {
 
@@ -3120,7 +3155,8 @@ sap.ui.define([
 
                     if ((sCadreType == 'Level2' || sCadreType == 'Level99') && sClaiMType == 'bomReimb') {
                         var aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData(),
-                            indx, object = {}, objects = {};
+                            indx, object = {},
+                            objects = {};
                         object = Object.assign({}, aDeclarData);
                         objects = Object.assign({}, object.Declare);
                         var Outmaj1 = ViewModel.getProperty("/Outmaj1"),
@@ -3189,7 +3225,8 @@ sap.ui.define([
                     }
                     if ((sCadreType === 'Level95' || sCadreType === 'Level97') || (sCadreType === 'Level2' && sDgmFalg === 'DGM' && sClaiMType === 'bomDeclare')
                         //S4DK905015 support issue for adding dgmflag != ZM
-                        || (sCadreType === 'Level2' && sDgmFalg === 'ZM' && sClaiMType === 'bomDeclare')) {
+                        ||
+                        (sCadreType === 'Level2' && sDgmFalg === 'ZM' && sClaiMType === 'bomDeclare')) {
                         //end
 
                         if (sClaiMType === 'bomDeclare') { //S4DK905613
@@ -3206,7 +3243,8 @@ sap.ui.define([
 
                         if (sClaiMType === 'bomDeclare') { //S4DK905613
                             //S4DK905236 last day
-                            var cCount = 0, addn = 0;
+                            var cCount = 0,
+                                addn = 0;
                             for (var z = 0; z < atabData.length; z++) {
                                 if (atabData[z].Billno == "") {
                                     cCount++;
@@ -3343,7 +3381,8 @@ sap.ui.define([
 
                     if ((sCadreType == 'Level2' || sCadreType == 'Level99') && sClaiMType == 'bomReimb') {
                         var aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData(),
-                            indx, object = {}, objects = {};
+                            indx, object = {},
+                            objects = {};
                         object = Object.assign({}, aDeclarData);
                         objects = Object.assign({}, object.Declare);
                         var Outmaj1 = ViewModel.getProperty("/Outmaj1"),
@@ -3412,7 +3451,8 @@ sap.ui.define([
                     }
                     if ((sCadreType === 'Level95' || sCadreType === 'Level97') || (sCadreType === 'Level2' && sDgmFalg === 'DGM' && sClaiMType === 'bomDeclare')
                         //S4DK905015 support issue for adding dgmflag != ZM
-                        || (sCadreType === 'Level2' && sDgmFalg === 'ZM' && sClaiMType === 'bomDeclare')) {
+                        ||
+                        (sCadreType === 'Level2' && sDgmFalg === 'ZM' && sClaiMType === 'bomDeclare')) {
                         //end
 
                         if (sClaiMType === 'bomDeclare') { //S4DK905613
@@ -3429,7 +3469,8 @@ sap.ui.define([
 
                         if (sClaiMType === 'bomDeclare') { //S4DK905613
                             //S4DK905236 last day
-                            var cCount = 0, addn = 0;
+                            var cCount = 0,
+                                addn = 0;
                             for (var z = 0; z < atabData.length; z++) {
                                 if (atabData[z].Billno == "") {
                                     cCount++;
@@ -3796,7 +3837,8 @@ sap.ui.define([
 
                 aReimItemData = arrData;
                 oReimHeadData.ReimitemSet = aReimItemData;
-                arrData = []; atabData = [], aReimItemData = [];
+                arrData = [];
+                atabData = [], aReimItemData = [];
                 debugger;
 
                 if ((sDeclarChkBox && !snotApplforMnth && !this._FuelBill) || (this._FuelBill && sDeclarChkBox && oReimHeadData.Addl1 === 'D' && !snotApplforMnth) ||
@@ -3843,8 +3885,7 @@ sap.ui.define([
 
             _MessageBox: function (pMessage, bCompact) {
                 MessageBox.warning(
-                    pMessage,
-                    {
+                    pMessage, {
                         styleClass: bCompact ? "sapUiSizeCompact" : "",
                         // ,
                         // onClose: function (oAction) { ViewModel.setProperty("/SelectedReimType", ''); }
@@ -3854,8 +3895,7 @@ sap.ui.define([
             _MessageBox1: function (pMessage, bCompact) {
                 var that = this;
                 MessageBox.warning(
-                    pMessage,
-                    {
+                    pMessage, {
                         styleClass: bCompact ? "sapUiSizeCompact" : "",
                         onClose: function (sAction) {
                             if (sAction === "OK") {
@@ -3869,19 +3909,23 @@ sap.ui.define([
             _onDelcareValChange: function (oEvent) {
                 debugger;
                 var aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData(),
-                    indx, object = {}, objects = {}, bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
+                    indx, object = {},
+                    objects = {},
+                    bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     sMessage, sTotal, dasysForCalc, sDay1, sDay2, sDay3, ViewModel = this.getView().getModel("ViewModel"),
                     sDriveSal = ViewModel.getProperty("/Drisalary"),
                     sAddWrkValue = ViewModel.getProperty("/AddWrkValue"),
                     sAddWrkValueTot = ViewModel.getProperty("/AddWrkValueTot"),
                     VehPersonalUse = ViewModel.getProperty("/VehPersonalUse"),
                     sMonthYr = ViewModel.getProperty("/MonthYearVal"),
-                    sMonth = sMonthYr.split("-")[0], calcDays, calcDaysExtra,
+                    sMonth = sMonthYr.split("-")[0],
+                    calcDays, calcDaysExtra,
                     MobileRechAmt = ViewModel.getProperty("/MobileRechAmt"),
                     WashingAllwnceLmt = ViewModel.getProperty("/WashingAllwnceLmt"),
                     FuelBillTotalAmt = ViewModel.getProperty("/FuelBillTotalAmt"),
                     RepairsMaintLmt = ViewModel.getProperty("/RepairsMaintLmt"),
-                    sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"), sDate, pDate;
+                    sDaysForCalc = ViewModel.getProperty("/DaysCalcVal"),
+                    sDate, pDate;
 
                 var Outmaj1 = ViewModel.getProperty("/Outmaj1"),
                     Outmaj2 = ViewModel.getProperty("/Outmaj2"),
@@ -4282,8 +4326,7 @@ sap.ui.define([
                 this.getView().setBusy(false);
                 if (oEvt.Msgtyp === 'S') {
                     MessageBox.success(
-                        "Request" + ' ' + oEvt.Reqid + ' ' + "Created!",
-                        {
+                        "Request" + ' ' + oEvt.Reqid + ' ' + "Created!", {
                             styleClass: bCompact ? "sapUiSizeCompact" : "",
                             onClose: function (sAction) {
                                 if (that._FuelBill) {
@@ -4306,11 +4349,9 @@ sap.ui.define([
                             }
                         }
                     );
-                }
-                else if (oEvt.Msgtyp === 'W') {
+                } else if (oEvt.Msgtyp === 'W') {
                     MessageBox.error(
-                        "The CBS system is down.Kindly try after sometime",
-                        {
+                        "The CBS system is down.Kindly try after sometime", {
                             styleClass: bCompact ? "sapUiSizeCompact" : "",
                             onClose: function (sAction) {
                                 if (that._FuelBill) {
@@ -4333,11 +4374,9 @@ sap.ui.define([
                             }
                         }
                     );
-                }
-                else if ((oEvt.Msgtyp === 'E')) {
+                } else if ((oEvt.Msgtyp === 'E')) {
                     MessageBox.error(
-                        "User cannot apply multiple requests in a month!",
-                        {
+                        "User cannot apply multiple requests in a month!", {
                             styleClass: bCompact ? "sapUiSizeCompact" : "",
                             onClose: function (sAction) {
                                 if (that._FuelBill) {
@@ -4360,8 +4399,7 @@ sap.ui.define([
                             }
                         }
                     );
-                }
-                else {
+                } else {
                     this._onbomSubmitReqCreateFail.bind(this);
                 }
             },
@@ -4381,58 +4419,52 @@ sap.ui.define([
 
 
             _AGMEmptyModel: function (oEvt) {
-                return [
-                    {
-                        "Billno": '',
-                        "Litre": '',
-                        "Rate": '',
-                        "Amount": ''
-                    }
-                ]
+                return [{
+                    "Billno": '',
+                    "Litre": '',
+                    "Rate": '',
+                    "Amount": ''
+                }]
             },
 
             _FuelEmptyModel: function (oEvt) {
-                return [
-                    {
-                        "Billno": '',
-                        "Billdate": '',
-                        "Litre": '',
-                        "Rate": '',
-                        "Amount": ''
-                    }
-                ]
+                return [{
+                    "Billno": '',
+                    "Billdate": '',
+                    "Litre": '',
+                    "Rate": '',
+                    "Amount": ''
+                }]
             },
 
             _NewsPaperEmptyModel: function (oEvt) {
                 // commented for TR S4DK904593 and hard-coding the values of Newspaper in view - combobox
 
                 //added for TR S4DK904593
-                return [
-                    {
-                        "Billno": '',
-                        "Billdate": '',
-                        "Newspaper": '',
-                        "Amount": ''
-                    }
-                ]
+                return [{
+                    "Billno": '',
+                    "Billdate": '',
+                    "Newspaper": '',
+                    "Amount": ''
+                }]
             },
 
             _MobileEmptyModel: function (oEvt) {
-                return [
-                    {
-                        "Billno": '',
-                        "Billdate": '',
-                        "Amount": ''
-                    }
-                ]
+                return [{
+                    "Billno": '',
+                    "Billdate": '',
+                    "Amount": ''
+                }]
             },
 
             _onAddNewsPaperTabRow: function (oEvt) {
-                var aNewsPaperTabData = this._NewsPaperEmptyModel(), arrFiltered = [],
+                var aNewsPaperTabData = this._NewsPaperEmptyModel(),
+                    arrFiltered = [],
                     ViewModel = this.getView().getModel("ViewModel"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     arrData = this.getView().byId("idNewsPaperTable").getModel('NewsPaperTabModel').getData(),
-                    oNewsPaperModel = new JSONModel(), sMessage;
+                    oNewsPaperModel = new JSONModel(),
+                    sMessage;
 
                 arrFiltered = arrData.filter(function (val, indx, ares) {
                     return val.Billno == '';
@@ -4450,10 +4482,12 @@ sap.ui.define([
             },
 
             _onAddMobileTabRow: function (oEvt) {
-                var aMobileData = this._MobileEmptyModel(), arrFiltered = [],
+                var aMobileData = this._MobileEmptyModel(),
+                    arrFiltered = [],
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     arrData = this.getView().byId("idMobileBillTable").getModel('MobileTabModel').getData(),
-                    oMobileModel = new JSONModel(), sMessage;
+                    oMobileModel = new JSONModel(),
+                    sMessage;
 
                 arrFiltered = arrData.filter(function (val, indx, ares) {
                     return val.Billno == '';
@@ -4469,10 +4503,12 @@ sap.ui.define([
             },
 
             _onAddFuelTabRow: function (oEvt) {
-                var aFuelData = this._FuelEmptyModel(), arrFiltered = [],
+                var aFuelData = this._FuelEmptyModel(),
+                    arrFiltered = [],
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     arrData = this.getView().byId("idFuelTable").getModel('FuelTabModel').getData(),
-                    oFuelModel = new JSONModel(), sMessage;
+                    oFuelModel = new JSONModel(),
+                    sMessage;
 
                 arrFiltered = arrData.filter(function (val, indx, ares) {
                     return val.Billno == '';
@@ -4490,10 +4526,12 @@ sap.ui.define([
             },
 
             _onAddAGMTabRow: function (oEvt) {
-                var aAGMData = this._AGMEmptyModel(), arrFiltered = [],
+                var aAGMData = this._AGMEmptyModel(),
+                    arrFiltered = [],
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     arrData = this.getView().byId("idAGMTable").getModel('AGMTabModel').getData(),
-                    oAGMModel = new JSONModel(), sMessage;
+                    oAGMModel = new JSONModel(),
+                    sMessage;
 
                 arrFiltered = arrData.filter(function (val, indx, ares) {
                     return val.Billno == '';
@@ -4525,18 +4563,29 @@ sap.ui.define([
             },
 
             _onDeleteRow: function (oEvt) {
-                var arrData = [], arrSelectedPaths = [],
-                    oModel = new JSONModel(), index, indx, arrDeleteRecs = [], arrFinalData = [], arrFilteredData = [],
+                var arrData = [],
+                    arrSelectedPaths = [],
+                    oModel = new JSONModel(),
+                    index, indx, arrDeleteRecs = [],
+                    arrFinalData = [],
+                    arrFilteredData = [],
                     ViewModel = this.getView().getModel("ViewModel"),
-                    sDgmFalg = ViewModel.getProperty("/DgmFlag"), sTotal = 0, stotal = 0, m,
-                    aSelectedKey = ViewModel.getProperty("/SelectedReimType"), object = {}, objects = {},
-                    sSalesProc = ViewModel.getProperty("/NewsSalesProceed"), sNewsAmt,
-                    sCadreType = ViewModel.getProperty("/CadreType"), oModelDecl = new JSONModel(),
+                    sDgmFalg = ViewModel.getProperty("/DgmFlag"),
+                    sTotal = 0,
+                    stotal = 0,
+                    m,
+                    aSelectedKey = ViewModel.getProperty("/SelectedReimType"),
+                    object = {},
+                    objects = {},
+                    sSalesProc = ViewModel.getProperty("/NewsSalesProceed"),
+                    sNewsAmt,
+                    sCadreType = ViewModel.getProperty("/CadreType"),
+                    oModelDecl = new JSONModel(),
                     aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData();
 
                 if (this._FuelBill) {
-                    if ((sCadreType === 'Level95' || sCadreType === 'Level97') || (sCadreType === 'Level2' && sDgmFalg === 'DGM' && aSelectedKey === 'bomDeclare')
-                        || (sCadreType === 'Level2' && sDgmFalg === 'ZM' && aSelectedKey === 'bomDeclare')) {
+                    if ((sCadreType === 'Level95' || sCadreType === 'Level97') || (sCadreType === 'Level2' && sDgmFalg === 'DGM' && aSelectedKey === 'bomDeclare') ||
+                        (sCadreType === 'Level2' && sDgmFalg === 'ZM' && aSelectedKey === 'bomDeclare')) {
                         arrSelectedPaths = this.getView().byId("idAGMTable").getSelectedContextPaths();
                         arrData = this.getView().byId("idAGMTable").getModel('AGMTabModel').getData();
                     } else {
@@ -4586,8 +4635,8 @@ sap.ui.define([
                     oModelDecl.setData(aDeclarData);
                     this.getView().byId("idbomDeclaration").setModel(oModelDecl, 'DeclarationModel');
 
-                    if ((sCadreType === 'Level95' || sCadreType === 'Level97') || (sCadreType === 'Level2' && sDgmFalg === 'DGM' && aSelectedKey === 'bomDeclare')
-                        || (sCadreType === 'Level2' && sDgmFalg === 'ZM' && aSelectedKey === 'bomDeclare')) {
+                    if ((sCadreType === 'Level95' || sCadreType === 'Level97') || (sCadreType === 'Level2' && sDgmFalg === 'DGM' && aSelectedKey === 'bomDeclare') ||
+                        (sCadreType === 'Level2' && sDgmFalg === 'ZM' && aSelectedKey === 'bomDeclare')) {
                         this.getView().byId("idAGMTable").setModel(oModel, 'AGMTabModel');
                         ViewModel.setProperty("/AGMBillTotalAmt", sTotal.toFixed(2));
                     } else {
@@ -4628,8 +4677,7 @@ sap.ui.define([
                         sTotal = parseFloat(sTotal) + parseFloat(arrData[m].Amount);
                     }
                     ViewModel.setProperty("/MobileBillTotalAmt", sTotal.toFixed(2));
-                }
-                else if (this._DisBill) { // Disability
+                } else if (this._DisBill) { // Disability
                     this.getView().byId("idMobileBillTable").setModel(oModel, 'MobileTabModel');
                     for (m = 0; m < arrData.length; m++) {
                         sTotal = parseFloat(sTotal) + parseFloat(arrData[m].Amount);
@@ -4670,10 +4718,13 @@ sap.ui.define([
             },
 
             _onNewsPaperAmtChange: function (oEvt) {
-                var sNewsAmt = oEvt.getSource().getValue(), index, stotal = 0, sNewsAmt = 0,
+                var sNewsAmt = oEvt.getSource().getValue(),
+                    index, stotal = 0,
+                    sNewsAmt = 0,
                     ViewModel = this.getView().getModel("ViewModel"),
                     sSalesProc = ViewModel.getProperty("/NewsSalesProceed"),
-                    oVal = oEvt.getSource().getValue(), sProperty,
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty,
                     arrData = this.getView().byId("idNewsPaperTable").getModel('NewsPaperTabModel').getData();
 
                 var validation = this._onNumericValidation(oVal, sProperty);
@@ -4742,15 +4793,15 @@ sap.ui.define([
 
                 if (Number(MobileEligibity) < Number(sNewsAmt)) {
                     this.getView().byId("idSancAmt").setValue(parseFloat(MobileEligibity).toFixed(2));
-                }
-                else {
+                } else {
                     this.getView().byId("idSancAmt").setValue(parseFloat(sNewsAmt).toFixed(2));
                 }
 
             },
 
             _onChangeRate: function (oEvt) {
-                var oVal = oEvt.getSource().getValue(), sProperty;
+                var oVal = oEvt.getSource().getValue(),
+                    sProperty;
 
                 var validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
@@ -4762,13 +4813,17 @@ sap.ui.define([
 
             _onChangeLitre: function (oEvt) {
                 var ViewModel = this.getView().getModel("ViewModel"),
-                    sSelecetedVehTyp = ViewModel.getProperty("/SelecetedVehTyp"), indx,
+                    sSelecetedVehTyp = ViewModel.getProperty("/SelecetedVehTyp"),
+                    indx,
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
                     sMessage, sTotal = 0,
                     oModel = new JSONModel(),
                     arrData = this.getView().byId("idFuelTable").getModel('FuelTabModel').getData(),
-                    oVal = oEvt.getSource().getValue(), sProperty,
-                    Maxpric = ViewModel.getProperty("/Maxpric"), object = {}, objects = {},
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty,
+                    Maxpric = ViewModel.getProperty("/Maxpric"),
+                    object = {},
+                    objects = {},
                     aDeclarData = this.getView().byId("idbomDeclaration").getModel("DeclarationModel").getData();
                 var validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
@@ -4846,9 +4901,11 @@ sap.ui.define([
             },
 
             _onMobileBillValueChange: function (oEvt) {
-                var index, sMessage, stotal = 0, ViewModel = this.getView().getModel("ViewModel"),
+                var index, sMessage, stotal = 0,
+                    ViewModel = this.getView().getModel("ViewModel"),
                     arrData = this.getView().byId("idMobileBillTable").getModel('MobileTabModel').getData(),
-                    oVal = oEvt.getSource().getValue(), sProperty;
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty;
 
                 var validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
@@ -4876,17 +4933,18 @@ sap.ui.define([
 
                 if (Number(MobileEligibity) < Number(oVal)) {
                     this.getView().byId("idSancAmt").setValue(parseFloat(MobileEligibity).toFixed(2));
-                }
-                else {
+                } else {
                     this.getView().byId("idSancAmt").setValue(parseFloat(oVal).toFixed(2));
                 }
 
             },
 
             _onAGMBillValueChange: function (oEvt) {
-                var index, stotal = 0, ViewModel = this.getView().getModel("ViewModel"),
+                var index, stotal = 0,
+                    ViewModel = this.getView().getModel("ViewModel"),
                     arrData = this.getView().byId("idAGMTable").getModel('AGMTabModel').getData(),
-                    oVal = oEvt.getSource().getValue(), sProperty;
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty;
 
                 var validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
@@ -4929,10 +4987,11 @@ sap.ui.define([
 
                 if (parseInt(sMonthYr.split('-')[0]) !== parseInt(pDateVal.split('.')[1]) || parseInt(sMonthYr.split('-')[1]) !== parseInt(pDateVal.split('.')[2])) {
                     MessageBox.warning(
-                        "Please select the correct Month and Year as per above selection!",
-                        {
+                        "Please select the correct Month and Year as per above selection!", {
                             styleClass: bCompact ? "sapUiSizeCompact" : "",
-                            onClose: function (sAction) { sVal.setValue(''); }
+                            onClose: function (sAction) {
+                                sVal.setValue('');
+                            }
                         }
                     );
                 }
@@ -4942,7 +5001,8 @@ sap.ui.define([
                 var ViewModel = this.getView().getModel("ViewModel"),
                     stotal = ViewModel.getProperty("/NewsTotalAmt"),
                     sSalesProc = oEvt.getSource().getValue(),
-                    oVal = oEvt.getSource().getValue(), sProperty,
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty,
                     stotal = stotal == "" ? 0 : stotal; //S4DK904282
 
 
@@ -4979,14 +5039,14 @@ sap.ui.define([
 
                 if (Number(MobileEligibity) < Number(aFinalNetAmount)) {
                     this.getView().byId("idSancAmt").setValue(parseFloat(MobileEligibity).toFixed(2));
-                }
-                else {
+                } else {
                     this.getView().byId("idSancAmt").setValue(parseFloat(aFinalNetAmount).toFixed(2));
                 }
             },
 
             _onClaimTypeCadre0to4Reimb: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
                 ViewModel.setProperty("/DateRangeSelct", true);
@@ -5046,7 +5106,8 @@ sap.ui.define([
             },
 
             _onClaimTypeCadre0to4ReimbEV: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
                 ViewModel.setProperty("/DateRangeSelct", true);
@@ -5177,7 +5238,8 @@ sap.ui.define([
             },
 
             _onClaimTypeCadre1to4NewsPaperDeclar: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
                 ViewModel.setProperty("/DateRangeSelct", true);
@@ -5194,7 +5256,8 @@ sap.ui.define([
             _onClaimTypeCadre1to4InternetBillReimb: function (pClaimforPersn) {
                 var sRefNoValue = this.getView().getModel('ViewModel').getProperty("/RefNoValue"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    ViewModel = this.getView().getModel("ViewModel"), sText, sMessage,
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    sText, sMessage,
                     sMonthYr = ViewModel.getProperty("/MonthYearVal"),
                     sClaimforPersn = this.getView().byId("bomClaimforPerson").getSelectedKey();
 
@@ -5254,7 +5317,8 @@ sap.ui.define([
             _onClaimTypeCadre1to4HMEBillReimb: function (pClaimforPersn) {
                 var sRefNoValue = this.getView().getModel('ViewModel').getProperty("/RefNoValue"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    ViewModel = this.getView().getModel("ViewModel"), sText, sMessage,
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    sText, sMessage,
                     sMonthYr = ViewModel.getProperty("/MonthYearVal"),
                     sClaimforPersn = this.getView().byId("bomClaimforPerson").getSelectedKey();
 
@@ -5315,7 +5379,8 @@ sap.ui.define([
             _onClaimTypeCadre1to4RefBillReimb: function (pClaimforPersn) {
                 var sRefNoValue = this.getView().getModel('ViewModel').getProperty("/RefNoValue"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    ViewModel = this.getView().getModel("ViewModel"), sText, sMessage,
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    sText, sMessage,
                     sMonthYr = ViewModel.getProperty("/MonthYearVal"),
                     sClaimforPersn = this.getView().byId("bomClaimforPerson").getSelectedKey();
 
@@ -5375,7 +5440,8 @@ sap.ui.define([
             _onClaimTypeCadre1to4DisBillReimb: function (pClaimforPersn) {
                 var sRefNoValue = this.getView().getModel('ViewModel').getProperty("/RefNoValue"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    ViewModel = this.getView().getModel("ViewModel"), sText, sMessage,
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    sText, sMessage,
                     sMonthYr = ViewModel.getProperty("/MonthYearVal"),
                     sClaimforPersn = this.getView().byId("bomClaimforPerson").getSelectedKey();
 
@@ -5436,7 +5502,8 @@ sap.ui.define([
             _onClaimTypeCadre1to4MobileBillReimb: function (pClaimforPersn) {
                 var sRefNoValue = this.getView().getModel('ViewModel').getProperty("/RefNoValue"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    ViewModel = this.getView().getModel("ViewModel"), sText, sMessage,
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    sText, sMessage,
                     sMonthYr = ViewModel.getProperty("/MonthYearVal"),
                     sClaimforPersn = this.getView().byId("bomClaimforPerson").getSelectedKey();
 
@@ -5506,7 +5573,8 @@ sap.ui.define([
             },
 
             _onClaimTypeCadre0to4DeclarEV: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText,
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText,
                     eligbltyDeclre = ViewModel.getProperty("/ElgbleLitreValDeclare");
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
@@ -5550,7 +5618,8 @@ sap.ui.define([
             },
 
             _onClaimTypeCadre0to4Declar: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText,
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText,
                     eligbltyDeclre = ViewModel.getProperty("/ElgbleLitreValDeclare");
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
@@ -5594,7 +5663,8 @@ sap.ui.define([
             },
 
             _onClaimTypeCadreExecReimb: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
 
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
@@ -5644,7 +5714,8 @@ sap.ui.define([
             },
 
             _onClaimTypeCadreExecReimbEV: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
 
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
@@ -5695,7 +5766,8 @@ sap.ui.define([
 
 
             _onClaimTypeCadreExecDeclar: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
                 ViewModel.setProperty("/DateRangeSelct", true);
@@ -5742,9 +5814,11 @@ sap.ui.define([
             },
 
             _onAgmORDgmOwningVehReim: function () {
-                var ViewModel = this.getView().getModel("ViewModel"), sText,
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText,
                     ElgbleReim = ViewModel.getProperty("/ElgbleLitreValReim"),
-                    sNoDays = ViewModel.getProperty("/DaysCalcVal"), sResult,
+                    sNoDays = ViewModel.getProperty("/DaysCalcVal"),
+                    sResult,
                     sDgmFlag = ViewModel.getProperty("/DgmFlag");
 
                 this._onCommanFieldsVisiblitiy();
@@ -5766,9 +5840,11 @@ sap.ui.define([
             },
 
             _onAgmORDgmOwningVehDeclar: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sText,
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText,
                     ElgbleDeclr = ViewModel.getProperty("/ElgbleLitreValDeclare"),
-                    sNoDays = ViewModel.getProperty("/DaysCalcVal"), sResult,
+                    sNoDays = ViewModel.getProperty("/DaysCalcVal"),
+                    sResult,
                     sDgmFlag = ViewModel.getProperty("/DgmFlag");
 
                 this._onCommanFieldsVisiblitiy();
@@ -5803,7 +5879,8 @@ sap.ui.define([
             },
 
             _onCommanFieldsVisiblitiy: function () {
-                var ViewModel = this.getView().getModel("ViewModel"), sText;
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sText;
                 ViewModel.setProperty("/bomClaimHeader", true);
                 ViewModel.setProperty("/bomClaimItem", true);
                 ViewModel.setProperty("/DateRangeSelct", true);
@@ -6427,7 +6504,7 @@ sap.ui.define([
                     ViewModel.setProperty("/minDateMonthYr", new Date('2022', '08', '01'));
                     ViewModel.setProperty("/maxDateMonthYr", new Date(date.getFullYear(), diffMonths, date.getDate()));
                 } else {
-                    var diffMonth = date.getMonth() - 3;  // 3months
+                    var diffMonth = date.getMonth() - 3; // 3months
                     // var diffMonth = date.getMonth() - 2;
                     var diffMinMonth, diffMinYear;
                     if (diffMonth == '-3') {
@@ -6473,7 +6550,7 @@ sap.ui.define([
                 ViewModel.setProperty("/HMEButnType", 'Transparent');
                 ViewModel.setProperty("/EVehButnType", 'Transparent');
                 ViewModel.setProperty("/ERefButnType", 'Transparent');
-                ViewModel.setProperty("/DisButnType", 'Emphasized');        // disability
+                ViewModel.setProperty("/DisButnType", 'Emphasized'); // disability
                 ViewModel.setProperty("/ClaimTypeSelected", 'CreateNew');
 
                 // this.getView().byId("bomClaimTypeId").removeItem(claimTypeItems[1]);
@@ -6727,8 +6804,7 @@ sap.ui.define([
                     var arrData = this._MobileEmptyModel();
                     oModel.setData(arrData);
                     this.getView().byId("idMobileBillTable").setModel(oModel, "MobileTabModel");
-                }
-                else if (this._EVBill) {
+                } else if (this._EVBill) {
                     var arrData = this._FuelEmptyModel(),
                         arrDataAgm = this._AGMEmptyModel();
                     oModel.setData(arrData);
@@ -6830,8 +6906,7 @@ sap.ui.define([
                         var arrData = this._MobileEmptyModel();
                         oModel.setData(arrData);
                         this.getView().byId("idMobileBillTable").setModel(oModel, "MobileTabModel");
-                    }
-                    else if (this._EVBill) {
+                    } else if (this._EVBill) {
                         var arrData = this._FuelEmptyModel(),
                             arrDataAgm = this._AGMEmptyModel();
                         oModel.setData(arrData);
@@ -6927,8 +7002,8 @@ sap.ui.define([
             onNavToHomePage: function () {
                 var oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
                 oCrossAppNavigator.isIntentSupported(["Shell-home"])
-                    .done(function (aResponses) { })
-                    .fail(function () { });
+                    .done(function (aResponses) {})
+                    .fail(function () {});
                 var hash = (oCrossAppNavigator && oCrossAppNavigator.hrefForExternal({
                     target: {
                         shellHash: "#Shell-home"
@@ -6947,7 +7022,8 @@ sap.ui.define([
             //Begin of changes for TR S4DK901746
             _onRateChange_FuelLevel0to4: function (oEvt) {
                 var oVal = oEvt.getSource().getValue(),
-                    ViewModel = this.getView().getModel("ViewModel"), sProperty;
+                    ViewModel = this.getView().getModel("ViewModel"),
+                    sProperty;
                 var validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
                     oEvt.getSource().setValue('');
@@ -6957,7 +7033,8 @@ sap.ui.define([
                 this._onLitresChange_FuelLevel0to4(oEvt);
             },
             _onRupees_LiveChange: function (oEvt) {
-                var ViewModel = this.getView().getModel("ViewModel"), sProperty,
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sProperty,
                     oVal = oEvt.getSource().getValue();
                 // oValn=(oVal.indexOf(".") >= 0) ? (oVal.substr(0, oVal.indexOf(".")) + oVal.substr(oVal.indexOf("."), 3)) : oVal;
                 ViewModel.setProperty("/Rupees_FuelLevel0to4", parseFloat(oVal).toFixed(2));
@@ -6975,7 +7052,8 @@ sap.ui.define([
 
             _onRupeesChange_FuelLevel0to4: function (oEvt) {
                 var ViewModel = this.getView().getModel("ViewModel"),
-                    oVal = oEvt.getSource().getValue(), sProperty,
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty,
                     validation = this._onNumericValidation(oVal, sProperty);
                 if (validation) {
                     oEvt.getSource().setValue('');
@@ -6991,9 +7069,11 @@ sap.ui.define([
                 var ViewModel = this.getView().getModel("ViewModel"),
                     sSelecetedVehTyp = ViewModel.getProperty("/SelecetedVehTyp"),
                     bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length,
-                    sMessage, sTotal = 0, Amount = 0,
+                    sMessage, sTotal = 0,
+                    Amount = 0,
                     oModel = new JSONModel(),
-                    oVal = oEvt.getSource().getValue(), sProperty,
+                    oVal = oEvt.getSource().getValue(),
+                    sProperty,
                     Maxpric = ViewModel.getProperty("/Maxpric"),
                     FinalEligbly = ViewModel.getProperty("/FinalEligbly"),
                     sRate = ViewModel.getProperty("/Rate_FuelLevel0to4"),
@@ -7097,8 +7177,7 @@ sap.ui.define([
 
                 if (Number(MobileEligibity) < Number(oVal)) {
                     this.getView().byId("idSancAmt").setValue(parseFloat(MobileEligibity).toFixed(2));
-                }
-                else {
+                } else {
                     this.getView().byId("idSancAmt").setValue(parseFloat(oVal).toFixed(2));
                 }
 
@@ -7162,7 +7241,8 @@ sap.ui.define([
                     sSelectedReimType = ViewModel.getProperty("/SelectedReimType"),
                     sCadreType = ViewModel.getProperty("/CadreType"),
                     snotApplforMnth = ViewModel.getProperty("/NotApplicbleforMonth"),
-                    sMessage, sReimtypd = "Fuel", sVehTyp, sAddl1,
+                    sMessage, sReimtypd = "Fuel",
+                    sVehTyp, sAddl1,
                     sZdays = ViewModel.getProperty("/DaysCalcVal"),
                     sLeavAvail = ViewModel.getProperty("/LeavesAvailVal"),
                     sRegno = ViewModel.getProperty("/RegNoVal"),
@@ -7526,17 +7606,19 @@ sap.ui.define([
 
                 if (parseInt(sMonthYr.split('-')[0]) !== parseInt(sBilldate.split('.')[1]) || parseInt(sMonthYr.split('-')[1]) !== parseInt(sBilldate.split('.')[2])) {
                     MessageBox.warning(
-                        "Please select the correct Month and Year as per above selection!",
-                        {
+                        "Please select the correct Month and Year as per above selection!", {
                             styleClass: bCompact ? "sapUiSizeCompact" : "",
-                            onClose: function (sAction) { ViewModel.setProperty("/Billdate_FuelLevel1JultoOct", ''); }
+                            onClose: function (sAction) {
+                                ViewModel.setProperty("/Billdate_FuelLevel1JultoOct", '');
+                            }
                         }
                     );
                 }
             },
 
             _onPressAdd_FuelLevel1JultoOct: function () {
-                var ViewModel = this.getView().getModel("ViewModel"), sMessage,
+                var ViewModel = this.getView().getModel("ViewModel"),
+                    sMessage,
                     sBilldate = ViewModel.getProperty("/Billdate_FuelLevel1JultoOct");
 
                 if (sBilldate) {
@@ -7698,4 +7780,3 @@ sap.ui.define([
             // },
         });
     });
-
